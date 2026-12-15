@@ -1,8 +1,9 @@
 // A vila compartilhada: mapa em tiles, o herói do jogador e os outros jogadores online.
 import Phaser from "phaser";
-import { TILES, passo, type Direcao, type Mapa } from "../compartilhado/mapa.ts";
+import { TILES, aFrente, direcaoPara, npcEm, passo, type Direcao, type Mapa, type Npc } from "../compartilhado/mapa.ts";
 import { DURACAO_DO_PASSO_MS, type Jogador, type MensagemDoServidor } from "../compartilhado/protocolo.ts";
-import { CORES_DAS_ROUPAS, TAMANHO_DO_TILE, criarFolhaDeTiles, desenharBordasDasFontes, criarFolhasDosHerois, quadroDoHeroi } from "./texturas.ts";
+import type { Dialogo } from "./dialogo.ts";
+import { CORES_DAS_ROUPAS, TAMANHO_DO_TILE, carregarArte, chaveDoHeroi, chaveDoNpc, desenharBordasDasFontes, quadroDoPersonagem } from "./texturas.ts";
 
 const T = TAMANHO_DO_TILE;
 
@@ -24,7 +25,9 @@ export interface Comandos {
 export class CenaDaVila extends Phaser.Scene {
   private heroi!: Boneco;
   private readonly outros = new Map<string, Boneco>();
+  private readonly npcs = new Map<string, Phaser.GameObjects.Sprite>();
   private teclas!: Record<"cima" | "baixo" | "esquerda" | "direita", Phaser.Input.Keyboard.Key[]>;
+  private teclasDeConversa: Phaser.Input.Keyboard.Key[] = [];
   private toque: Phaser.Input.Pointer | null = null;
   private andando = false;
   private controlavel = false;
@@ -32,19 +35,22 @@ export class CenaDaVila extends Phaser.Scene {
   constructor(
     private readonly mapa: Mapa,
     private readonly comandos: Comandos,
+    private readonly dialogo: Dialogo,
   ) {
     super("vila");
   }
 
-  create(): void {
-    criarFolhaDeTiles(this);
-    criarFolhasDosHerois(this);
+  preload(): void {
+    carregarArte(this, this.mapa.npcs);
+  }
 
+  create(): void {
     const dados = this.mapa.tiles.map((linha) => linha.map((tile) => TILES.indexOf(tile)));
     const tilemap = this.make.tilemap({ data: dados, tileWidth: T, tileHeight: T });
     const folha = tilemap.addTilesetImage("tiles", "tiles", T, T, 0, 0);
     if (folha) tilemap.createLayer(0, folha, 0, 0);
     desenharBordasDasFontes(this, this.mapa.tiles);
+    for (const npc of this.mapa.npcs) this.criarNpc(npc);
 
     this.heroi = this.criarBoneco("Você", 0, this.mapa.inicio.x, this.mapa.inicio.y, "baixo");
     this.heroi.sprite.setDepth(10);
@@ -64,6 +70,7 @@ export class CenaDaVila extends Phaser.Scene {
       esquerda: [teclado.addKey(K.LEFT), teclado.addKey(K.A)],
       direita: [teclado.addKey(K.RIGHT), teclado.addKey(K.D)],
     };
+    this.teclasDeConversa = [teclado.addKey(K.SPACE), teclado.addKey(K.ENTER), teclado.addKey(K.E)];
     // Deixa o teclado livre para o campo de nome enquanto o formulário está aberto.
     teclado.disableGlobalCapture();
     this.input.on("pointerdown", (p: Phaser.Input.Pointer) => (this.toque = p));
@@ -80,7 +87,21 @@ export class CenaDaVila extends Phaser.Scene {
 
   override update(): void {
     this.posicionarNomes();
-    if (!this.controlavel || this.andando) return;
+    if (!this.controlavel) return;
+    const conversar = this.teclasDeConversa.some((k) => Phaser.Input.Keyboard.JustDown(k));
+    if (this.dialogo.aberto) {
+      if (conversar) this.dialogo.avancar();
+      return;
+    }
+    if (this.andando) return;
+    if (conversar) {
+      const frente = aFrente(this.heroi.x, this.heroi.y, this.heroi.direcao);
+      const npc = npcEm(this.mapa, frente.x, frente.y);
+      if (npc) {
+        this.conversar(npc);
+        return;
+      }
+    }
     const direcao = this.direcaoPedida();
     if (!direcao) return;
     this.darPasso(direcao);
@@ -124,6 +145,8 @@ export class CenaDaVila extends Phaser.Scene {
   retrato() {
     return {
       voce: { x: this.heroi.x, y: this.heroi.y, direcao: this.heroi.direcao, cor: this.heroi.cor },
+      dialogo: this.dialogo.atual,
+      npcs: this.mapa.npcs.map((n) => ({ id: n.id, x: n.x, y: n.y, quadro: Number(this.npcs.get(n.id)?.frame.name) })),
       outros: [...this.outros.entries()].map(([id, b]) => ({ id, nome: b.nome.text, x: b.x, y: b.y, direcao: b.direcao })),
     };
   }
@@ -143,13 +166,55 @@ export class CenaDaVila extends Phaser.Scene {
     return null;
   }
 
+  private criarNpc(npc: Npc): void {
+    const sprite = this.add.sprite(npc.x * T + T / 2, npc.y * T + T / 2, chaveDoNpc(npc), quadroDoPersonagem(npc.direcao, 0));
+    sprite.setDepth(5 + sprite.y / 10_000);
+    this.add
+      .text(sprite.x, sprite.y - T * 0.45, npc.nome, {
+        fontFamily: "Inter, system-ui, sans-serif",
+        fontSize: "11px",
+        fontStyle: "bold",
+        color: "#ffd27a",
+        stroke: "#0b0d1a",
+        strokeThickness: 3,
+        resolution: 3,
+      })
+      .setOrigin(0.5, 1)
+      .setDepth(20);
+    sprite.setInteractive();
+    sprite.on("pointerdown", (_p: Phaser.Input.Pointer, _x: number, _y: number, evento: Phaser.Types.Input.EventData) => {
+      if (!this.controlavel || this.dialogo.aberto || this.andando) return;
+      if (direcaoPara(this.heroi.x, this.heroi.y, npc.x, npc.y)) {
+        evento.stopPropagation();
+        this.toque = null;
+        this.conversar(npc);
+      }
+    });
+    this.npcs.set(npc.id, sprite);
+  }
+
+  /** Herói e NPC se viram um para o outro e a caixa de fala abre. */
+  private conversar(npc: Npc): void {
+    const paraONpc = direcaoPara(this.heroi.x, this.heroi.y, npc.x, npc.y);
+    const paraOHeroi = direcaoPara(npc.x, npc.y, this.heroi.x, this.heroi.y);
+    if (!paraONpc || !paraOHeroi) return;
+    if (this.heroi.direcao !== paraONpc) {
+      this.heroi.direcao = paraONpc;
+      this.heroi.sprite.setFrame(quadroDoPersonagem(paraONpc, 0));
+      this.comandos.mover(paraONpc);
+    }
+    this.npcs.get(npc.id)?.setFrame(quadroDoPersonagem(paraOHeroi, 0));
+    this.toque = null;
+    this.dialogo.abrir(npc.nome, npc.falas);
+  }
+
   private darPasso(direcao: Direcao): void {
     const h = this.heroi;
     const destino = passo(this.mapa, h.x, h.y, direcao);
     if (!destino.andou) {
       if (h.direcao !== direcao) {
         h.direcao = direcao;
-        h.sprite.setFrame(quadroDoHeroi(direcao, 0));
+        h.sprite.setFrame(quadroDoPersonagem(direcao, 0));
         this.comandos.mover(direcao);
       }
       return;
@@ -160,7 +225,7 @@ export class CenaDaVila extends Phaser.Scene {
   }
 
   private criarBoneco(nome: string, cor: number, x: number, y: number, direcao: Direcao): Boneco {
-    const sprite = this.add.sprite(x * T + T / 2, y * T + T / 2, `heroi-${cor}`, quadroDoHeroi(direcao, 0));
+    const sprite = this.add.sprite(x * T + T / 2, y * T + T / 2, chaveDoHeroi(cor), quadroDoPersonagem(direcao, 0));
     sprite.setDepth(5);
     const texto = this.add
       .text(sprite.x, sprite.y - T * 0.7, nome, {
@@ -193,7 +258,7 @@ export class CenaDaVila extends Phaser.Scene {
 
   private trocarCor(b: Boneco, cor: number): void {
     b.cor = cor;
-    b.sprite.setTexture(`heroi-${cor}`, quadroDoHeroi(b.direcao, 0));
+    b.sprite.setTexture(chaveDoHeroi(cor), quadroDoPersonagem(b.direcao, 0));
   }
 
   private teleportar(b: Boneco, x: number, y: number, direcao: Direcao): void {
@@ -202,7 +267,7 @@ export class CenaDaVila extends Phaser.Scene {
     b.x = x;
     b.y = y;
     b.direcao = direcao;
-    b.sprite.setPosition(x * T + T / 2, y * T + T / 2).setFrame(quadroDoHeroi(direcao, 0));
+    b.sprite.setPosition(x * T + T / 2, y * T + T / 2).setFrame(quadroDoPersonagem(direcao, 0));
     if (b === this.heroi) this.andando = false;
   }
 
@@ -217,7 +282,7 @@ export class CenaDaVila extends Phaser.Scene {
       fim?.();
       return;
     }
-    b.sprite.setFrame(quadroDoHeroi(direcao, 1));
+    b.sprite.setFrame(quadroDoPersonagem(direcao, 1));
     b.tween = this.tweens.add({
       targets: b.sprite,
       x: x * T + T / 2,
@@ -226,7 +291,7 @@ export class CenaDaVila extends Phaser.Scene {
       ease: "Linear",
       onComplete: () => {
         b.tween = null;
-        b.sprite.setFrame(quadroDoHeroi(direcao, 0));
+        b.sprite.setFrame(quadroDoPersonagem(direcao, 0));
         fim?.();
       },
     });

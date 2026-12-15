@@ -11,6 +11,8 @@ const CAPTURAS = process.env.CAPTURAS;
 
 interface Retrato {
   voce: { x: number; y: number; direcao: string; cor: number };
+  dialogo: { npc: string; fala: string } | null;
+  npcs: { id: string; x: number; y: number; quadro: number }[];
   outros: { id: string; nome: string; x: number; y: number; direcao: string }[];
 }
 
@@ -56,7 +58,23 @@ try {
   const inicio = (await retrato(ana)).voce;
   await segurar(ana, "ArrowUp", 300);
   assert.deepEqual((await retrato(ana)).voce, { ...inicio, direcao: "cima" });
+  assert.equal((await retrato(ana)).dialogo, null);
   assert.equal((await retrato(bia)).outros[0]?.direcao, "cima");
+
+  // O Treinador fica dois tiles abaixo da chegada: Ana desce um, encosta nele e conversa.
+  await segurar(ana, "ArrowDown", 160 + 60);
+  await segurar(ana, "ArrowDown", 300);
+  assert.deepEqual((await retrato(ana)).voce, { ...inicio, y: inicio.y + 1, direcao: "baixo" }, "o NPC bloqueia o passo");
+  await ana.keyboard.press("Space");
+  const conversa = await retrato(ana);
+  assert.equal(conversa.dialogo?.npc, "Treinador");
+  assert.equal(conversa.npcs.find((n) => n.id === "treinador")?.quadro, 6, "o Treinador se vira para Ana");
+  if (CAPTURAS) await ana.screenshot({ path: `${CAPTURAS}/conversa.png` });
+  await segurar(ana, "ArrowLeft", 300);
+  assert.equal((await retrato(ana)).voce.x, inicio.x, "não anda com a caixa de fala aberta");
+  await ana.keyboard.press("Space");
+  await ana.keyboard.press("Space");
+  assert.equal((await retrato(ana)).dialogo, null);
 
   // Ana anda 3 tiles para a esquerda; Bia vê Ana no mesmo lugar.
   await segurar(ana, "ArrowLeft", 3 * 160 + 60);

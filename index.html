@@ -15,6 +15,12 @@
       <span id="conexao" class="hud-conexao" data-estado="desligado" hidden>Offline</span>
     </div>
 
+    <div id="dialogo" class="dialogo" role="dialog" aria-live="polite" hidden>
+      <strong id="dialogo-nome"></strong>
+      <p id="dialogo-texto"></p>
+      <small>Espaço ou toque para continuar</small>
+    </div>
+
     <form id="entrada" class="entrada">
       <img class="entrada-logo" src="./marca/logo-icon.svg" alt="" width="72" height="72" />
       <h1>RPG Animes</h1>
@@ -22,7 +28,7 @@
       <label for="nome">Seu nome</label>
       <input id="nome" name="nome" autocomplete="nickname" minlength="2" maxlength="16" required pattern="[\p{L}\p{N} _\-]{2,16}" />
       <button type="submit">Entrar na vila</button>
-      <small>Setas ou WASD para andar. No celular, toque e segure na direção.</small>
+      <small>Setas ou WASD para andar, Espaço para conversar. No celular, toque e segure na direção, e toque num personagem ao lado para conversar.</small>
     </form>
 
     <script type="module" src="/jogo/main.ts"></script>
