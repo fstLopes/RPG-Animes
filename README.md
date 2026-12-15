@@ -22,9 +22,13 @@ O plano completo (o que veio do jogo antigo, as etapas e as opções de online) 
   progressão), com os testes de regras. Ainda não aparece na tela: entra na etapa 3 (primeira luta).
 - **NPCs**: Lojista, Curandeira e Treinador ficam na praça. Encoste e aperte Espaço (ou toque neles)
   para conversar. Loja, cura e treino de verdade entram nas próximas etapas.
-- **Arte** em `public/arte/`: `vila/tiles.png` (11 tiles de 32 px na ordem de `TILES`),
-  `herois/heroi-0..7.png` e `npcs/*.png` (8 quadros de 32 px: baixo, esquerda, direita e cima,
-  parado e andando).
+- **Arte** em `public/arte/` (lista completa em `/mnt/project-files/rpg/lista-de-sprites.md`):
+  `vila/tiles.png` (11 tiles na ordem de `TILES`), `vila/{agua,fonte,mar}.png` (4 quadros animados),
+  `transicoes/*.png` (bordas arredondadas entre chãos, montadas em `jogo/cenario.ts`),
+  `herois/heroi-0..7.png` e `npcs/*.png` (16 quadros: 4 por direção, parado, pé esquerdo,
+  parado alto e pé direito) com `*-parado.png` (respiração olhando para baixo), `objetos/`
+  (sombra, balão de fala, efeitos). `regioes/one-piece/east-blue/` e `inimigos/one-piece/`
+  já estão guardados para a etapa 3 (nomes dos inimigos em `docs/arte-east-blue.md`).
 
 ## Estrutura
 

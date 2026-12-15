@@ -1,7 +1,10 @@
 // Mapas em grade: leitura do desenho em texto e regras de passagem.
 
-/** Tipos de tile. A ordem define o índice do tile na folha gerada pelo jogo. */
-export const TILES = ["grama", "caminho", "praca", "flores", "agua", "ponte", "arvore", "telhado", "parede", "porta", "fonte"] as const;
+/**
+ * Tipos de tile. Os 11 primeiros seguem a ordem da folha arte/vila/tiles.png;
+ * areia e mar vêm em arquivos próprios.
+ */
+export const TILES = ["grama", "caminho", "praca", "flores", "agua", "ponte", "arvore", "telhado", "parede", "porta", "fonte", "areia", "mar"] as const;
 export type Tile = (typeof TILES)[number];
 
 /** Legenda dos desenhos em texto. `@` é o ponto de chegada (desenhado como praça). */
@@ -18,10 +21,12 @@ const LEGENDA: Record<string, Tile> = {
   H: "parede",
   D: "porta",
   O: "fonte",
+  a: "areia",
+  m: "mar",
 };
 
 /** Tiles onde não se pode pisar. */
-const BLOQUEIAM: ReadonlySet<Tile> = new Set<Tile>(["agua", "arvore", "telhado", "parede", "porta", "fonte"]);
+const BLOQUEIAM: ReadonlySet<Tile> = new Set<Tile>(["agua", "arvore", "telhado", "parede", "porta", "fonte", "mar"]);
 
 /** Personagem parado no mapa. Ocupa o tile onde está. */
 export interface Npc {
