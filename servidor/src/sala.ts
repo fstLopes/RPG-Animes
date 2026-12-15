@@ -34,10 +34,12 @@ import {
 import type { Aleatorio } from "../../nucleo/dominio/tipos.ts";
 import type { Sessao } from "./contas.ts";
 import {
+  alternarItem,
   comecarLuta,
   distribuir,
   emLuta,
   encerrarLuta,
+  equiparTudo,
   escolherRecompensa,
   jogarTurno,
   lerProgresso,
@@ -159,6 +161,10 @@ export class Sala {
         return this.recompensa(origem, mensagem.chave);
       case "atributo":
         return this.atributo(origem, mensagem.atributo);
+      case "equipar":
+        return this.equipar(origem, mensagem.id);
+      case "equipar-melhores":
+        return this.equipar(origem, null);
       case "entrar":
         break;
     }
@@ -434,6 +440,20 @@ export class Sala {
     const jogador = origem.estado?.jogador;
     const ficha = jogador ? this.fichas.get(jogador.id) : undefined;
     if (!ficha || !distribuir(ficha, atributo)) return;
+    origem.enviar({ t: "heroi", heroi: resumoDoHeroi(ficha) });
+    this.salvarFicha(origem.estado?.contaId ?? null, ficha);
+  }
+
+  /** Mochila: equipa/retira um item (id) ou monta o melhor conjunto (null). */
+  private equipar(origem: Conexao, id: number | null): void {
+    const jogador = origem.estado?.jogador;
+    const ficha = jogador ? this.fichas.get(jogador.id) : undefined;
+    if (!ficha) return;
+    const motivo = id === null ? (equiparTudo(ficha) ? null : "Não dá para trocar de equipamento agora.") : alternarItem(ficha, id);
+    if (motivo) {
+      origem.enviar({ t: "aviso", texto: motivo });
+      return;
+    }
     origem.enviar({ t: "heroi", heroi: resumoDoHeroi(ficha) });
     this.salvarFicha(origem.estado?.contaId ?? null, ficha);
   }

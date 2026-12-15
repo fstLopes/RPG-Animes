@@ -50,6 +50,20 @@ export interface ResumoDoHeroi {
   res: number;
   /** Itens equipados, para mostrar na ficha. */
   equipados: ItemVisivel[];
+  /** Tudo o que o herói carrega (equipado ou não), para o menu da mochila. */
+  mochila: ItemNaMochila[];
+  /** Espaços de cada slot equipável (poderes e passivas têm mais de um). */
+  espacos: Record<string, number>;
+}
+
+/** Item da mochila: o id é o da instância (o mesmo item não se repete). */
+export interface ItemNaMochila extends ItemVisivel {
+  id: number;
+  obra: string;
+  equipado: boolean;
+  /** Maestria 0 a 3 (sobe usando o item nas lutas). */
+  maestria: number;
+  melhoria: number;
 }
 
 export interface ItemVisivel {
@@ -116,7 +130,11 @@ export type MensagemDoCliente =
   | { t: "acao"; id: string }
   /** Item escolhido depois da vitória (null = nenhum). */
   | { t: "recompensa"; chave: string | null }
-  | { t: "atributo"; atributo: Atributo };
+  | { t: "atributo"; atributo: Atributo }
+  /** Equipa ou retira um item da mochila (id da instância). */
+  | { t: "equipar"; id: number }
+  /** Monta o melhor conjunto automaticamente. */
+  | { t: "equipar-melhores" };
 
 export type MensagemDoServidor =
   | {
@@ -184,6 +202,10 @@ export function lerMensagemDoCliente(texto: unknown): MensagemDoCliente | null {
   if (m.t === "atributo") {
     return ATRIBUTOS.includes(m.atributo as Atributo) ? { t: "atributo", atributo: m.atributo as Atributo } : null;
   }
+  if (m.t === "equipar") {
+    return typeof m.id === "number" && Number.isSafeInteger(m.id) && m.id >= 0 ? { t: "equipar", id: m.id } : null;
+  }
+  if (m.t === "equipar-melhores") return { t: "equipar-melhores" };
   if (m.t === "mover") {
     const direcao = m.direcao as Direcao;
     const seq = m.seq;

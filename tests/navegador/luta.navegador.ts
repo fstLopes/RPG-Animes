@@ -94,8 +94,33 @@ try {
   assert.equal(depois.emBatalha, false);
   if (venceu) assert.ok((depois.ficha?.xp ?? 0) > 0 || (depois.ficha?.nivel ?? 1) > 1, "ganhou XP");
   await foto(p, "depois-da-luta");
+
+  // Mochila: abre com I, mostra os itens, equipa o melhor e fecha com Esc.
+  await p.keyboard.press("i");
+  await p.waitForSelector("#mochila:not([hidden]) .mochila-painel");
+  assert.equal((await p.evaluate(() => (window as any).rpgAnimes.estado().mochilaAberta)), true);
+  const itens = await p.locator(".mochila-grade .slot").count();
+  if (itens) {
+    await p.locator(".mochila-grade .slot").first().click();
+    await p.waitForSelector(".mochila-detalhe strong");
+  }
+  await foto(p, "mochila");
+  // Com a mochila aberta o herói não anda.
+  const antes = (await estado(p)).voce;
+  await passo(p, "ArrowLeft");
+  assert.deepEqual((await estado(p)).voce, antes);
+  if (itens) {
+    await p.click("[data-melhores]");
+    await p.waitForTimeout(400);
+  }
+  await p.keyboard.press("Escape");
+  await p.waitForSelector("#mochila", { state: "hidden" });
+  await p.click("#abrir-mochila");
+  await p.waitForSelector("#mochila:not([hidden])");
+  await p.click("#mochila [data-fechar]");
+  await p.waitForSelector("#mochila", { state: "hidden" });
   assert.deepEqual(erros, []);
-  console.log(`ok: portal, East Blue, luta (${venceu ? "vitória" : "derrota"}) e volta ao mapa`);
+  console.log(`ok: portal, East Blue, luta (${venceu ? "vitória" : "derrota"}), mochila (${itens} itens) e volta ao mapa`);
 } finally {
   await navegador.close();
 }

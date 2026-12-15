@@ -9,6 +9,7 @@ import type {
   Atributo,
   EventoVisivel,
   FimDaBatalha,
+  ItemNaMochila,
   ItemVisivel,
   QuadroDaBatalha,
   ResumoDoHeroi,
@@ -17,8 +18,9 @@ import { catalogo } from "../../nucleo/dados/catalogo.ts";
 import { andarDaTorre, torreDe } from "../../nucleo/dados/torres.ts";
 import type { Aleatorio, EstadoDaPartida, EventoDoTurno, Inimigo, ItemDoInventario } from "../../nucleo/dominio/tipos.ts";
 import { acoesDisponiveis, aplicarTurno, intencao } from "../../nucleo/motor/combate.ts";
-import { atributos, dadosDoItem, todosEquipados } from "../../nucleo/motor/consultas.ts";
-import { equiparMelhores } from "../../nucleo/motor/equipamentos.ts";
+import { slotsDeEquipamento } from "../../nucleo/dados/catalogo.ts";
+import { atributos, dadosDoItem, espacosDoSlot, estaEquipado, itemPorId, maestria, todosEquipados } from "../../nucleo/motor/consultas.ts";
+import { alternarEquipamento, equiparMelhores } from "../../nucleo/motor/equipamentos.ts";
 import { aplicarComando, entrarNaSala, estadoInicial } from "../../nucleo/motor/jornada.ts";
 import { distribuirPonto } from "../../nucleo/motor/progressao.ts";
 
@@ -83,7 +85,50 @@ export function resumoDoHeroi(p: Progresso): ResumoDoHeroi {
     def: a.def,
     res: a.res,
     equipados: todosEquipados(e).flatMap((i: ItemDoInventario) => itemVisivel(dadosDoItem(i).chave) ?? []),
+    mochila: e.itens.flatMap((i) => itemNaMochila(e, i) ?? []),
+    espacos: Object.fromEntries(slotsDeEquipamento.map((s) => [s, espacosDoSlot(s)])),
   };
+}
+
+function itemNaMochila(e: EstadoDaPartida, item: ItemDoInventario): ItemNaMochila | null {
+  const visivel = itemVisivel(item.chave);
+  if (!visivel) return null;
+  return {
+    ...visivel,
+    id: item.id,
+    obra: catalogo[item.chave]?.obra ?? "",
+    equipado: estaEquipado(e, item),
+    maestria: maestria(item),
+    melhoria: item.melhoria,
+  };
+}
+
+/** Equipa ou retira um item. Devolve o motivo quando não dá (null = feito). */
+export function alternarItem(p: Progresso, id: number): string | null {
+  const e = p.estado;
+  if (emLuta(p)) return "Não dá para trocar de equipamento no meio da luta.";
+  const item = itemPorId(e, id);
+  if (!item) return "Esse item não está na mochila.";
+  if (item.slot === "consumivel") return "Consumíveis são usados durante a luta.";
+  e.registro = [];
+  const feito = alternarEquipamento(e, id);
+  const motivo = e.registro[0] ?? "Não foi possível equipar.";
+  e.registro = [];
+  return feito ? null : motivo;
+}
+
+/** Monta o melhor conjunto (o mesmo cálculo da Torre). */
+export function equiparTudo(p: Progresso): boolean {
+  if (emLuta(p)) return false;
+  return equiparMelhores(p.estado);
+}
+
+/** Item novo entra equipado só se houver espaço livre no slot (não desfaz a escolha do jogador). */
+function equiparSeCouber(e: EstadoDaPartida, chave: string): void {
+  const item = [...e.itens].reverse().find((i) => i.chave === chave);
+  if (!item || item.slot === "consumivel" || estaEquipado(e, item)) return;
+  const atuais = e.equipados[item.slot] ?? [];
+  if (atuais.length < espacosDoSlot(item.slot)) e.equipados[item.slot] = [...atuais, item.id];
 }
 
 /** O inimigo do mapa com a força do andar da torre dele. */
@@ -176,7 +221,7 @@ export function jogarTurno(p: Progresso, acaoId: string, aleatorio: Aleatorio): 
       ofertas: (e.sala.itens ?? []).flatMap((c) => itemVisivel(c) ?? []),
       subiuDeNivel: e.nivel > nivelAntes,
     };
-    if (vitoria.drop) equiparMelhores(e);
+    if (vitoria.drop) equiparSeCouber(e, vitoria.drop);
     p.luta = null;
     delete e.inimigo;
     if (fim.ofertas.length === 0) e.tela = "rota";
@@ -189,7 +234,7 @@ export function jogarTurno(p: Progresso, acaoId: string, aleatorio: Aleatorio): 
   return { aceito: true, eventos, quadro: quadro(p), fim: null };
 }
 
-/** Escolhe o item depois da vitória (ou nenhum) e equipa o melhor que tiver. */
+/** Escolhe o item depois da vitória (ou nenhum); ele entra equipado se o slot estiver livre. */
 export function escolherRecompensa(p: Progresso, chave: string | null): boolean {
   const e = p.estado;
   if (e.tela !== "recompensa") return false;
@@ -199,7 +244,7 @@ export function escolherRecompensa(p: Progresso, chave: string | null): boolean 
   e.tela = "rota";
   e.sala = {};
   e.registro = [];
-  equiparMelhores(e);
+  if (chave !== null) equiparSeCouber(e, chave);
   return true;
 }
 
