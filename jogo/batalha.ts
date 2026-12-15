@@ -1,7 +1,10 @@
 // Tela de batalha (HTML por cima do mapa). Quem decide tudo é o servidor: a tela só
 // mostra o quadro recebido, anima os eventos do turno e manda a ação escolhida.
 import { tipoDeInimigo } from "../compartilhado/inimigos.ts";
+import type { Tema } from "../compartilhado/mapa.ts";
 import type { AcaoVisivel, EventoVisivel, FimDaBatalha, ItemVisivel, QuadroDaBatalha } from "../compartilhado/protocolo.ts";
+import { cenarioDaBatalha, endereco, esc, iconeDoItem } from "./interface.ts";
+import { NOME_DO_SLOT, RARIDADES } from "./mochila.ts";
 
 export interface ComandosDaBatalha {
   acao(id: string): void;
@@ -10,7 +13,6 @@ export interface ComandosDaBatalha {
   fechou(): void;
 }
 
-const RARIDADES = ["Comum", "Incomum", "Raro", "Épico", "Lendário"];
 const ROTULO_DA_CATEGORIA: Record<string, string> = {
   basico: "Básico",
   golpe: "Golpe",
@@ -54,13 +56,15 @@ export class TelaDeBatalha {
     return !this.el.hidden;
   }
 
-  abrir(quadro: QuadroDaBatalha, grito: string, corDoHeroi: number): void {
+  abrir(quadro: QuadroDaBatalha, grito: string, corDoHeroi: number, tema: Tema): void {
     this.quadro = quadro;
     this.corDoHeroi = corDoHeroi;
     this.ocupada = false;
     const tipo = tipoDeInimigo(quadro.inimigo.tipo);
+    const cenario = cenarioDaBatalha(tema, quadro.inimigo.chefe);
+    this.el.style.setProperty("--cenario", cenario ? `url("${cenario}")` : "none");
     this.el.innerHTML = `
-      <div class="batalha-arena${quadro.inimigo.chefe ? " chefe" : ""}">
+      <div class="batalha-arena${quadro.inimigo.chefe ? " chefe" : ""}${cenario ? " com-cenario" : ""}">
         <div class="lutador heroi">
           <div class="barra"><span class="rotulo">Você</span><i class="pv"></i><b class="pv-texto"></b></div>
           <div class="barra energia"><i class="en"></i><b class="en-texto"></b></div>
@@ -206,14 +210,15 @@ export class TelaDeBatalha {
       painel.innerHTML = `
         <h2>Vitória!</h2>
         <p class="ganhos">${ganhos.map(esc).join(" · ")}</p>
-        ${fim.drop ? `<p class="drop">Drop: <strong>${esc(fim.drop.nome)}</strong> (já equipado se for melhor)</p>` : ""}
+        ${fim.drop ? `<p class="drop">Drop: <strong>${esc(fim.drop.nome)}</strong> (vai para a mochila)</p>` : ""}
         ${
           fim.ofertas.length
             ? `<p>Escolha uma recompensa:</p>
                <div class="ofertas">${fim.ofertas.map((o, i) => cartaoDeItem(o, i + 1)).join("")}</div>
                <button type="button" class="link" data-item="">Não quero nada</button>`
             : `<button type="button" data-fechar>Voltar ao mapa</button>`
-        }`;
+        }
+        <small class="dica">Abra a mochila (tecla I) para trocar o equipamento.</small>`;
     }
     this.el.append(painel);
     painel.querySelector<HTMLButtonElement>("button")?.focus();
@@ -237,8 +242,9 @@ function botaoDeAcao(a: AcaoVisivel, n: number): string {
 function cartaoDeItem(item: ItemVisivel, n: number): string {
   return `<button type="button" class="item r${item.raridade}" data-item="${esc(item.chave)}">
     <span class="tecla">${n}</span>
+    <img class="item-icone" src="${iconeDoItem(item.chave)}" alt="" onerror="this.remove()" />
     <strong>${esc(item.nome)}</strong>
-    <small>${esc(RARIDADES[item.raridade] ?? "")} · ${esc(item.slot)}</small>
+    <small>${esc(RARIDADES[item.raridade] ?? "")} · ${esc(NOME_DO_SLOT[item.slot] ?? item.slot)}</small>
     <span>${esc(item.descricao)}</span>
   </button>`;
 }
@@ -257,16 +263,4 @@ function numeroFlutuante(alvo: Element | null, texto: string, classe: string): v
   n.textContent = texto;
   alvo.append(n);
   setTimeout(() => n.remove(), 900);
-}
-
-/**
- * Endereço completo de um arquivo de public/. Um url() relativo dentro do CSS do build
- * seria lido a partir da pasta assets/ e não acharia a arte.
- */
-function endereco(caminho: string): string {
-  return new URL(caminho, document.baseURI).href;
-}
-
-function esc(texto: string): string {
-  return texto.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }

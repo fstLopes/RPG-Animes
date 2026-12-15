@@ -191,14 +191,6 @@ body {
 }
 .hud .hud-sair {
   pointer-events: auto;
-  font: inherit;
-  font-weight: 600;
-  color: var(--texto);
-  background: var(--painel);
-  border: 1px solid var(--borda);
-  border-radius: 999px;
-  padding: 6px 12px;
-  cursor: pointer;
 }
 .hud .hud-sair[hidden] {
   display: none;
@@ -347,14 +339,15 @@ body {
   position: fixed;
   inset: 0;
   z-index: 20;
-  display: grid;
-  grid-template-rows: auto auto auto 1fr;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 8px;
   padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
   background:
-    radial-gradient(ellipse at 50% 38%, rgba(255, 210, 140, 0.25), transparent 60%),
+    linear-gradient(rgba(11, 13, 26, 0.55), rgba(11, 13, 26, 0.88)),
+    var(--cenario, none) center / cover no-repeat,
     linear-gradient(#1d3557 0%, #2a6f97 45%, #e9c46a 46%, #f4d58d 100%);
+  image-rendering: pixelated;
   overflow-y: auto;
   animation: batalha-entra 0.3s ease-out;
 }
@@ -375,6 +368,20 @@ body {
   width: 100%;
   margin: 0 auto;
   min-height: 240px;
+}
+/* Com cenário: a arena é o quadro 16:9 da arte, e os lutadores pisam no chão dela. */
+.batalha-arena.com-cenario {
+  aspect-ratio: 16 / 9;
+  /* Cabe na tela junto com o registro e os botões (que rolam se faltar espaço). */
+  width: min(760px, 100%, max(320px, calc((100dvh - 330px) * 16 / 9)));
+  flex: none;
+  min-height: 0;
+  padding: 10px 6% 7%;
+  box-sizing: border-box;
+  background: var(--cenario) center / 100% 100% no-repeat;
+  border: 12px solid transparent;
+  border-image: var(--ui-painel) 16 / 12px stretch;
+  align-items: end;
 }
 .lutador {
   display: grid;
@@ -517,6 +524,9 @@ body {
     opacity: 0;
   }
 }
+.batalha > * {
+  flex: none;
+}
 .batalha-grito {
   margin: 0 auto;
   font-style: italic;
@@ -564,40 +574,53 @@ body {
   gap: 2px;
   text-align: left;
   font: inherit;
-  color: var(--texto);
-  background: var(--painel);
-  border: 1px solid var(--borda);
-  border-radius: 10px;
-  padding: 10px 12px 10px 30px;
+  color: #fff4e0;
+  text-shadow: 0 1px 0 #2a140a;
+  background: none;
+  border: 12px solid transparent;
+  border-image: var(--ui-botao) 6 fill / 12px stretch;
+  image-rendering: pixelated;
+  padding: 0 2px 0 18px;
   cursor: pointer;
 }
 .batalha-acoes button:hover:not(:disabled),
 .batalha-fim button:hover {
-  border-color: var(--acento);
+  border-image-source: var(--ui-botao-hover);
+}
+.batalha-acoes button:active:not(:disabled),
+.batalha-fim button:active {
+  border-image-source: var(--ui-botao-apertado);
 }
 .batalha-acoes button:disabled {
-  opacity: 0.45;
+  border-image-source: var(--ui-botao-desativado);
+  color: #d8d8d8;
   cursor: default;
 }
 .batalha-acoes small,
 .batalha-fim small {
-  color: var(--texto-2);
+  color: #f1d9b5;
   font-size: 11px;
 }
 .tecla {
   position: absolute;
-  left: 9px;
-  top: 10px;
+  left: 0;
+  top: 0;
   font-size: 11px;
   font-weight: 800;
   color: var(--acento);
 }
 .batalha-fim {
-  background: var(--painel);
-  border-radius: 14px;
-  padding: 14px 16px;
+  background: none;
+  border: 24px solid transparent;
+  border-image: var(--ui-painel) 16 fill / 24px stretch;
+  image-rendering: pixelated;
+  padding: 0;
   display: grid;
   gap: 8px;
+  box-sizing: border-box;
+}
+.batalha-fim .dica {
+  text-align: center;
 }
 .batalha-fim h2 {
   margin: 0;
@@ -620,23 +643,39 @@ body {
 }
 .ofertas .item span:last-child {
   font-size: 12px;
-  color: var(--texto-2);
+  color: #f1d9b5;
 }
-.item.r1 {
-  border-color: #5fd08a;
+.ofertas .item {
+  padding-right: 44px;
 }
-.item.r2 {
-  border-color: #4ea8ff;
+.ofertas .item-icone {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  image-rendering: auto;
+  border-radius: 4px;
 }
-.item.r3 {
-  border-color: #b57bff;
+.ofertas .item strong {
+  color: var(--cor-raridade, #fff4e0);
 }
-.item.r4 {
-  border-color: #ffb547;
+.r1 {
+  --cor-raridade: #7ee2a2;
+}
+.r2 {
+  --cor-raridade: #7cc0ff;
+}
+.r3 {
+  --cor-raridade: #cfa2ff;
+}
+.r4 {
+  --cor-raridade: #ffcf6e;
 }
 .batalha-fim .link {
   background: none;
   border: none;
+  border-image: none;
   padding: 4px;
   text-align: center;
   color: var(--texto-2);
@@ -667,5 +706,364 @@ body {
   }
   .batalha-arena {
     min-height: 190px;
+  }
+}
+
+/* ── Botões redondos (HUD e menus) ──────────────────────────────────── */
+.redondo {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: var(--icone) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+  pointer-events: auto;
+  flex: none;
+}
+.redondo:hover,
+.redondo:focus-visible,
+.redondo[aria-pressed="true"] {
+  background-image: var(--icone-hover);
+}
+.redondo[data-botao="mochila"] {
+  --icone: var(--ui-botao-mochila);
+  --icone-hover: var(--ui-botao-mochila-hover);
+}
+.redondo[data-botao="sair"] {
+  --icone: var(--ui-botao-sair);
+  --icone-hover: var(--ui-botao-sair-hover);
+  width: 32px;
+  height: 32px;
+}
+.redondo[data-botao="fechar"] {
+  --icone: var(--ui-botao-fechar);
+  --icone-hover: var(--ui-botao-fechar-hover);
+}
+.hud-botoes {
+  position: fixed;
+  left: 10px;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  display: flex;
+  gap: 8px;
+  z-index: 5;
+}
+.hud-botoes .redondo {
+  width: 64px;
+  height: 64px;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+}
+.hud-botoes[hidden] {
+  display: none;
+}
+
+/* ── Botão de texto (9 fatias, cantos de 6 px desenhados em 2x) ───────── */
+.botao {
+  font: inherit;
+  font-weight: 700;
+  color: #fff4e0;
+  text-shadow: 0 1px 0 #2a140a;
+  background: none;
+  border: 12px solid transparent;
+  border-image: var(--ui-botao) 6 fill / 12px stretch;
+  image-rendering: pixelated;
+  padding: 0 6px;
+  min-height: 40px;
+  cursor: pointer;
+}
+.botao:hover:not(:disabled) {
+  border-image-source: var(--ui-botao-hover);
+}
+.botao:active:not(:disabled) {
+  border-image-source: var(--ui-botao-apertado);
+}
+.botao:disabled {
+  border-image-source: var(--ui-botao-desativado);
+  color: #d8d8d8;
+  cursor: default;
+}
+.botao.perigo {
+  border-image-source: var(--ui-botao-perigo);
+}
+
+/* ── Mochila ─────────────────────────────────────────────────────────── */
+.mochila {
+  --slot: 64px;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
+  background: rgba(5, 6, 14, 0.55);
+  animation: batalha-entra 0.15s ease-out;
+}
+.mochila[hidden] {
+  display: none;
+}
+.mochila-painel {
+  width: min(860px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+  border: 32px solid transparent;
+  border-image: var(--ui-painel) 16 fill / 32px stretch;
+  image-rendering: pixelated;
+  color: #fff4e0;
+}
+.mochila-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: -8px 0 8px;
+}
+.mochila-topo h2 {
+  margin: 0;
+  line-height: 1.2;
+  font: 400 28px "Anton", "Inter", sans-serif;
+  letter-spacing: 0.04em;
+  color: #ffcf6e;
+  text-shadow: 0 2px 0 #2a140a;
+}
+.mochila-corpo {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+}
+.mochila-heroi,
+.mochila-itens {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.mochila-retrato {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.retrato {
+  width: 64px;
+  height: 64px;
+  background-size: 1024px 64px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  flex: none;
+}
+.mochila-nivel {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+.mochila img,
+.mochila-nivel img,
+.atributo img {
+  image-rendering: pixelated;
+}
+.mochila-nivel img,
+.atributo img {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+}
+.mochila-linha {
+  display: grid;
+  gap: 4px;
+}
+.mochila-linha small {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f1d9b5;
+}
+.mochila-linha > div {
+  display: flex;
+  gap: 6px;
+}
+.slot {
+  position: relative;
+  width: var(--slot);
+  height: var(--slot);
+  padding: 0;
+  border: 0;
+  background: var(--ui-slot) center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+  flex: none;
+}
+.slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--moldura, none) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.slot.r0 {
+  --moldura: var(--ui-raridade-0);
+}
+.slot.r1 {
+  --moldura: var(--ui-raridade-1);
+}
+.slot.r2 {
+  --moldura: var(--ui-raridade-2);
+}
+.slot.r3 {
+  --moldura: var(--ui-raridade-3);
+}
+.slot.r4 {
+  --moldura: var(--ui-raridade-4);
+}
+.slot.equipado {
+  background-image: var(--ui-slot-equipado);
+}
+.slot.selecionado {
+  background-image: var(--ui-slot-selecionado);
+}
+.slot.selecionado::after {
+  opacity: 0.5;
+}
+.slot.vazio {
+  cursor: default;
+}
+.slot.vazio::after {
+  background: var(--lugar) center / 80% 80% no-repeat;
+  opacity: 0.8;
+}
+.slot img {
+  position: absolute;
+  inset: 16%;
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  image-rendering: auto;
+  border-radius: 3px;
+}
+.slot .maestria {
+  position: absolute;
+  left: 4px;
+  bottom: 2px;
+  font-size: 9px;
+  color: #ffcf6e;
+  text-shadow: 0 1px 0 #000;
+  z-index: 1;
+}
+.mochila-atributos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  font-size: 13px;
+}
+.atributo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.atributo strong {
+  margin-left: auto;
+}
+.atributo .mais {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  font: 800 14px/1 "Inter", sans-serif;
+  color: #2a140a;
+  background: #ffcf6e;
+  border: 2px solid #2a140a;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.mochila-pontos {
+  margin: 0;
+  font-size: 12px;
+  color: #ffcf6e;
+}
+.mochila-abas {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.mochila-abas .aba {
+  font: 700 12px "Inter", sans-serif;
+  color: #f1d9b5;
+  text-shadow: 0 1px 0 #2a140a;
+  background: none;
+  border: 8px solid transparent;
+  border-bottom-width: 4px;
+  border-image: var(--ui-aba) 8 8 4 fill / 8px 8px 4px stretch;
+  image-rendering: pixelated;
+  padding: 0 4px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.mochila-abas .aba[aria-selected="true"] {
+  border-image-source: var(--ui-aba-ativa);
+  color: #fff;
+}
+.mochila-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--slot));
+  gap: 6px;
+  min-height: calc(var(--slot) * 2 + 6px);
+  max-height: calc(var(--slot) * 3 + 12px);
+  overflow-y: auto;
+  padding: 4px;
+}
+.mochila-vazia {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  color: #f1d9b5;
+}
+.mochila-detalhe {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  min-height: 96px;
+  border: 16px solid transparent;
+  border-image: var(--ui-painel-claro) 16 fill / 16px stretch;
+  image-rendering: pixelated;
+  color: #3a2212;
+  font-size: 13px;
+}
+.mochila-detalhe p {
+  margin: 4px 0 6px;
+}
+.mochila-detalhe strong {
+  font-size: 15px;
+}
+.mochila-detalhe small {
+  display: block;
+  color: #6b4426;
+}
+.mochila-detalhe .detalhe-icone {
+  width: 56px;
+  height: 56px;
+  image-rendering: auto;
+  border-radius: 4px;
+  flex: none;
+}
+.mochila-detalhe .botao {
+  min-height: 36px;
+}
+.mochila-aviso {
+  margin: 0;
+  font-size: 13px;
+  color: #ffb3b3;
+}
+@media (max-width: 700px) {
+  .mochila {
+    --slot: 52px;
+    padding: 4px;
+  }
+  .mochila-painel {
+    border-width: 20px;
+    border-image-width: 20px;
+  }
+  .mochila-corpo {
+    grid-template-columns: 1fr;
+  }
+  .hud-botoes .redondo {
+    width: 48px;
+    height: 48px;
   }
 }

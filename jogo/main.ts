@@ -7,6 +7,8 @@ import { TelaDeBatalha } from "./batalha.ts";
 import { CenaDoMapa } from "./cena-do-mapa.ts";
 import { ApiDeConta, sessaoGuardada } from "./conta.ts";
 import { Dialogo } from "./dialogo.ts";
+import { aplicarArteDaInterface } from "./interface.ts";
+import { Mochila } from "./mochila.ts";
 import { Rede, enderecoDoServidor, type EstadoDaRede, type Identidade } from "./rede.ts";
 import "./estilo.css";
 
@@ -28,12 +30,34 @@ const api = servidor ? new ApiDeConta(servidor) : null;
 let rede: Rede | null = null;
 let identidade: Identidade | null = null;
 
+aplicarArteDaInterface();
 const dialogo = new Dialogo($("#dialogo"), $("#dialogo-nome"), $("#dialogo-texto"));
 const cena = new CenaDoMapa(cidade, { mover: (d) => rede?.mover(d) }, dialogo);
 const batalha = new TelaDeBatalha($("#batalha"), {
   acao: (id) => rede?.mandar({ t: "acao", id }),
   recompensa: (chave) => rede?.mandar({ t: "recompensa", chave }),
   fechou: () => cena.fimDaBatalha(),
+});
+const mochila = new Mochila($("#mochila"), {
+  equipar: (id) => rede?.mandar({ t: "equipar", id }),
+  equiparMelhores: () => rede?.mandar({ t: "equipar-melhores" }),
+  atributo: (atributo) => rede?.mandar({ t: "atributo", atributo }),
+  mudou(aberta) {
+    cena.menu(aberta);
+    botaoMochila.setAttribute("aria-pressed", String(aberta));
+  },
+});
+const botaoMochila = $<HTMLButtonElement>("#abrir-mochila");
+botaoMochila.addEventListener("click", () => abrirOuFecharMochila());
+function abrirOuFecharMochila() {
+  if (batalha.aberta || !entrada.hidden || !ultimaFicha) return;
+  mochila.alternar(cena.retrato().voce.cor);
+}
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if ((e.target as HTMLElement | null)?.closest("input, textarea")) return;
+  if (e.key === "i" || e.key === "I") abrirOuFecharMochila();
+  else if (e.key === "Escape" && mochila.aberta) mochila.fechar();
 });
 /** A tela de batalha só abre depois da transição; os turnos esperam por ela. */
 let aberturaDaBatalha: Promise<void> = Promise.resolve();
@@ -69,8 +93,10 @@ function mostrarEstado(estado: EstadoDaRede) {
 
 // ── Ficha do herói ─────────────────────────────────────────────────────
 const ficha = $("#ficha");
+const hudBotoes = $("#hud-botoes");
 function mostrarFicha(h: ResumoDoHeroi) {
   ficha.hidden = false;
+  hudBotoes.hidden = false;
   $("#ficha-nivel").textContent = `Nível ${h.nivel}`;
   $("#ficha-moedas").textContent = String(h.moedas);
   $("#ficha-xp").textContent = h.xpParaSubir ? `${h.xp}/${h.xpParaSubir} XP` : "Nível máximo";
@@ -79,6 +105,7 @@ function mostrarFicha(h: ResumoDoHeroi) {
   $("#ficha-pontos").hidden = h.pontos <= 0;
   $("#ficha-pontos-n").textContent = String(h.pontos);
   ultimaFicha = h;
+  mochila.atualizar(h);
 }
 let ultimaFicha: ResumoDoHeroi | null = null;
 for (const b of document.querySelectorAll<HTMLButtonElement>("[data-atributo]")) {
@@ -221,6 +248,7 @@ function receber(m: MensagemDoServidor) {
     case "trocar-mapa": {
       const mapa = mapaPorId(m.mapa);
       if (!mapa) return;
+      mochila.fechar();
       rede?.encerrar();
       rede = null;
       cena.trocarMapa(mapa);
@@ -229,11 +257,12 @@ function receber(m: MensagemDoServidor) {
       return;
     }
     case "batalha": {
+      mochila.fechar();
       cena.receber(m);
       const cor = cena.retrato().voce.cor;
       aberturaDaBatalha = new Promise((pronto) =>
         cena.transicaoDeBatalha(() => {
-          batalha.abrir(m.quadro, m.grito, cor);
+          batalha.abrir(m.quadro, m.grito, cor, cena.mapaAtual.tema);
           pronto();
         }),
       );
@@ -247,6 +276,7 @@ function receber(m: MensagemDoServidor) {
       return;
     case "aviso":
       if (batalha.aberta) batalha.aviso(m.texto);
+      else if (mochila.aberta) mochila.avisar(m.texto);
       return;
     case "boas-vindas":
       mostrarFicha(m.heroi);
@@ -260,8 +290,10 @@ function voltarParaEntrada(motivo: string | null, aba: Aba) {
   rede?.encerrar();
   rede = null;
   cena.travar();
+  mochila.fechar();
   identidade = null;
   ficha.hidden = true;
+  hudBotoes.hidden = true;
   selo.hidden = true;
   botaoSair.hidden = true;
   entrada.hidden = false;
@@ -282,5 +314,5 @@ void prepararEntrada("criar");
 
 // Para os testes no navegador.
 (window as unknown as { rpgAnimes: unknown }).rpgAnimes = {
-  estado: () => ({ ...cena.retrato(), batalhaAberta: batalha.aberta, ficha: ultimaFicha }),
+  estado: () => ({ ...cena.retrato(), batalhaAberta: batalha.aberta, mochilaAberta: mochila.aberta, ficha: ultimaFicha }),
 };

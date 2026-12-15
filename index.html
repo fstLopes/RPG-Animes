@@ -13,8 +13,12 @@
     <div class="hud" aria-live="polite">
       <span id="lugar" class="hud-lugar">Vila do Início</span>
       <span id="conexao" class="hud-conexao" data-estado="desligado" hidden>Offline</span>
-      <button id="sair-da-conta" class="hud-sair" type="button" hidden>Sair da conta</button>
+      <button id="sair-da-conta" class="redondo hud-sair" data-botao="sair" type="button" aria-label="Sair da conta" title="Sair da conta" hidden></button>
     </div>
+
+    <nav id="hud-botoes" class="hud-botoes" aria-label="Menus" hidden>
+      <button id="abrir-mochila" class="redondo" data-botao="mochila" type="button" aria-label="Mochila (I)" title="Mochila (I)" aria-pressed="false"></button>
+    </nav>
 
     <aside id="ficha" class="ficha" aria-label="Seu herói" hidden>
       <div class="ficha-linha">
@@ -32,6 +36,8 @@
         </div>
       </div>
     </aside>
+
+    <section id="mochila" class="mochila" role="dialog" aria-label="Mochila" hidden></section>
 
     <section id="batalha" class="batalha" role="dialog" aria-label="Batalha" hidden></section>
 
@@ -85,7 +91,7 @@
       </div>
 
       <p id="entrada-aviso" class="aviso" role="alert" hidden></p>
-      <small>Setas ou WASD para andar, Espaço para conversar. Encoste num inimigo para lutar (teclas 1 a 9 escolhem o golpe). No celular, toque e segure na direção, e toque num personagem ao lado para conversar.</small>
+      <small>Setas ou WASD para andar, Espaço para conversar. Encoste num inimigo para lutar (teclas 1 a 9 escolhem o golpe). A tecla I abre a mochila. No celular, toque e segure na direção, e toque num personagem ao lado para conversar.</small>
     </section>
 
     <script type="module" src="/jogo/main.ts"></script>

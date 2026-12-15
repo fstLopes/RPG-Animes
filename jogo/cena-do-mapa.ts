@@ -70,6 +70,8 @@ export class CenaDoMapa extends Phaser.Scene {
   private coletados = new Set<string>();
   /** Luta aberta: o herói não anda. */
   private emBatalha = false;
+  /** Menu aberto (mochila): o herói também não anda. */
+  private emMenu = false;
   private ultimoEmpurrao = 0;
   private teclas!: Record<"cima" | "baixo" | "esquerda" | "direita", Phaser.Input.Keyboard.Key[]>;
   private teclasDeConversa: Phaser.Input.Keyboard.Key[] = [];
@@ -166,6 +168,12 @@ export class CenaDoMapa extends Phaser.Scene {
     this.inimigos.clear();
   }
 
+  /** Abriu ou fechou um menu por cima do mapa. */
+  menu(aberto: boolean): void {
+    this.emMenu = aberto;
+    this.toque = null;
+  }
+
   /** A luta terminou: o herói volta a andar. */
   fimDaBatalha(): void {
     this.emBatalha = false;
@@ -181,7 +189,7 @@ export class CenaDoMapa extends Phaser.Scene {
       if (conversar) this.dialogo.avancar();
       return;
     }
-    if (this.andando || this.emBatalha) return;
+    if (this.andando || this.emBatalha || this.emMenu) return;
     if (conversar) {
       const frente = aFrente(this.heroi.x, this.heroi.y, this.heroi.direcao);
       const npc = npcEm(this.mapa, frente.x, frente.y);
