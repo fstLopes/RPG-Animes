@@ -3,12 +3,8 @@
 import { DurableObject } from "cloudflare:workers";
 import { mapaPorId } from "../../compartilhado/mapas/index.ts";
 import type { MensagemDoServidor } from "../../compartilhado/protocolo.ts";
+import { cofre, type Env } from "./ambiente.ts";
 import { Sala, type Conexao, type EstadoDaConexao } from "./sala.ts";
-
-export interface Env {
-  SALAS: DurableObjectNamespace<SalaDoMapa>;
-  ORIGENS_PERMITIDAS: string;
-}
 
 export class SalaDoMapa extends DurableObject<Env> {
   private sala: Sala | null = null;
@@ -29,7 +25,7 @@ export class SalaDoMapa extends DurableObject<Env> {
 
   override async webSocketMessage(ws: WebSocket, mensagem: string | ArrayBuffer): Promise<void> {
     const sala = await this.salaAtual();
-    sala?.receber(this.conexao(ws), typeof mensagem === "string" ? mensagem : null);
+    await sala?.receber(this.conexao(ws), typeof mensagem === "string" ? mensagem : null);
   }
 
   override async webSocketClose(ws: WebSocket): Promise<void> {
@@ -46,10 +42,17 @@ export class SalaDoMapa extends DurableObject<Env> {
     if (this.sala) return this.sala;
     const mapa = mapaPorId((await this.ctx.storage.get<string>("mapa")) ?? "");
     if (!mapa) return null;
-    this.sala = new Sala(mapa, () => this.ctx.getWebSockets().map((ws) => this.conexao(ws)), {
-      agora: () => Date.now(),
-      novoId: () => crypto.randomUUID().slice(0, 8),
-    });
+    this.sala = new Sala(
+      mapa,
+      () => this.ctx.getWebSockets().map((ws) => this.conexao(ws)),
+      { agora: () => Date.now(), novoId: () => crypto.randomUUID().slice(0, 8) },
+      {
+        sessao: async (token) => (await cofre(this.env).sessao(token)) ?? null,
+        salvarPosicao: async (contaId, posicao) => {
+          await cofre(this.env).salvarPosicao(contaId, posicao);
+        },
+      },
+    );
     return this.sala;
   }
 
@@ -59,6 +62,9 @@ export class SalaDoMapa extends DurableObject<Env> {
     const conexao: Conexao = {
       get estado() {
         return (ws.deserializeAttachment() as EstadoDaConexao | null) ?? null;
+      },
+      get aberta() {
+        return ws.readyState === WebSocket.OPEN;
       },
       guardar(estado) {
         ws.serializeAttachment(estado);

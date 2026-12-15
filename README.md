@@ -6,7 +6,11 @@ mesmos itens, formas, inimigos e regras de combate, agora num mundo onde você a
 O plano completo (o que veio do jogo antigo, as etapas e as opções de online) está no documento
 "Plano: RPG Animes top-down" do projeto.
 
-## Estado atual: etapa 1
+## Estado atual: etapa 2
+
+- **Conta**: criar conta (usuário, nome no jogo e senha), entrar, continuar depois de recarregar e sair.
+  O herói volta para onde parou. A mesma conta joga em um lugar só: entrar em outro aparelho
+  derruba o anterior. Também dá para jogar sem conta (nada fica salvo).
 
 - **Vila do Início**: mapa de 40 × 28 tiles com casas, praça, fonte, rio e pontes.
 - **Movimento em grade** (4 direções): setas ou WASD; no celular, toque e segure na direção.
@@ -27,7 +31,7 @@ O plano completo (o que veio do jogo antigo, as etapas e as opções de online) 
 | Pasta | O que tem |
 |---|---|
 | `jogo/` | O jogo no navegador (Vite + TypeScript + [Phaser 4](https://phaser.io)) |
-| `servidor/` | Servidor na Cloudflare: um Worker e um Durable Object por mapa (`SalaDoMapa`) |
+| `servidor/` | Servidor na Cloudflare: um Worker, um Durable Object por mapa (`SalaDoMapa`) e um com as contas (`CofreDeContas`, SQLite) |
 | `compartilhado/` | O que o jogo e o servidor usam juntos: mapas, regras de passo e o protocolo |
 | `nucleo/` | Regras, dados e ícones da Torre do Eclipse |
 | `public/` | Ícones dos itens, marca e licenças das fontes |
@@ -70,6 +74,19 @@ Mensagens JSON por WebSocket em `/sala/<mapa>` (tipos em `compartilhado/protocol
 
 | Do jogo | Do servidor |
 |---|---|
-| `entrar { nome }` | `boas-vindas { voce, outros, mapa }` |
+| `entrar { nome }` (sem conta) ou `entrar { token }` | `boas-vindas { voce, outros, mapa }` |
 | `mover { direcao, seq }` | `entrou { jogador }`, `moveu { id, x, y, direcao }`, `saiu { id }` |
-| | `corrigir { x, y, direcao, seq }` quando um passo é recusado, `erro { motivo }` |
+| | `corrigir { x, y, direcao, seq }` quando um passo é recusado, `erro { codigo, motivo }` |
+
+Contas por HTTP no mesmo servidor (a sessão vai em `Authorization: Bearer <token>`, porque o jogo
+fica em outro domínio):
+
+| Rota | O que faz |
+|---|---|
+| `POST /conta/criar` `{ usuario, nome, senha }` | Cria a conta e devolve `{ token, perfil }` |
+| `POST /conta/entrar` `{ usuario, senha }` | Devolve `{ token, perfil }`; 5 erros seguidos bloqueiam por 15 minutos |
+| `GET /conta/eu` | Perfil da sessão, ou 401 |
+| `POST /conta/sair` | Encerra a sessão |
+
+Senhas com PBKDF2-SHA256 (100 mil iterações, sal por conta); o servidor guarda só o resumo do token.
+Sessões duram 30 dias. A posição é salva ao sair e, andando, no máximo a cada 5 segundos.

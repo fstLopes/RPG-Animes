@@ -106,10 +106,12 @@ body {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   width: min(360px, calc(100vw - 32px));
   display: grid;
   gap: 10px;
-  padding: 24px;
+  padding: 20px 24px;
   background: var(--painel);
   border: 1px solid var(--borda);
   border-radius: 16px;
@@ -133,6 +135,73 @@ body {
 .entrada small {
   margin: 0;
   color: var(--texto-2);
+}
+.entrada form {
+  display: grid;
+  gap: 8px;
+}
+.entrada form[hidden],
+.entrada [hidden] {
+  display: none;
+}
+.abas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: #070914;
+  border-radius: 12px;
+  margin-bottom: 4px;
+}
+.entrada .abas button {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 4px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--texto-2);
+}
+.entrada .abas button[aria-selected="true"] {
+  background: var(--acento);
+  color: #1a1206;
+}
+.entrada .abas button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.entrada .link {
+  background: transparent;
+  color: var(--texto-2);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: underline;
+}
+.entrada-continuar {
+  display: grid;
+  gap: 10px;
+}
+.aviso {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid rgba(255, 107, 107, 0.5);
+  color: #ffd6d6;
+  font-size: 14px;
+}
+.hud .hud-sair {
+  pointer-events: auto;
+  font: inherit;
+  font-weight: 600;
+  color: var(--texto);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.hud .hud-sair[hidden] {
+  display: none;
 }
 .entrada label {
   text-align: left;

@@ -85,6 +85,15 @@ export class CenaDaVila extends Phaser.Scene {
     this.input.keyboard?.enableGlobalCapture();
   }
 
+  /** Volta para a tela de entrada: o herói para e os outros jogadores somem. */
+  travar(): void {
+    this.controlavel = false;
+    this.toque = null;
+    this.input.keyboard?.disableGlobalCapture();
+    for (const b of this.outros.values()) this.removerBoneco(b);
+    this.outros.clear();
+  }
+
   override update(): void {
     this.posicionarNomes();
     if (!this.controlavel) return;

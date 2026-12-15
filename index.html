@@ -13,6 +13,7 @@
     <div class="hud" aria-live="polite">
       <span id="lugar" class="hud-lugar">Vila do Início</span>
       <span id="conexao" class="hud-conexao" data-estado="desligado" hidden>Offline</span>
+      <button id="sair-da-conta" class="hud-sair" type="button" hidden>Sair da conta</button>
     </div>
 
     <div id="dialogo" class="dialogo" role="dialog" aria-live="polite" hidden>
@@ -21,15 +22,52 @@
       <small>Espaço ou toque para continuar</small>
     </div>
 
-    <form id="entrada" class="entrada">
+    <section id="entrada" class="entrada" aria-labelledby="entrada-titulo">
       <img class="entrada-logo" src="./marca/logo-icon.svg" alt="" width="72" height="72" />
-      <h1>RPG Animes</h1>
-      <p>Escolha o nome que os outros jogadores vão ver.</p>
-      <label for="nome">Seu nome</label>
-      <input id="nome" name="nome" autocomplete="nickname" minlength="2" maxlength="16" required pattern="[\p{L}\p{N} _\-]{2,16}" />
-      <button type="submit">Entrar na vila</button>
+      <h1 id="entrada-titulo">RPG Animes</h1>
+
+      <div id="continuar" class="entrada-continuar" hidden>
+        <p>Bem-vindo de volta, <strong id="continuar-nome"></strong>!</p>
+        <button id="botao-continuar" type="button">Continuar</button>
+        <button id="trocar-conta" type="button" class="link">Usar outra conta</button>
+      </div>
+
+      <div id="escolha">
+        <div class="abas" role="tablist" aria-label="Como entrar">
+          <button type="button" role="tab" data-aba="criar">Criar conta</button>
+          <button type="button" role="tab" data-aba="entrar">Entrar</button>
+          <button type="button" role="tab" data-aba="convidado">Sem conta</button>
+        </div>
+
+        <form id="form-criar" data-aba="criar" hidden>
+          <label for="criar-usuario">Usuário (para entrar)</label>
+          <input id="criar-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" pattern="[a-zA-Z0-9_]{3,20}" required />
+          <label for="criar-nome">Nome no jogo</label>
+          <input id="criar-nome" name="nome" autocomplete="nickname" minlength="2" maxlength="16" required />
+          <label for="criar-senha">Senha</label>
+          <input id="criar-senha" name="senha" type="password" autocomplete="new-password" minlength="8" maxlength="128" required />
+          <button type="submit">Criar conta e jogar</button>
+        </form>
+
+        <form id="form-entrar" data-aba="entrar" hidden>
+          <label for="entrar-usuario">Usuário</label>
+          <input id="entrar-usuario" name="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+          <label for="entrar-senha">Senha</label>
+          <input id="entrar-senha" name="senha" type="password" autocomplete="current-password" required />
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form id="form-convidado" data-aba="convidado" hidden>
+          <label for="convidado-nome">Nome no jogo</label>
+          <input id="convidado-nome" name="nome" autocomplete="nickname" minlength="2" maxlength="16" required />
+          <button type="submit">Jogar sem conta</button>
+          <small>Sem conta, o jogo não lembra onde você parou.</small>
+        </form>
+      </div>
+
+      <p id="entrada-aviso" class="aviso" role="alert" hidden></p>
       <small>Setas ou WASD para andar, Espaço para conversar. No celular, toque e segure na direção, e toque num personagem ao lado para conversar.</small>
-    </form>
+    </section>
 
     <script type="module" src="/jogo/main.ts"></script>
   </body>

@@ -1,5 +1,6 @@
 // Mensagens trocadas entre o jogo e o servidor por WebSocket (JSON).
 // O servidor é quem decide a posição: o jogo prevê o passo e corrige se for recusado.
+import { tokenValido } from "./contas.ts";
 import { DIRECOES, type Direcao } from "./mapa.ts";
 
 /** Tempo de um passo no jogo. */
@@ -24,7 +25,10 @@ export interface Jogador {
 export const CORES_DOS_HEROIS = 8;
 
 export type MensagemDoCliente =
+  /** Sem conta (convidado): só o nome, nada é salvo. */
   | { t: "entrar"; nome: string }
+  /** Com conta: o servidor busca o nome e a última posição. */
+  | { t: "entrar"; token: string }
   | { t: "mover"; direcao: Direcao; seq: number };
 
 export type MensagemDoServidor =
@@ -33,7 +37,12 @@ export type MensagemDoServidor =
   | { t: "moveu"; id: string; x: number; y: number; direcao: Direcao }
   | { t: "corrigir"; x: number; y: number; direcao: Direcao; seq: number }
   | { t: "saiu"; id: string }
-  | { t: "erro"; motivo: string };
+  | { t: "erro"; codigo: CodigoDeErro; motivo: string };
+
+export type CodigoDeErro = "mensagem-invalida" | "sala-cheia" | "sessao-invalida" | "outro-aparelho";
+
+/** Código de fechamento do WebSocket quando o jogo não deve reconectar sozinho. */
+export const FECHAMENTO_SEM_VOLTA = 4001;
 
 /** Nome visível: 2 a 16 letras, números, espaço, hífen ou sublinhado. */
 export function limparNome(bruto: unknown): string | null {
@@ -56,6 +65,7 @@ export function lerMensagemDoCliente(texto: unknown): MensagemDoCliente | null {
   if (typeof dados !== "object" || dados === null) return null;
   const m = dados as Record<string, unknown>;
   if (m.t === "entrar") {
+    if (m.token !== undefined) return tokenValido(m.token) && m.nome === undefined ? { t: "entrar", token: m.token } : null;
     const nome = limparNome(m.nome);
     return nome ? { t: "entrar", nome } : null;
   }

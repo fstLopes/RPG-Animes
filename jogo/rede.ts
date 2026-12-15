@@ -1,13 +1,18 @@
 // Conexão com a sala do mapa no servidor. Reconecta sozinha; sem servidor, o jogo
 // continua funcionando (offline).
 import type { Direcao } from "../compartilhado/mapa.ts";
-import type { MensagemDoCliente, MensagemDoServidor } from "../compartilhado/protocolo.ts";
+import { FECHAMENTO_SEM_VOLTA, type MensagemDoCliente, type MensagemDoServidor } from "../compartilhado/protocolo.ts";
+
+/** Quem entra na sala: convidado (nome) ou conta (token da sessão). */
+export type Identidade = { nome: string } | { token: string };
 
 export type EstadoDaRede = "desligado" | "conectando" | "online";
 
 export interface Ouvintes {
   mensagem(m: MensagemDoServidor): void;
   estado(e: EstadoDaRede): void;
+  /** O servidor recusou a sessão ou a conta entrou em outro lugar: não reconecta. */
+  recusado(motivo: Extract<MensagemDoServidor, { t: "erro" }>): void;
 }
 
 /** Endereço do servidor: definido no build (VITE_SERVIDOR_URL) ou o servidor local. */
@@ -27,7 +32,7 @@ export class Rede {
   constructor(
     private readonly servidor: string | null,
     private readonly mapa: string,
-    private readonly nome: string,
+    private readonly identidade: Identidade,
     private readonly ouvintes: Ouvintes,
   ) {}
 
@@ -41,7 +46,7 @@ export class Rede {
     this.ws = ws;
     ws.addEventListener("open", () => {
       this.tentativas = 0;
-      this.enviar({ t: "entrar", nome: this.nome });
+      this.enviar({ t: "entrar", ...this.identidade });
     });
     ws.addEventListener("message", (e) => {
       let m: MensagemDoServidor;
@@ -51,10 +56,16 @@ export class Rede {
         return;
       }
       if (m.t === "boas-vindas") this.ouvintes.estado("online");
+      if (m.t === "erro" && (m.codigo === "sessao-invalida" || m.codigo === "outro-aparelho")) {
+        this.parada = true;
+        this.ouvintes.recusado(m);
+        return;
+      }
       this.ouvintes.mensagem(m);
     });
-    ws.addEventListener("close", () => {
+    ws.addEventListener("close", (e) => {
       if (this.ws !== ws) return;
+      if (e.code === FECHAMENTO_SEM_VOLTA) this.parada = true;
       this.ws = null;
       this.ouvintes.estado(this.parada ? "desligado" : "conectando");
       if (this.parada) return;
@@ -69,7 +80,9 @@ export class Rede {
 
   encerrar(): void {
     this.parada = true;
-    this.ws?.close();
+    const ws = this.ws;
+    this.ws = null;
+    ws?.close();
   }
 
   private enviar(m: MensagemDoCliente): void {
