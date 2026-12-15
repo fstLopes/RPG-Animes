@@ -8,6 +8,16 @@ import "./estilo.css";
 
 const CHAVE_DO_NOME = "rpg-animes:nome";
 
+/** O nome lembrado é só uma conveniência: sem localStorage (aba privada, página embutida) o jogo segue. */
+function lembrarNome(nome?: string): string {
+  try {
+    if (nome !== undefined) localStorage.setItem(CHAVE_DO_NOME, nome);
+    return localStorage.getItem(CHAVE_DO_NOME) ?? "";
+  } catch {
+    return nome ?? "";
+  }
+}
+
 let rede: Rede | null = null;
 const dialogo = new Dialogo(
   document.querySelector<HTMLElement>("#dialogo")!,
@@ -30,7 +40,7 @@ const formulario = document.querySelector<HTMLFormElement>("#entrada")!;
 const campo = document.querySelector<HTMLInputElement>("#nome")!;
 const selo = document.querySelector<HTMLElement>("#conexao")!;
 document.querySelector("#lugar")!.textContent = cidade.nome;
-campo.value = localStorage.getItem(CHAVE_DO_NOME) ?? "";
+campo.value = lembrarNome();
 campo.focus();
 
 const TEXTO_DO_ESTADO: Record<EstadoDaRede, string> = {
@@ -53,7 +63,7 @@ formulario.addEventListener("submit", (e) => {
     campo.reportValidity();
     return;
   }
-  localStorage.setItem(CHAVE_DO_NOME, nome);
+  lembrarNome(nome);
   formulario.hidden = true;
   campo.blur();
   cena.liberar(nome);
