@@ -23,6 +23,19 @@ const LEGENDA: Record<string, Tile> = {
 /** Tiles onde não se pode pisar. */
 const BLOQUEIAM: ReadonlySet<Tile> = new Set<Tile>(["agua", "arvore", "telhado", "parede", "porta", "fonte"]);
 
+/** Personagem parado no mapa. Ocupa o tile onde está. */
+export interface Npc {
+  id: string;
+  nome: string;
+  /** Folha em public/arte/npcs/<sprite>.png (mesmo formato do herói). */
+  sprite: string;
+  x: number;
+  y: number;
+  direcao: Direcao;
+  /** O que diz quando o jogador conversa (uma fala por caixa). */
+  falas: string[];
+}
+
 export interface Mapa {
   id: string;
   nome: string;
@@ -31,9 +44,10 @@ export interface Mapa {
   /** `tiles[y][x]` */
   tiles: Tile[][];
   inicio: { x: number; y: number };
+  npcs: Npc[];
 }
 
-export function lerMapa(id: string, nome: string, linhas: string[]): Mapa {
+export function lerMapa(id: string, nome: string, linhas: string[], npcs: Npc[] = []): Mapa {
   const largura = linhas[0]?.length ?? 0;
   let inicio: { x: number; y: number } | null = null;
   const tiles = linhas.map((linha, y) => {
@@ -46,7 +60,14 @@ export function lerMapa(id: string, nome: string, linhas: string[]): Mapa {
     });
   });
   if (!inicio) throw new Error(`Mapa ${id}: falta o ponto de chegada "@".`);
-  return { id, nome, largura, altura: linhas.length, tiles, inicio };
+  const chegada: { x: number; y: number } = inicio;
+  const mapa: Mapa = { id, nome, largura, altura: linhas.length, tiles, inicio: chegada, npcs: [] };
+  for (const npc of npcs) {
+    if (!passavel(mapa, npc.x, npc.y)) throw new Error(`Mapa ${id}: ${npc.id} está num tile bloqueado ou ocupado.`);
+    if (npc.x === chegada.x && npc.y === chegada.y) throw new Error(`Mapa ${id}: ${npc.id} está na chegada.`);
+    mapa.npcs.push(npc);
+  }
+  return mapa;
 }
 
 export type Direcao = "cima" | "baixo" | "esquerda" | "direita";
@@ -63,9 +84,28 @@ export function tileEm(mapa: Mapa, x: number, y: number): Tile | null {
   return mapa.tiles[y]?.[x] ?? null;
 }
 
+export function npcEm(mapa: Mapa, x: number, y: number): Npc | null {
+  return mapa.npcs.find((n) => n.x === x && n.y === y) ?? null;
+}
+
 export function passavel(mapa: Mapa, x: number, y: number): boolean {
   const tile = tileEm(mapa, x, y);
-  return tile !== null && !BLOQUEIAM.has(tile);
+  return tile !== null && !BLOQUEIAM.has(tile) && !npcEm(mapa, x, y);
+}
+
+/** Tile à frente de quem está em (x, y) olhando para a direção. */
+export function aFrente(x: number, y: number, direcao: Direcao): { x: number; y: number } {
+  const { dx, dy } = DESLOCAMENTO[direcao];
+  return { x: x + dx, y: y + dy };
+}
+
+/** Direção de (x, y) para um vizinho em (x2, y2), ou null se não for vizinho. */
+export function direcaoPara(x: number, y: number, x2: number, y2: number): Direcao | null {
+  for (const d of DIRECOES) {
+    const f = aFrente(x, y, d);
+    if (f.x === x2 && f.y === y2) return d;
+  }
+  return null;
 }
 
 /** Um passo na direção dada. Se o destino bloqueia, o herói só vira. */

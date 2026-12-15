@@ -2,13 +2,19 @@ import Phaser from "phaser";
 import { cidade } from "../compartilhado/mapas/cidade.ts";
 import { limparNome } from "../compartilhado/protocolo.ts";
 import { CenaDaVila } from "./cena-da-vila.ts";
+import { Dialogo } from "./dialogo.ts";
 import { Rede, enderecoDoServidor, type EstadoDaRede } from "./rede.ts";
 import "./estilo.css";
 
 const CHAVE_DO_NOME = "rpg-animes:nome";
 
 let rede: Rede | null = null;
-const cena = new CenaDaVila(cidade, { mover: (d) => rede?.mover(d) });
+const dialogo = new Dialogo(
+  document.querySelector<HTMLElement>("#dialogo")!,
+  document.querySelector<HTMLElement>("#dialogo-nome")!,
+  document.querySelector<HTMLElement>("#dialogo-texto")!,
+);
+const cena = new CenaDaVila(cidade, { mover: (d) => rede?.mover(d) }, dialogo);
 
 new Phaser.Game({
   type: Phaser.AUTO,

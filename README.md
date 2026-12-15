@@ -10,12 +10,17 @@ O plano completo (o que veio do jogo antigo, as etapas e as opções de online) 
 
 - **Vila do Início**: mapa de 40 × 28 tiles com casas, praça, fonte, rio e pontes.
 - **Movimento em grade** (4 direções): setas ou WASD; no celular, toque e segure na direção.
+  Espaço, Enter ou E para conversar.
 - **Online**: quem está na vila se vê andando em tempo real, com nome e cor de roupa.
   O servidor confere cada passo (parede, água, velocidade) e corrige o jogo se precisar.
 - **Sem servidor** o jogo abre do mesmo jeito e você anda sozinho ("Offline").
 - **Núcleo** copiado da Torre do Eclipse em `nucleo/` (tipos, 605 itens, 9 torres, motor de combate,
   progressão), com os testes de regras. Ainda não aparece na tela: entra na etapa 3 (primeira luta).
-- A arte da vila e dos heróis é provisória, desenhada em código (`jogo/texturas.ts`).
+- **NPCs**: Lojista, Curandeira e Treinador ficam na praça. Encoste e aperte Espaço (ou toque neles)
+  para conversar. Loja, cura e treino de verdade entram nas próximas etapas.
+- **Arte** em `public/arte/`: `vila/tiles.png` (11 tiles de 32 px na ordem de `TILES`),
+  `herois/heroi-0..7.png` e `npcs/*.png` (8 quadros de 32 px: baixo, esquerda, direita e cima,
+  parado e andando).
 
 ## Estrutura
 

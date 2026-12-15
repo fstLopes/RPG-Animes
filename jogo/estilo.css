@@ -164,3 +164,39 @@ body {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
+
+.dialogo {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 24px));
+  padding: 14px 18px 12px;
+  background: var(--painel);
+  border: 2px solid var(--acento);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  user-select: none;
+}
+.dialogo[hidden] {
+  display: none;
+}
+.dialogo strong {
+  font-family: "Anton", "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  color: var(--acento);
+}
+.dialogo p {
+  margin: 6px 0 8px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.dialogo small {
+  display: block;
+  text-align: right;
+  color: var(--texto-2);
+  font-size: 12px;
+}

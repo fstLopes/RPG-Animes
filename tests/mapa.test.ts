@@ -46,6 +46,15 @@ describe("mapas", () => {
     assert.deepEqual(passo(m, 0, 1, "esquerda"), { x: 0, y: 1, andou: false });
   });
 
+  test("NPCs ocupam o tile e não podem ficar em lugar bloqueado", () => {
+    const npc = { id: "n", nome: "N", sprite: "lojista", x: 1, y: 2, direcao: "cima" as const, falas: ["Oi"] };
+    const m = lerMapa("t", "Teste", ["T~.", ".@H", "..."], [npc]);
+    assert.deepEqual(passo(m, 1, 1, "baixo"), { x: 1, y: 1, andou: false });
+    assert.throws(() => lerMapa("t", "T", ["T~.", ".@H", "..."], [{ ...npc, x: 1, y: 0 }]), /bloqueado/);
+    assert.throws(() => lerMapa("t", "T", ["T~.", ".@H", "..."], [{ ...npc, x: 1, y: 1 }]), /chegada/);
+    assert.deepEqual(cidade.npcs.map((n) => n.id), ["lojista", "curandeiro", "treinador"]);
+  });
+
   test("desenho inválido é recusado", () => {
     assert.throws(() => lerMapa("t", "T", ["..", "."]), /colunas/);
     assert.throws(() => lerMapa("t", "T", ["..", ".."]), /chegada/);
