@@ -64,12 +64,12 @@ export class TelaDeBatalha {
         <div class="lutador heroi">
           <div class="barra"><span class="rotulo">Você</span><i class="pv"></i><b class="pv-texto"></b></div>
           <div class="barra energia"><i class="en"></i><b class="en-texto"></b></div>
-          <div class="sprite heroi-sprite" style="--folha:url(arte/herois/heroi-${corDoHeroi}.png)"></div>
+          <div class="sprite heroi-sprite" style="background-image:url(${endereco(`arte/herois/heroi-${corDoHeroi}.png`)})"></div>
         </div>
         <div class="lutador inimigo">
           <div class="barra"><span class="rotulo">${esc(quadro.inimigo.nome)}</span><i class="pv"></i><b class="pv-texto"></b></div>
           <p class="intencao"></p>
-          <div class="sprite inimigo-sprite${quadro.inimigo.chefe ? " grande" : ""}" style="--folha:url(arte/inimigos/${tipo?.sprite ?? ""}.png)"></div>
+          <div class="sprite inimigo-sprite${quadro.inimigo.chefe ? " grande" : ""}" style="background-image:url(${endereco(`arte/inimigos/${tipo?.sprite ?? ""}.png`)})"></div>
         </div>
       </div>
       <p class="batalha-grito">“${esc(grito)}”</p>
@@ -257,6 +257,14 @@ function numeroFlutuante(alvo: Element | null, texto: string, classe: string): v
   n.textContent = texto;
   alvo.append(n);
   setTimeout(() => n.remove(), 900);
+}
+
+/**
+ * Endereço completo de um arquivo de public/. Um url() relativo dentro do CSS do build
+ * seria lido a partir da pasta assets/ e não acharia a arte.
+ */
+function endereco(caminho: string): string {
+  return new URL(caminho, document.baseURI).href;
 }
 
 function esc(texto: string): string {
