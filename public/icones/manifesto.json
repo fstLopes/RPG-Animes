@@ -1,0 +1,7484 @@
+{
+  "itens": {
+    "resp_agua": {
+      "chave": "resp_agua",
+      "nome": "Respiração da Água",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/resp_agua.webp"
+    },
+    "resp_chamas": {
+      "chave": "resp_chamas",
+      "nome": "Respiração das Chamas",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/resp_chamas.webp"
+    },
+    "resp_trovao": {
+      "chave": "resp_trovao",
+      "nome": "Respiração do Trovão",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/resp_trovao.webp"
+    },
+    "resp_fera": {
+      "chave": "resp_fera",
+      "nome": "Respiração da Fera",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/resp_fera.webp"
+    },
+    "resp_inseto": {
+      "chave": "resp_inseto",
+      "nome": "Respiração do Inseto",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/resp_inseto.webp"
+    },
+    "resp_nevoa": {
+      "chave": "resp_nevoa",
+      "nome": "Respiração da Névoa",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/resp_nevoa.webp"
+    },
+    "resp_vento": {
+      "chave": "resp_vento",
+      "nome": "Respiração do Vento",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/resp_vento.webp"
+    },
+    "resp_pedra": {
+      "chave": "resp_pedra",
+      "nome": "Respiração da Pedra",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/resp_pedra.webp"
+    },
+    "resp_sol": {
+      "chave": "resp_sol",
+      "nome": "Respiração do Sol",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/resp_sol.webp"
+    },
+    "resp_lua": {
+      "chave": "resp_lua",
+      "nome": "Respiração da Lua",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/resp_lua.webp"
+    },
+    "ds_haori": {
+      "chave": "ds_haori",
+      "nome": "Haori Xadrez",
+      "obra": "Demon Slayer",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/ds_haori.webp"
+    },
+    "ds_uniforme": {
+      "chave": "ds_uniforme",
+      "nome": "Uniforme da Corporação",
+      "obra": "Demon Slayer",
+      "slot": "calca",
+      "raridade": 1,
+      "arquivo": "itens/ds_uniforme.webp"
+    },
+    "ds_hanafuda": {
+      "chave": "ds_hanafuda",
+      "nome": "Brincos Hanafuda",
+      "obra": "Demon Slayer",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/ds_hanafuda.webp"
+    },
+    "ds_sandalias": {
+      "chave": "ds_sandalias",
+      "nome": "Sandálias do Caçador",
+      "obra": "Demon Slayer",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/ds_sandalias.webp"
+    },
+    "ds_mascara": {
+      "chave": "ds_mascara",
+      "nome": "Máscara de Raposa",
+      "obra": "Demon Slayer",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/ds_mascara.webp"
+    },
+    "db_kame": {
+      "chave": "db_kame",
+      "nome": "Kamehameha",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/db_kame.webp"
+    },
+    "db_galick": {
+      "chave": "db_galick",
+      "nome": "Galick Gun",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/db_galick.webp"
+    },
+    "db_kienzan": {
+      "chave": "db_kienzan",
+      "nome": "Kienzan",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/db_kienzan.webp"
+    },
+    "db_makanko": {
+      "chave": "db_makanko",
+      "nome": "Makankōsappō",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_makanko.webp"
+    },
+    "db_big_bang": {
+      "chave": "db_big_bang",
+      "nome": "Big Bang Attack",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_big_bang.webp"
+    },
+    "db_genki": {
+      "chave": "db_genki",
+      "nome": "Genki Dama",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/db_genki.webp"
+    },
+    "db_final_flash": {
+      "chave": "db_final_flash",
+      "nome": "Final Flash",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/db_final_flash.webp"
+    },
+    "db_armadura": {
+      "chave": "db_armadura",
+      "nome": "Armadura Saiyajin",
+      "obra": "Dragon Ball",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/db_armadura.webp"
+    },
+    "db_scouter": {
+      "chave": "db_scouter",
+      "nome": "Scouter",
+      "obra": "Dragon Ball",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/db_scouter.webp"
+    },
+    "db_botasp": {
+      "chave": "db_botasp",
+      "nome": "Botas Saiyajin",
+      "obra": "Dragon Ball",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/db_botasp.webp"
+    },
+    "db_gi": {
+      "chave": "db_gi",
+      "nome": "Gi da Escola da Tartaruga",
+      "obra": "Dragon Ball",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/db_gi.webp"
+    },
+    "db_manto": {
+      "chave": "db_manto",
+      "nome": "Manto do Piccolo",
+      "obra": "Dragon Ball",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/db_manto.webp"
+    },
+    "db_anel": {
+      "chave": "db_anel",
+      "nome": "Anel de Treinamento",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/db_anel.webp"
+    },
+    "db_capsula": {
+      "chave": "db_capsula",
+      "nome": "Cápsula de Emergência",
+      "obra": "Dragon Ball",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/db_capsula.webp"
+    },
+    "db_nuvem": {
+      "chave": "db_nuvem",
+      "nome": "Nuvem Voadora",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/db_nuvem.webp"
+    },
+    "op_shigure": {
+      "chave": "op_shigure",
+      "nome": "Shigure",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/op_shigure.webp"
+    },
+    "op_kitetsu": {
+      "chave": "op_kitetsu",
+      "nome": "Sandai Kitetsu",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/op_kitetsu.webp"
+    },
+    "op_shusui": {
+      "chave": "op_shusui",
+      "nome": "Shusui",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/op_shusui.webp"
+    },
+    "op_enma": {
+      "chave": "op_enma",
+      "nome": "Enma",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/op_enma.webp"
+    },
+    "op_yoru": {
+      "chave": "op_yoru",
+      "nome": "Yoru",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/op_yoru.webp"
+    },
+    "op_clima": {
+      "chave": "op_clima",
+      "nome": "Clima-Tact",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/op_clima.webp"
+    },
+    "op_kabuto": {
+      "chave": "op_kabuto",
+      "nome": "Kabuto",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/op_kabuto.webp"
+    },
+    "op_jitte": {
+      "chave": "op_jitte",
+      "nome": "Jitte de Kairoseki",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/op_jitte.webp"
+    },
+    "op_bisento": {
+      "chave": "op_bisento",
+      "nome": "Bisento do Barba Branca",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/op_bisento.webp"
+    },
+    "op_kanabo": {
+      "chave": "op_kanabo",
+      "nome": "Hassaikai",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/op_kanabo.webp"
+    },
+    "op_kiribachi": {
+      "chave": "op_kiribachi",
+      "nome": "Kiribachi",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/op_kiribachi.webp"
+    },
+    "op_garras_kuro": {
+      "chave": "op_garras_kuro",
+      "nome": "Garras do Gato",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/op_garras_kuro.webp"
+    },
+    "op_espada_king": {
+      "chave": "op_espada_king",
+      "nome": "Espada de Lunaria",
+      "obra": "One Piece",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/op_espada_king.webp"
+    },
+    "op_gura": {
+      "chave": "op_gura",
+      "nome": "Gura Gura no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/op_gura.webp"
+    },
+    "op_yami": {
+      "chave": "op_yami",
+      "nome": "Yami Yami no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/op_yami.webp"
+    },
+    "op_suna": {
+      "chave": "op_suna",
+      "nome": "Suna Suna no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_suna.webp"
+    },
+    "op_magu": {
+      "chave": "op_magu",
+      "nome": "Magu Magu no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/op_magu.webp"
+    },
+    "op_pika": {
+      "chave": "op_pika",
+      "nome": "Pika Pika no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/op_pika.webp"
+    },
+    "op_doku": {
+      "chave": "op_doku",
+      "nome": "Doku Doku no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_doku.webp"
+    },
+    "op_ito": {
+      "chave": "op_ito",
+      "nome": "Ito Ito no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_ito.webp"
+    },
+    "op_ope": {
+      "chave": "op_ope",
+      "nome": "Ope Ope no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_ope.webp"
+    },
+    "op_moku": {
+      "chave": "op_moku",
+      "nome": "Moku Moku no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/op_moku.webp"
+    },
+    "op_bari": {
+      "chave": "op_bari",
+      "nome": "Bari Bari no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/op_bari.webp"
+    },
+    "op_hana": {
+      "chave": "op_hana",
+      "nome": "Hana Hana no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/op_hana.webp"
+    },
+    "op_supa": {
+      "chave": "op_supa",
+      "nome": "Supa Supa no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/op_supa.webp"
+    },
+    "op_nikyu": {
+      "chave": "op_nikyu",
+      "nome": "Nikyu Nikyu no Mi",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_nikyu.webp"
+    },
+    "op_uo": {
+      "chave": "op_uo",
+      "nome": "Uo Uo no Mi: Dragão Azul",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/op_uo.webp"
+    },
+    "op_diable": {
+      "chave": "op_diable",
+      "nome": "Diable Jambe",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_diable.webp"
+    },
+    "op_karate": {
+      "chave": "op_karate",
+      "nome": "Karatê dos Homens-Peixe",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/op_karate.webp"
+    },
+    "op_rokushiki": {
+      "chave": "op_rokushiki",
+      "nome": "Rokushiki",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/op_rokushiki.webp"
+    },
+    "op_nami_zeus": {
+      "chave": "op_nami_zeus",
+      "nome": "Zeus",
+      "obra": "One Piece",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/op_nami_zeus.webp"
+    },
+    "op_haki_rei": {
+      "chave": "op_haki_rei",
+      "nome": "Haki do Rei",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/op_haki_rei.webp"
+    },
+    "op_kairoseki": {
+      "chave": "op_kairoseki",
+      "nome": "Algema de Kairoseki",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/op_kairoseki.webp"
+    },
+    "op_vivre": {
+      "chave": "op_vivre",
+      "nome": "Vivre Card",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/op_vivre.webp"
+    },
+    "op_log": {
+      "chave": "op_log",
+      "nome": "Log Pose",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/op_log.webp"
+    },
+    "op_denden": {
+      "chave": "op_denden",
+      "nome": "Den Den Mushi",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 0,
+      "arquivo": "itens/op_denden.webp"
+    },
+    "op_bandeira": {
+      "chave": "op_bandeira",
+      "nome": "Jolly Roger",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/op_bandeira.webp"
+    },
+    "op_lunaria": {
+      "chave": "op_lunaria",
+      "nome": "Asas de Lunaria",
+      "obra": "One Piece",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/op_lunaria.webp"
+    },
+    "op_chapeu": {
+      "chave": "op_chapeu",
+      "nome": "Chapéu de Palha",
+      "obra": "One Piece",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/op_chapeu.webp"
+    },
+    "op_bandana": {
+      "chave": "op_bandana",
+      "nome": "Bandana do Zoro",
+      "obra": "One Piece",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/op_bandana.webp"
+    },
+    "op_oculos": {
+      "chave": "op_oculos",
+      "nome": "Óculos de Atirador",
+      "obra": "One Piece",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/op_oculos.webp"
+    },
+    "op_casaco_justica": {
+      "chave": "op_casaco_justica",
+      "nome": "Casaco da Justiça",
+      "obra": "One Piece",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/op_casaco_justica.webp"
+    },
+    "op_terno": {
+      "chave": "op_terno",
+      "nome": "Terno do Sanji",
+      "obra": "One Piece",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/op_terno.webp"
+    },
+    "op_capa": {
+      "chave": "op_capa",
+      "nome": "Capa de Capitão",
+      "obra": "One Piece",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/op_capa.webp"
+    },
+    "op_bermuda": {
+      "chave": "op_bermuda",
+      "nome": "Bermuda Jeans",
+      "obra": "One Piece",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/op_bermuda.webp"
+    },
+    "op_calcao": {
+      "chave": "op_calcao",
+      "nome": "Calção do Franky",
+      "obra": "One Piece",
+      "slot": "calca",
+      "raridade": 1,
+      "arquivo": "itens/op_calcao.webp"
+    },
+    "op_sandalia": {
+      "chave": "op_sandalia",
+      "nome": "Sandálias de Palha",
+      "obra": "One Piece",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/op_sandalia.webp"
+    },
+    "op_geppo": {
+      "chave": "op_geppo",
+      "nome": "Botas do Geppo",
+      "obra": "One Piece",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/op_geppo.webp"
+    },
+    "op_tangerina": {
+      "chave": "op_tangerina",
+      "nome": "Tangerinas da Nami",
+      "obra": "One Piece",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/op_tangerina.webp"
+    },
+    "op_cola": {
+      "chave": "op_cola",
+      "nome": "Cola do Franky",
+      "obra": "One Piece",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/op_cola.webp"
+    },
+    "op_carne": {
+      "chave": "op_carne",
+      "nome": "Carne com Osso",
+      "obra": "One Piece",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/op_carne.webp"
+    },
+    "op_rumble": {
+      "chave": "op_rumble",
+      "nome": "Rumble Ball",
+      "obra": "One Piece",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/op_rumble.webp"
+    },
+    "op_bento": {
+      "chave": "op_bento",
+      "nome": "Bentô do Sanji",
+      "obra": "One Piece",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/op_bento.webp"
+    },
+    "nt_tanto": {
+      "chave": "nt_tanto",
+      "nome": "Tantō da ANBU",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/nt_tanto.webp"
+    },
+    "nt_kunai_exp": {
+      "chave": "nt_kunai_exp",
+      "nome": "Kunai com Selo Explosivo",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/nt_kunai_exp.webp"
+    },
+    "nt_fuuma": {
+      "chave": "nt_fuuma",
+      "nome": "Fuuma Shuriken",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/nt_fuuma.webp"
+    },
+    "nt_leque": {
+      "chave": "nt_leque",
+      "nome": "Leque de Temari",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/nt_leque.webp"
+    },
+    "nt_marionete": {
+      "chave": "nt_marionete",
+      "nome": "Marionete Karasu",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/nt_marionete.webp"
+    },
+    "nt_hiramekarei": {
+      "chave": "nt_hiramekarei",
+      "nome": "Hiramekarei",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/nt_hiramekarei.webp"
+    },
+    "nt_kiba": {
+      "chave": "nt_kiba",
+      "nome": "Espadas Kiba",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/nt_kiba.webp"
+    },
+    "nt_kusanagi": {
+      "chave": "nt_kusanagi",
+      "nome": "Kusanagi",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/nt_kusanagi.webp"
+    },
+    "nt_foice": {
+      "chave": "nt_foice",
+      "nome": "Foice de Hidan",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/nt_foice.webp"
+    },
+    "nt_bastao": {
+      "chave": "nt_bastao",
+      "nome": "Bastão de Enma",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/nt_bastao.webp"
+    },
+    "nt_gunbai": {
+      "chave": "nt_gunbai",
+      "nome": "Gunbai de Madara",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/nt_gunbai.webp"
+    },
+    "nt_samehada": {
+      "chave": "nt_samehada",
+      "nome": "Samehada",
+      "obra": "Naruto",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/nt_samehada.webp"
+    },
+    "nt_clones": {
+      "chave": "nt_clones",
+      "nome": "Kage Bunshin",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/nt_clones.webp"
+    },
+    "nt_katon": {
+      "chave": "nt_katon",
+      "nome": "Katon: Bola de Fogo",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/nt_katon.webp"
+    },
+    "nt_futon": {
+      "chave": "nt_futon",
+      "nome": "Fūton: Lâmina de Vento",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/nt_futon.webp"
+    },
+    "nt_rasengan": {
+      "chave": "nt_rasengan",
+      "nome": "Rasengan",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nt_rasengan.webp"
+    },
+    "nt_chidori": {
+      "chave": "nt_chidori",
+      "nome": "Chidori",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nt_chidori.webp"
+    },
+    "nt_suiton": {
+      "chave": "nt_suiton",
+      "nome": "Suiton: Dragão de Água",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nt_suiton.webp"
+    },
+    "nt_sombra": {
+      "chave": "nt_sombra",
+      "nome": "Sombra Imitadora",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nt_sombra.webp"
+    },
+    "nt_juken": {
+      "chave": "nt_juken",
+      "nome": "Jūken",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nt_juken.webp"
+    },
+    "nt_raiton": {
+      "chave": "nt_raiton",
+      "nome": "Armadura de Raiton",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/nt_raiton.webp"
+    },
+    "nt_selo": {
+      "chave": "nt_selo",
+      "nome": "Selo Amaldiçoado",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/nt_selo.webp"
+    },
+    "nt_areia": {
+      "chave": "nt_areia",
+      "nome": "Areia de Gaara",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/nt_areia.webp"
+    },
+    "nt_shikotsu": {
+      "chave": "nt_shikotsu",
+      "nome": "Shikotsumyaku",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/nt_shikotsu.webp"
+    },
+    "nt_portoes": {
+      "chave": "nt_portoes",
+      "nome": "Oito Portões",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_portoes.webp"
+    },
+    "nt_kirin": {
+      "chave": "nt_kirin",
+      "nome": "Kirin",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_kirin.webp"
+    },
+    "nt_rasenshuriken": {
+      "chave": "nt_rasenshuriken",
+      "nome": "Rasen-Shuriken",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_rasenshuriken.webp"
+    },
+    "nt_amaterasu": {
+      "chave": "nt_amaterasu",
+      "nome": "Amaterasu",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_amaterasu.webp"
+    },
+    "nt_mokuton": {
+      "chave": "nt_mokuton",
+      "nome": "Mokuton",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_mokuton.webp"
+    },
+    "nt_mangekyo": {
+      "chave": "nt_mangekyo",
+      "nome": "Mangekyō Sharingan",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_mangekyo.webp"
+    },
+    "nt_kamui": {
+      "chave": "nt_kamui",
+      "nome": "Kamui",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_kamui.webp"
+    },
+    "nt_rinnegan": {
+      "chave": "nt_rinnegan",
+      "nome": "Rinnegan",
+      "obra": "Naruto",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/nt_rinnegan.webp"
+    },
+    "nt_sharingan": {
+      "chave": "nt_sharingan",
+      "nome": "Sharingan",
+      "obra": "Naruto",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/nt_sharingan.webp"
+    },
+    "nt_byakugan": {
+      "chave": "nt_byakugan",
+      "nome": "Byakugan",
+      "obra": "Naruto",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/nt_byakugan.webp"
+    },
+    "nt_pergaminho": {
+      "chave": "nt_pergaminho",
+      "nome": "Pergaminho Proibido",
+      "obra": "Naruto",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/nt_pergaminho.webp"
+    },
+    "nt_sapo": {
+      "chave": "nt_sapo",
+      "nome": "Contrato dos Sapos",
+      "obra": "Naruto",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/nt_sapo.webp"
+    },
+    "nt_colar": {
+      "chave": "nt_colar",
+      "nome": "Colar do Primeiro Hokage",
+      "obra": "Naruto",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/nt_colar.webp"
+    },
+    "nt_bandana": {
+      "chave": "nt_bandana",
+      "nome": "Bandana da Folha",
+      "obra": "Naruto",
+      "slot": "cabeca",
+      "raridade": 0,
+      "arquivo": "itens/nt_bandana.webp"
+    },
+    "nt_mascara_anbu": {
+      "chave": "nt_mascara_anbu",
+      "nome": "Máscara da ANBU",
+      "obra": "Naruto",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/nt_mascara_anbu.webp"
+    },
+    "nt_bandana_riscada": {
+      "chave": "nt_bandana_riscada",
+      "nome": "Bandana Riscada",
+      "obra": "Naruto",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/nt_bandana_riscada.webp"
+    },
+    "nt_colete_jonin": {
+      "chave": "nt_colete_jonin",
+      "nome": "Colete de Jōnin",
+      "obra": "Naruto",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/nt_colete_jonin.webp"
+    },
+    "nt_manto_akatsuki": {
+      "chave": "nt_manto_akatsuki",
+      "nome": "Manto da Akatsuki",
+      "obra": "Naruto",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/nt_manto_akatsuki.webp"
+    },
+    "nt_manto_hokage": {
+      "chave": "nt_manto_hokage",
+      "nome": "Manto do Hokage",
+      "obra": "Naruto",
+      "slot": "tronco",
+      "raridade": 4,
+      "arquivo": "itens/nt_manto_hokage.webp"
+    },
+    "nt_calca": {
+      "chave": "nt_calca",
+      "nome": "Calça Ninja",
+      "obra": "Naruto",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/nt_calca.webp"
+    },
+    "nt_pesos": {
+      "chave": "nt_pesos",
+      "nome": "Pesos de Treino",
+      "obra": "Naruto",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/nt_pesos.webp"
+    },
+    "nt_sandalias": {
+      "chave": "nt_sandalias",
+      "nome": "Sandálias Ninja",
+      "obra": "Naruto",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/nt_sandalias.webp"
+    },
+    "nt_caneleiras": {
+      "chave": "nt_caneleiras",
+      "nome": "Caneleiras do Gai",
+      "obra": "Naruto",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/nt_caneleiras.webp"
+    },
+    "nt_dango": {
+      "chave": "nt_dango",
+      "nome": "Dango",
+      "obra": "Naruto",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/nt_dango.webp"
+    },
+    "nt_pilula_soldado": {
+      "chave": "nt_pilula_soldado",
+      "nome": "Pílula do Soldado",
+      "obra": "Naruto",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/nt_pilula_soldado.webp"
+    },
+    "nt_ramen": {
+      "chave": "nt_ramen",
+      "nome": "Ramen do Ichiraku",
+      "obra": "Naruto",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/nt_ramen.webp"
+    },
+    "nt_pergaminho_cura": {
+      "chave": "nt_pergaminho_cura",
+      "nome": "Pergaminho de Cura",
+      "obra": "Naruto",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/nt_pergaminho_cura.webp"
+    },
+    "nt_pilula_cores": {
+      "chave": "nt_pilula_cores",
+      "nome": "Pílulas das Três Cores",
+      "obra": "Naruto",
+      "slot": "consumivel",
+      "raridade": 3,
+      "arquivo": "itens/nt_pilula_cores.webp"
+    },
+    "ds_espada_treino": {
+      "chave": "ds_espada_treino",
+      "nome": "Nichirin de Treino",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 0,
+      "arquivo": "itens/ds_espada_treino.webp"
+    },
+    "ds_kunai_glicinia": {
+      "chave": "ds_kunai_glicinia",
+      "nome": "Kunais de Glicínia",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/ds_kunai_glicinia.webp"
+    },
+    "ds_espada_shinobu": {
+      "chave": "ds_espada_shinobu",
+      "nome": "Espada-Ferrão de Shinobu",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ds_espada_shinobu.webp"
+    },
+    "ds_laminas_inosuke": {
+      "chave": "ds_laminas_inosuke",
+      "nome": "Lâminas Serrilhadas",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ds_laminas_inosuke.webp"
+    },
+    "ds_espingarda": {
+      "chave": "ds_espingarda",
+      "nome": "Espingarda de Genya",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ds_espingarda.webp"
+    },
+    "ds_nichirin_negra": {
+      "chave": "ds_nichirin_negra",
+      "nome": "Nichirin Negra",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ds_nichirin_negra.webp"
+    },
+    "ds_cutelos": {
+      "chave": "ds_cutelos",
+      "nome": "Cutelos de Uzui",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ds_cutelos.webp"
+    },
+    "ds_chicote": {
+      "chave": "ds_chicote",
+      "nome": "Espada-Chicote de Mitsuri",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ds_chicote.webp"
+    },
+    "ds_espada_rengoku": {
+      "chave": "ds_espada_rengoku",
+      "nome": "Espada de Rengoku",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ds_espada_rengoku.webp"
+    },
+    "ds_mangual": {
+      "chave": "ds_mangual",
+      "nome": "Mangual de Himejima",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/ds_mangual.webp"
+    },
+    "ds_foices_gyutaro": {
+      "chave": "ds_foices_gyutaro",
+      "nome": "Foices de Sangue",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ds_foices_gyutaro.webp"
+    },
+    "ds_lamina_carne": {
+      "chave": "ds_lamina_carne",
+      "nome": "Lâmina de Carne",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/ds_lamina_carne.webp"
+    },
+    "ds_yoriichi": {
+      "chave": "ds_yoriichi",
+      "nome": "Nichirin de Yoriichi",
+      "obra": "Demon Slayer",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/ds_yoriichi.webp"
+    },
+    "ds_resp_flor": {
+      "chave": "ds_resp_flor",
+      "nome": "Respiração da Flor",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ds_resp_flor.webp"
+    },
+    "ds_resp_serpente": {
+      "chave": "ds_resp_serpente",
+      "nome": "Respiração da Serpente",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ds_resp_serpente.webp"
+    },
+    "ds_resp_amor": {
+      "chave": "ds_resp_amor",
+      "nome": "Respiração do Amor",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ds_resp_amor.webp"
+    },
+    "ds_resp_som": {
+      "chave": "ds_resp_som",
+      "nome": "Respiração do Som",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_resp_som.webp"
+    },
+    "ds_arte_sono": {
+      "chave": "ds_arte_sono",
+      "nome": "Arte de Sangue: Sono",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ds_arte_sono.webp"
+    },
+    "ds_arte_tambor": {
+      "chave": "ds_arte_tambor",
+      "nome": "Arte de Sangue: Tambores",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_arte_tambor.webp"
+    },
+    "ds_arte_fios": {
+      "chave": "ds_arte_fios",
+      "nome": "Arte de Sangue: Fios",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_arte_fios.webp"
+    },
+    "ds_arte_obi": {
+      "chave": "ds_arte_obi",
+      "nome": "Arte de Sangue: Faixas Obi",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_arte_obi.webp"
+    },
+    "ds_arte_jarros": {
+      "chave": "ds_arte_jarros",
+      "nome": "Arte de Sangue: Jarros",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_arte_jarros.webp"
+    },
+    "ds_nezuko": {
+      "chave": "ds_nezuko",
+      "nome": "Chamas Sangrentas",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_nezuko.webp"
+    },
+    "ds_arte_gelo": {
+      "chave": "ds_arte_gelo",
+      "nome": "Arte de Sangue: Gelo",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/ds_arte_gelo.webp"
+    },
+    "ds_arte_destrutiva": {
+      "chave": "ds_arte_destrutiva",
+      "nome": "Arte de Sangue: Destruição",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/ds_arte_destrutiva.webp"
+    },
+    "ds_biwa": {
+      "chave": "ds_biwa",
+      "nome": "Biwa de Nakime",
+      "obra": "Demon Slayer",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ds_biwa.webp"
+    },
+    "ds_corvo": {
+      "chave": "ds_corvo",
+      "nome": "Corvo Kasugai",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/ds_corvo.webp"
+    },
+    "ds_incenso": {
+      "chave": "ds_incenso",
+      "nome": "Incenso de Glicínia",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/ds_incenso.webp"
+    },
+    "ds_cabaca": {
+      "chave": "ds_cabaca",
+      "nome": "Cabaça de Treino",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/ds_cabaca.webp"
+    },
+    "ds_concentracao": {
+      "chave": "ds_concentracao",
+      "nome": "Respiração Total Concentrada",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ds_concentracao.webp"
+    },
+    "ds_caixa": {
+      "chave": "ds_caixa",
+      "nome": "Caixa da Nezuko",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/ds_caixa.webp"
+    },
+    "ds_marca": {
+      "chave": "ds_marca",
+      "nome": "Marca do Caçador",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/ds_marca.webp"
+    },
+    "ds_mundo": {
+      "chave": "ds_mundo",
+      "nome": "Mundo Transparente",
+      "obra": "Demon Slayer",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/ds_mundo.webp"
+    },
+    "ds_mascara_hyottoko": {
+      "chave": "ds_mascara_hyottoko",
+      "nome": "Máscara Hyottoko",
+      "obra": "Demon Slayer",
+      "slot": "cabeca",
+      "raridade": 0,
+      "arquivo": "itens/ds_mascara_hyottoko.webp"
+    },
+    "ds_mascara_javali": {
+      "chave": "ds_mascara_javali",
+      "nome": "Máscara de Javali",
+      "obra": "Demon Slayer",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/ds_mascara_javali.webp"
+    },
+    "ds_bandana_uzui": {
+      "chave": "ds_bandana_uzui",
+      "nome": "Bandana de Joias",
+      "obra": "Demon Slayer",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/ds_bandana_uzui.webp"
+    },
+    "ds_haori_giyu": {
+      "chave": "ds_haori_giyu",
+      "nome": "Haori Meio a Meio",
+      "obra": "Demon Slayer",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/ds_haori_giyu.webp"
+    },
+    "ds_haori_borboleta": {
+      "chave": "ds_haori_borboleta",
+      "nome": "Haori de Borboleta",
+      "obra": "Demon Slayer",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/ds_haori_borboleta.webp"
+    },
+    "ds_haori_rengoku": {
+      "chave": "ds_haori_rengoku",
+      "nome": "Haori de Chamas",
+      "obra": "Demon Slayer",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/ds_haori_rengoku.webp"
+    },
+    "ds_calca_treino": {
+      "chave": "ds_calca_treino",
+      "nome": "Calça de Treino",
+      "obra": "Demon Slayer",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/ds_calca_treino.webp"
+    },
+    "ds_hakama": {
+      "chave": "ds_hakama",
+      "nome": "Hakama do Pilar",
+      "obra": "Demon Slayer",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/ds_hakama.webp"
+    },
+    "ds_waraji": {
+      "chave": "ds_waraji",
+      "nome": "Waraji de Viagem",
+      "obra": "Demon Slayer",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/ds_waraji.webp"
+    },
+    "ds_tabi": {
+      "chave": "ds_tabi",
+      "nome": "Tabi do Pilar",
+      "obra": "Demon Slayer",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/ds_tabi.webp"
+    },
+    "ds_onigiri": {
+      "chave": "ds_onigiri",
+      "nome": "Onigiri",
+      "obra": "Demon Slayer",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/ds_onigiri.webp"
+    },
+    "ds_cha": {
+      "chave": "ds_cha",
+      "nome": "Chá de Glicínia",
+      "obra": "Demon Slayer",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/ds_cha.webp"
+    },
+    "ds_tempura": {
+      "chave": "ds_tempura",
+      "nome": "Tempurá de Batata-Doce",
+      "obra": "Demon Slayer",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/ds_tempura.webp"
+    },
+    "ds_remedio": {
+      "chave": "ds_remedio",
+      "nome": "Remédio de Shinobu",
+      "obra": "Demon Slayer",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/ds_remedio.webp"
+    },
+    "db_rifle": {
+      "chave": "db_rifle",
+      "nome": "Rifle da Red Ribbon",
+      "obra": "Dragon Ball",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/db_rifle.webp"
+    },
+    "db_katana": {
+      "chave": "db_katana",
+      "nome": "Katana do Yajirobe",
+      "obra": "Dragon Ball",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/db_katana.webp"
+    },
+    "db_nyoibo": {
+      "chave": "db_nyoibo",
+      "nome": "Nyoibo",
+      "obra": "Dragon Ball",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/db_nyoibo.webp"
+    },
+    "db_espada_trunks": {
+      "chave": "db_espada_trunks",
+      "nome": "Espada do Trunks",
+      "obra": "Dragon Ball",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/db_espada_trunks.webp"
+    },
+    "db_espada_z": {
+      "chave": "db_espada_z",
+      "nome": "Espada Z",
+      "obra": "Dragon Ball",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/db_espada_z.webp"
+    },
+    "db_espada_dabura": {
+      "chave": "db_espada_dabura",
+      "nome": "Espada de Dabura",
+      "obra": "Dragon Ball",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/db_espada_dabura.webp"
+    },
+    "db_taiyoken": {
+      "chave": "db_taiyoken",
+      "nome": "Taiyoken",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/db_taiyoken.webp"
+    },
+    "db_dodonpa": {
+      "chave": "db_dodonpa",
+      "nome": "Dodonpa",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/db_dodonpa.webp"
+    },
+    "db_masenko": {
+      "chave": "db_masenko",
+      "nome": "Masenko",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/db_masenko.webp"
+    },
+    "db_bakuhatsuha": {
+      "chave": "db_bakuhatsuha",
+      "nome": "Bakuhatsuha",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/db_bakuhatsuha.webp"
+    },
+    "db_kaioken": {
+      "chave": "db_kaioken",
+      "nome": "Kaioken",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_kaioken.webp"
+    },
+    "db_kikoho": {
+      "chave": "db_kikoho",
+      "nome": "Kikōhō",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_kikoho.webp"
+    },
+    "db_raio_morte": {
+      "chave": "db_raio_morte",
+      "nome": "Raio da Morte",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_raio_morte.webp"
+    },
+    "db_mafuba": {
+      "chave": "db_mafuba",
+      "nome": "Mafūba",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_mafuba.webp"
+    },
+    "db_teleporte": {
+      "chave": "db_teleporte",
+      "nome": "Teletransporte",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_teleporte.webp"
+    },
+    "db_troca": {
+      "chave": "db_troca",
+      "nome": "Troca de Corpos",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/db_troca.webp"
+    },
+    "db_doce": {
+      "chave": "db_doce",
+      "nome": "Raio de Doce",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/db_doce.webp"
+    },
+    "db_supernova": {
+      "chave": "db_supernova",
+      "nome": "Supernova",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/db_supernova.webp"
+    },
+    "db_fusao": {
+      "chave": "db_fusao",
+      "nome": "Dança da Fusão",
+      "obra": "Dragon Ball",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/db_fusao.webp"
+    },
+    "db_radar": {
+      "chave": "db_radar",
+      "nome": "Radar do Dragão",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/db_radar.webp"
+    },
+    "db_gravidade": {
+      "chave": "db_gravidade",
+      "nome": "Câmara de Gravidade",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/db_gravidade.webp"
+    },
+    "db_barreira": {
+      "chave": "db_barreira",
+      "nome": "Barreira de Ki",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/db_barreira.webp"
+    },
+    "db_sala_tempo": {
+      "chave": "db_sala_tempo",
+      "nome": "Sala do Espírito e do Tempo",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/db_sala_tempo.webp"
+    },
+    "db_cauda": {
+      "chave": "db_cauda",
+      "nome": "Cauda Saiyajin",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/db_cauda.webp"
+    },
+    "db_regeneracao": {
+      "chave": "db_regeneracao",
+      "nome": "Células de Regeneração",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/db_regeneracao.webp"
+    },
+    "db_esferas": {
+      "chave": "db_esferas",
+      "nome": "Esferas do Dragão",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/db_esferas.webp"
+    },
+    "db_ssj2": {
+      "chave": "db_ssj2",
+      "nome": "Despertar Super Saiyajin 2",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/db_ssj2.webp"
+    },
+    "db_ki_divino": {
+      "chave": "db_ki_divino",
+      "nome": "Ki Divino",
+      "obra": "Dragon Ball",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/db_ki_divino.webp"
+    },
+    "db_faixa": {
+      "chave": "db_faixa",
+      "nome": "Faixa de Cabeça",
+      "obra": "Dragon Ball",
+      "slot": "cabeca",
+      "raridade": 0,
+      "arquivo": "itens/db_faixa.webp"
+    },
+    "db_turbante": {
+      "chave": "db_turbante",
+      "nome": "Turbante do Piccolo",
+      "obra": "Dragon Ball",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/db_turbante.webp"
+    },
+    "db_potara": {
+      "chave": "db_potara",
+      "nome": "Brincos Potara",
+      "obra": "Dragon Ball",
+      "slot": "cabeca",
+      "raridade": 4,
+      "arquivo": "itens/db_potara.webp"
+    },
+    "db_gi_kaioh": {
+      "chave": "db_gi_kaioh",
+      "nome": "Gi do Senhor Kaioh",
+      "obra": "Dragon Ball",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/db_gi_kaioh.webp"
+    },
+    "db_roupa_kaioshin": {
+      "chave": "db_roupa_kaioshin",
+      "nome": "Roupa do Kaioshin",
+      "obra": "Dragon Ball",
+      "slot": "tronco",
+      "raridade": 4,
+      "arquivo": "itens/db_roupa_kaioshin.webp"
+    },
+    "db_calca_gi": {
+      "chave": "db_calca_gi",
+      "nome": "Calça do Gi",
+      "obra": "Dragon Ball",
+      "slot": "calca",
+      "raridade": 1,
+      "arquivo": "itens/db_calca_gi.webp"
+    },
+    "db_calca_saiyajin": {
+      "chave": "db_calca_saiyajin",
+      "nome": "Calça de Batalha Saiyajin",
+      "obra": "Dragon Ball",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/db_calca_saiyajin.webp"
+    },
+    "db_botas_gi": {
+      "chave": "db_botas_gi",
+      "nome": "Botas do Gi",
+      "obra": "Dragon Ball",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/db_botas_gi.webp"
+    },
+    "db_bolinhos": {
+      "chave": "db_bolinhos",
+      "nome": "Bolinhos da Chi-Chi",
+      "obra": "Dragon Ball",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/db_bolinhos.webp"
+    },
+    "db_agua_karin": {
+      "chave": "db_agua_karin",
+      "nome": "Água Sagrada do Karin",
+      "obra": "Dragon Ball",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/db_agua_karin.webp"
+    },
+    "db_agua_ultra": {
+      "chave": "db_agua_ultra",
+      "nome": "Água Ultra Divina",
+      "obra": "Dragon Ball",
+      "slot": "consumivel",
+      "raridade": 3,
+      "arquivo": "itens/db_agua_ultra.webp"
+    },
+    "jk_faca": {
+      "chave": "jk_faca",
+      "nome": "Faca Amaldiçoada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/jk_faca.webp"
+    },
+    "jk_martelo": {
+      "chave": "jk_martelo",
+      "nome": "Martelo e Pregos de Nobara",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/jk_martelo.webp"
+    },
+    "jk_revolver": {
+      "chave": "jk_revolver",
+      "nome": "Revólver de Mai",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/jk_revolver.webp"
+    },
+    "jk_vassoura": {
+      "chave": "jk_vassoura",
+      "nome": "Vassoura de Momo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jk_vassoura.webp"
+    },
+    "jk_katana_miwa": {
+      "chave": "jk_katana_miwa",
+      "nome": "Katana de Kasumi Miwa",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jk_katana_miwa.webp"
+    },
+    "jk_cutelo_nanami": {
+      "chave": "jk_cutelo_nanami",
+      "nome": "Cutelo de Nanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jk_cutelo_nanami.webp"
+    },
+    "jk_espada_okkotsu": {
+      "chave": "jk_espada_okkotsu",
+      "nome": "Katana de Yuta",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/jk_espada_okkotsu.webp"
+    },
+    "jk_corrente": {
+      "chave": "jk_corrente",
+      "nome": "Corrente dos Mil Metros",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/jk_corrente.webp"
+    },
+    "jk_lanca": {
+      "chave": "jk_lanca",
+      "nome": "Lança Invertida do Céu",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/jk_lanca.webp"
+    },
+    "jk_espada_exterminio": {
+      "chave": "jk_espada_exterminio",
+      "nome": "Espada de Extermínio",
+      "obra": "Jujutsu Kaisen",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/jk_espada_exterminio.webp"
+    },
+    "jk_divergente": {
+      "chave": "jk_divergente",
+      "nome": "Punho Divergente",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/jk_divergente.webp"
+    },
+    "jk_caes": {
+      "chave": "jk_caes",
+      "nome": "Dez Sombras: Cães Divinos",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/jk_caes.webp"
+    },
+    "jk_ressonancia": {
+      "chave": "jk_ressonancia",
+      "nome": "Ressonância",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_ressonancia.webp"
+    },
+    "jk_fala": {
+      "chave": "jk_fala",
+      "nome": "Fala Amaldiçoada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_fala.webp"
+    },
+    "jk_boogie": {
+      "chave": "jk_boogie",
+      "nome": "Boogie Woogie",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_boogie.webp"
+    },
+    "jk_sangue": {
+      "chave": "jk_sangue",
+      "nome": "Manipulação de Sangue",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/jk_sangue.webp"
+    },
+    "jk_transfiguracao": {
+      "chave": "jk_transfiguracao",
+      "nome": "Transfiguração Ociosa",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_transfiguracao.webp"
+    },
+    "jk_flores": {
+      "chave": "jk_flores",
+      "nome": "Botões de Hanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_flores.webp"
+    },
+    "jk_vulcao": {
+      "chave": "jk_vulcao",
+      "nome": "Vulcão de Jogo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_vulcao.webp"
+    },
+    "jk_manipulacao": {
+      "chave": "jk_manipulacao",
+      "nome": "Manipulação de Maldições",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jk_manipulacao.webp"
+    },
+    "jk_ilimitado": {
+      "chave": "jk_ilimitado",
+      "nome": "Técnica Ilimitada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/jk_ilimitado.webp"
+    },
+    "jk_santuario": {
+      "chave": "jk_santuario",
+      "nome": "Santuário Malevolente",
+      "obra": "Jujutsu Kaisen",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/jk_santuario.webp"
+    },
+    "jk_energia": {
+      "chave": "jk_energia",
+      "nome": "Energia Amaldiçoada",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/jk_energia.webp"
+    },
+    "jk_restricao": {
+      "chave": "jk_restricao",
+      "nome": "Restrição Celestial",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/jk_restricao.webp"
+    },
+    "jk_reversa": {
+      "chave": "jk_reversa",
+      "nome": "Técnica Amaldiçoada Reversa",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/jk_reversa.webp"
+    },
+    "jk_kokusen": {
+      "chave": "jk_kokusen",
+      "nome": "Raio Negro",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/jk_kokusen.webp"
+    },
+    "jk_dedo_sukuna": {
+      "chave": "jk_dedo_sukuna",
+      "nome": "Dedo de Sukuna",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/jk_dedo_sukuna.webp"
+    },
+    "jk_reino_prisao": {
+      "chave": "jk_reino_prisao",
+      "nome": "Reino da Prisão",
+      "obra": "Jujutsu Kaisen",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/jk_reino_prisao.webp"
+    },
+    "jk_oculos_maki": {
+      "chave": "jk_oculos_maki",
+      "nome": "Óculos de Maki",
+      "obra": "Jujutsu Kaisen",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/jk_oculos_maki.webp"
+    },
+    "jk_venda": {
+      "chave": "jk_venda",
+      "nome": "Venda de Gojo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/jk_venda.webp"
+    },
+    "jk_uniforme": {
+      "chave": "jk_uniforme",
+      "nome": "Uniforme da Escola Jujutsu",
+      "obra": "Jujutsu Kaisen",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/jk_uniforme.webp"
+    },
+    "jk_terno_nanami": {
+      "chave": "jk_terno_nanami",
+      "nome": "Terno de Nanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/jk_terno_nanami.webp"
+    },
+    "jk_calca_uniforme": {
+      "chave": "jk_calca_uniforme",
+      "nome": "Calça do Uniforme",
+      "obra": "Jujutsu Kaisen",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/jk_calca_uniforme.webp"
+    },
+    "jk_calca_toji": {
+      "chave": "jk_calca_toji",
+      "nome": "Calça de Toji",
+      "obra": "Jujutsu Kaisen",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/jk_calca_toji.webp"
+    },
+    "jk_tenis": {
+      "chave": "jk_tenis",
+      "nome": "Tênis de Yuji",
+      "obra": "Jujutsu Kaisen",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/jk_tenis.webp"
+    },
+    "jk_botas_kyoto": {
+      "chave": "jk_botas_kyoto",
+      "nome": "Botas da Escola de Kyoto",
+      "obra": "Jujutsu Kaisen",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/jk_botas_kyoto.webp"
+    },
+    "jk_onigiri": {
+      "chave": "jk_onigiri",
+      "nome": "Onigiri de Salmão",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/jk_onigiri.webp"
+    },
+    "jk_cafe": {
+      "chave": "jk_cafe",
+      "nome": "Café de Nanami",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/jk_cafe.webp"
+    },
+    "jk_kikufuku": {
+      "chave": "jk_kikufuku",
+      "nome": "Kikufuku de Gojo",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/jk_kikufuku.webp"
+    },
+    "jk_shoko": {
+      "chave": "jk_shoko",
+      "nome": "Cura de Shoko",
+      "obra": "Jujutsu Kaisen",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/jk_shoko.webp"
+    },
+    "bl_asauchi": {
+      "chave": "bl_asauchi",
+      "nome": "Asauchi",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bl_asauchi.webp"
+    },
+    "bl_arco_quincy": {
+      "chave": "bl_arco_quincy",
+      "nome": "Arco Quincy",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bl_arco_quincy.webp"
+    },
+    "bl_ruri_iro": {
+      "chave": "bl_ruri_iro",
+      "nome": "Ruri'iro Kujaku",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bl_ruri_iro.webp"
+    },
+    "bl_hozukimaru": {
+      "chave": "bl_hozukimaru",
+      "nome": "Hōzukimaru",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bl_hozukimaru.webp"
+    },
+    "bl_zabimaru": {
+      "chave": "bl_zabimaru",
+      "nome": "Zabimaru",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bl_zabimaru.webp"
+    },
+    "bl_seele": {
+      "chave": "bl_seele",
+      "nome": "Seele Schneider",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bl_seele.webp"
+    },
+    "bl_nozarashi": {
+      "chave": "bl_nozarashi",
+      "nome": "Nozarashi",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bl_nozarashi.webp"
+    },
+    "bl_senbonzakura": {
+      "chave": "bl_senbonzakura",
+      "nome": "Senbonzakura",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bl_senbonzakura.webp"
+    },
+    "bl_tensa": {
+      "chave": "bl_tensa",
+      "nome": "Tensa Zangetsu",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/bl_tensa.webp"
+    },
+    "bl_kyoka": {
+      "chave": "bl_kyoka",
+      "nome": "Kyōka Suigetsu",
+      "obra": "Bleach",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/bl_kyoka.webp"
+    },
+    "bl_kido_sho": {
+      "chave": "bl_kido_sho",
+      "nome": "Hadō #1: Shō",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/bl_kido_sho.webp"
+    },
+    "bl_byakurai": {
+      "chave": "bl_byakurai",
+      "nome": "Hadō #4: Byakurai",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/bl_byakurai.webp"
+    },
+    "bl_cero": {
+      "chave": "bl_cero",
+      "nome": "Cero",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bl_cero.webp"
+    },
+    "bl_shunpo": {
+      "chave": "bl_shunpo",
+      "nome": "Shunpo",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bl_shunpo.webp"
+    },
+    "bl_bakudo": {
+      "chave": "bl_bakudo",
+      "nome": "Bakudō #61: Rikujōkōrō",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bl_bakudo.webp"
+    },
+    "bl_kurohitsugi": {
+      "chave": "bl_kurohitsugi",
+      "nome": "Hadō #90: Kurohitsugi",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_kurohitsugi.webp"
+    },
+    "bl_hollow": {
+      "chave": "bl_hollow",
+      "nome": "Máscara Hollow",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_hollow.webp"
+    },
+    "bl_pantera": {
+      "chave": "bl_pantera",
+      "nome": "Pantera",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_pantera.webp"
+    },
+    "bl_kamishini": {
+      "chave": "bl_kamishini",
+      "nome": "Kamishini no Yari",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bl_kamishini.webp"
+    },
+    "bl_murcielago": {
+      "chave": "bl_murcielago",
+      "nome": "Murciélago",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/bl_murcielago.webp"
+    },
+    "bl_mugetsu": {
+      "chave": "bl_mugetsu",
+      "nome": "Mugetsu",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/bl_mugetsu.webp"
+    },
+    "bl_almighty": {
+      "chave": "bl_almighty",
+      "nome": "O Todo-Poderoso",
+      "obra": "Bleach",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/bl_almighty.webp"
+    },
+    "bl_reiatsu": {
+      "chave": "bl_reiatsu",
+      "nome": "Reiatsu",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/bl_reiatsu.webp"
+    },
+    "bl_hierro": {
+      "chave": "bl_hierro",
+      "nome": "Hierro",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/bl_hierro.webp"
+    },
+    "bl_sede": {
+      "chave": "bl_sede",
+      "nome": "Sede de Batalha",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/bl_sede.webp"
+    },
+    "bl_blut_vene": {
+      "chave": "bl_blut_vene",
+      "nome": "Blut Vene",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/bl_blut_vene.webp"
+    },
+    "bl_vollstandig": {
+      "chave": "bl_vollstandig",
+      "nome": "Quincy: Vollständig",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/bl_vollstandig.webp"
+    },
+    "bl_hogyoku": {
+      "chave": "bl_hogyoku",
+      "nome": "Hōgyoku",
+      "obra": "Bleach",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/bl_hogyoku.webp"
+    },
+    "bl_tapa_olho": {
+      "chave": "bl_tapa_olho",
+      "nome": "Tapa-olho de Kenpachi",
+      "obra": "Bleach",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/bl_tapa_olho.webp"
+    },
+    "bl_kenseikan": {
+      "chave": "bl_kenseikan",
+      "nome": "Kenseikan",
+      "obra": "Bleach",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/bl_kenseikan.webp"
+    },
+    "bl_shihakusho": {
+      "chave": "bl_shihakusho",
+      "nome": "Shihakushō",
+      "obra": "Bleach",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/bl_shihakusho.webp"
+    },
+    "bl_haori_capitao": {
+      "chave": "bl_haori_capitao",
+      "nome": "Haori de Capitão",
+      "obra": "Bleach",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/bl_haori_capitao.webp"
+    },
+    "bl_hakama": {
+      "chave": "bl_hakama",
+      "nome": "Hakama Shinigami",
+      "obra": "Bleach",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/bl_hakama.webp"
+    },
+    "bl_calca_arrancar": {
+      "chave": "bl_calca_arrancar",
+      "nome": "Calça de Arrancar",
+      "obra": "Bleach",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/bl_calca_arrancar.webp"
+    },
+    "bl_waraji": {
+      "chave": "bl_waraji",
+      "nome": "Waraji Shinigami",
+      "obra": "Bleach",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/bl_waraji.webp"
+    },
+    "bl_botas_quincy": {
+      "chave": "bl_botas_quincy",
+      "nome": "Botas do Wandenreich",
+      "obra": "Bleach",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/bl_botas_quincy.webp"
+    },
+    "bl_lanche": {
+      "chave": "bl_lanche",
+      "nome": "Lanche da Orihime",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/bl_lanche.webp"
+    },
+    "bl_gikongan": {
+      "chave": "bl_gikongan",
+      "nome": "Gikongan",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/bl_gikongan.webp"
+    },
+    "bl_remedio": {
+      "chave": "bl_remedio",
+      "nome": "Kit da 4ª Divisão",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/bl_remedio.webp"
+    },
+    "bl_shun_shun": {
+      "chave": "bl_shun_shun",
+      "nome": "Shun Shun Rikka",
+      "obra": "Bleach",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/bl_shun_shun.webp"
+    },
+    "hx_vara_pesca": {
+      "chave": "hx_vara_pesca",
+      "nome": "Vara de Pesca do Gon",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/hx_vara_pesca.webp"
+    },
+    "hx_bokken": {
+      "chave": "hx_bokken",
+      "nome": "Bokken de Kurapika",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/hx_bokken.webp"
+    },
+    "hx_katana_nobunaga": {
+      "chave": "hx_katana_nobunaga",
+      "nome": "Katana de Nobunaga",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/hx_katana_nobunaga.webp"
+    },
+    "hx_ioio": {
+      "chave": "hx_ioio",
+      "nome": "Ioiôs de Killua",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/hx_ioio.webp"
+    },
+    "hx_cartas": {
+      "chave": "hx_cartas",
+      "nome": "Cartas de Hisoka",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/hx_cartas.webp"
+    },
+    "hx_agulhas": {
+      "chave": "hx_agulhas",
+      "nome": "Agulhas de Illumi",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/hx_agulhas.webp"
+    },
+    "hx_correntes": {
+      "chave": "hx_correntes",
+      "nome": "Correntes de Kurapika",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/hx_correntes.webp"
+    },
+    "hx_guarda_chuva": {
+      "chave": "hx_guarda_chuva",
+      "nome": "Guarda-chuva de Feitan",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/hx_guarda_chuva.webp"
+    },
+    "hx_facas_benz": {
+      "chave": "hx_facas_benz",
+      "nome": "Facas de Benz",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/hx_facas_benz.webp"
+    },
+    "hx_cauda": {
+      "chave": "hx_cauda",
+      "nome": "Cauda do Rei",
+      "obra": "Hunter × Hunter",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/hx_cauda.webp"
+    },
+    "hx_eletricidade": {
+      "chave": "hx_eletricidade",
+      "nome": "Transmutação Elétrica",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/hx_eletricidade.webp"
+    },
+    "hx_hatsu": {
+      "chave": "hx_hatsu",
+      "nome": "Emissão de Nen",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/hx_hatsu.webp"
+    },
+    "hx_jajanken": {
+      "chave": "hx_jajanken",
+      "nome": "Jajanken",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/hx_jajanken.webp"
+    },
+    "hx_doppel": {
+      "chave": "hx_doppel",
+      "nome": "Duplo de Kastro",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/hx_doppel.webp"
+    },
+    "hx_queimada": {
+      "chave": "hx_queimada",
+      "nome": "Queimada de Razor",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/hx_queimada.webp"
+    },
+    "hx_godspeed": {
+      "chave": "hx_godspeed",
+      "nome": "Godspeed",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/hx_godspeed.webp"
+    },
+    "hx_bungee": {
+      "chave": "hx_bungee",
+      "nome": "Bungee Gum",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/hx_bungee.webp"
+    },
+    "hx_big_bang": {
+      "chave": "hx_big_bang",
+      "nome": "Big Bang Impact",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/hx_big_bang.webp"
+    },
+    "hx_little_flower": {
+      "chave": "hx_little_flower",
+      "nome": "Little Flower",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/hx_little_flower.webp"
+    },
+    "hx_skill_hunter": {
+      "chave": "hx_skill_hunter",
+      "nome": "Ladrão Habilidoso",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/hx_skill_hunter.webp"
+    },
+    "hx_terpsichora": {
+      "chave": "hx_terpsichora",
+      "nome": "Terpsichora",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/hx_terpsichora.webp"
+    },
+    "hx_hyakushiki": {
+      "chave": "hx_hyakushiki",
+      "nome": "Cem Tipos de Kannon",
+      "obra": "Hunter × Hunter",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/hx_hyakushiki.webp"
+    },
+    "hx_zetsu": {
+      "chave": "hx_zetsu",
+      "nome": "Zetsu",
+      "obra": "Hunter × Hunter",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/hx_zetsu.webp"
+    },
+    "hx_ken": {
+      "chave": "hx_ken",
+      "nome": "Ken",
+      "obra": "Hunter × Hunter",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/hx_ken.webp"
+    },
+    "hx_gyo": {
+      "chave": "hx_gyo",
+      "nome": "Gyo",
+      "obra": "Hunter × Hunter",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/hx_gyo.webp"
+    },
+    "hx_ko": {
+      "chave": "hx_ko",
+      "nome": "Ko",
+      "obra": "Hunter × Hunter",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/hx_ko.webp"
+    },
+    "hx_olhos_escarlates": {
+      "chave": "hx_olhos_escarlates",
+      "nome": "Olhos Escarlates",
+      "obra": "Hunter × Hunter",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/hx_olhos_escarlates.webp"
+    },
+    "hx_gon_adulto": {
+      "chave": "hx_gon_adulto",
+      "nome": "Promessa de Gon",
+      "obra": "Hunter × Hunter",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/hx_gon_adulto.webp"
+    },
+    "hx_oculos_leorio": {
+      "chave": "hx_oculos_leorio",
+      "nome": "Óculos de Leorio",
+      "obra": "Hunter × Hunter",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/hx_oculos_leorio.webp"
+    },
+    "hx_gorro_kite": {
+      "chave": "hx_gorro_kite",
+      "nome": "Gorro de Kite",
+      "obra": "Hunter × Hunter",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/hx_gorro_kite.webp"
+    },
+    "hx_terno_leorio": {
+      "chave": "hx_terno_leorio",
+      "nome": "Terno de Leorio",
+      "obra": "Hunter × Hunter",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/hx_terno_leorio.webp"
+    },
+    "hx_manto_ryodan": {
+      "chave": "hx_manto_ryodan",
+      "nome": "Casaco da Trupe Fantasma",
+      "obra": "Hunter × Hunter",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/hx_manto_ryodan.webp"
+    },
+    "hx_shorts_gon": {
+      "chave": "hx_shorts_gon",
+      "nome": "Shorts do Gon",
+      "obra": "Hunter × Hunter",
+      "slot": "calca",
+      "raridade": 0,
+      "arquivo": "itens/hx_shorts_gon.webp"
+    },
+    "hx_calca_zoldyck": {
+      "chave": "hx_calca_zoldyck",
+      "nome": "Calça de Mordomo Zoldyck",
+      "obra": "Hunter × Hunter",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/hx_calca_zoldyck.webp"
+    },
+    "hx_botas_gon": {
+      "chave": "hx_botas_gon",
+      "nome": "Botas do Gon",
+      "obra": "Hunter × Hunter",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/hx_botas_gon.webp"
+    },
+    "hx_skate": {
+      "chave": "hx_skate",
+      "nome": "Skate de Killua",
+      "obra": "Hunter × Hunter",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/hx_skate.webp"
+    },
+    "hx_chocorobot": {
+      "chave": "hx_chocorobot",
+      "nome": "Chocorobô",
+      "obra": "Hunter × Hunter",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/hx_chocorobot.webp"
+    },
+    "hx_suco_tonpa": {
+      "chave": "hx_suco_tonpa",
+      "nome": "Suco do Tonpa",
+      "obra": "Hunter × Hunter",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/hx_suco_tonpa.webp"
+    },
+    "hx_ovo": {
+      "chave": "hx_ovo",
+      "nome": "Ovo da Montanha Split",
+      "obra": "Hunter × Hunter",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/hx_ovo.webp"
+    },
+    "hx_carta_anjo": {
+      "chave": "hx_carta_anjo",
+      "nome": "Carta: Sopro do Arcanjo",
+      "obra": "Hunter × Hunter",
+      "slot": "consumivel",
+      "raridade": 3,
+      "arquivo": "itens/hx_carta_anjo.webp"
+    },
+    "at_lamina": {
+      "chave": "at_lamina",
+      "nome": "Lâminas de Aço Ultrarresistente",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/at_lamina.webp"
+    },
+    "at_rifle": {
+      "chave": "at_rifle",
+      "nome": "Rifle da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/at_rifle.webp"
+    },
+    "at_arco_sasha": {
+      "chave": "at_arco_sasha",
+      "nome": "Arco de Sasha",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/at_arco_sasha.webp"
+    },
+    "at_canhao": {
+      "chave": "at_canhao",
+      "nome": "Canhão da Muralha",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_canhao.webp"
+    },
+    "at_escopeta_kenny": {
+      "chave": "at_escopeta_kenny",
+      "nome": "Escopetas de Kenny",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_escopeta_kenny.webp"
+    },
+    "at_lamina_mikasa": {
+      "chave": "at_lamina_mikasa",
+      "nome": "Lâminas de Mikasa",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_lamina_mikasa.webp"
+    },
+    "at_lamina_levi": {
+      "chave": "at_lamina_levi",
+      "nome": "Lâminas do Capitão Levi",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/at_lamina_levi.webp"
+    },
+    "at_lanca_trovao": {
+      "chave": "at_lanca_trovao",
+      "nome": "Lança-Trovão",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/at_lanca_trovao.webp"
+    },
+    "at_anti_pessoal": {
+      "chave": "at_anti_pessoal",
+      "nome": "Equipamento Anti-Pessoal",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/at_anti_pessoal.webp"
+    },
+    "at_sinalizador": {
+      "chave": "at_sinalizador",
+      "nome": "Sinalizador de Fumaça",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/at_sinalizador.webp"
+    },
+    "at_titan_carroca": {
+      "chave": "at_titan_carroca",
+      "nome": "Titã Carroça",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/at_titan_carroca.webp"
+    },
+    "at_titan_mandibula": {
+      "chave": "at_titan_mandibula",
+      "nome": "Titã Mandíbula",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/at_titan_mandibula.webp"
+    },
+    "at_soro": {
+      "chave": "at_soro",
+      "nome": "Soro da Família Reiss",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_soro.webp"
+    },
+    "at_titan_ataque": {
+      "chave": "at_titan_ataque",
+      "nome": "Titã de Ataque",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_ataque.webp"
+    },
+    "at_titan_femea": {
+      "chave": "at_titan_femea",
+      "nome": "Titã Fêmea",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_femea.webp"
+    },
+    "at_titan_blindado": {
+      "chave": "at_titan_blindado",
+      "nome": "Titã Blindado",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_blindado.webp"
+    },
+    "at_titan_colossal": {
+      "chave": "at_titan_colossal",
+      "nome": "Titã Colossal",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/at_titan_colossal.webp"
+    },
+    "at_titan_bestial": {
+      "chave": "at_titan_bestial",
+      "nome": "Titã Bestial",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/at_titan_bestial.webp"
+    },
+    "at_titan_martelo": {
+      "chave": "at_titan_martelo",
+      "nome": "Titã Martelo de Guerra",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/at_titan_martelo.webp"
+    },
+    "at_titan_fundador": {
+      "chave": "at_titan_fundador",
+      "nome": "Titã Fundador",
+      "obra": "Attack on Titan",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/at_titan_fundador.webp"
+    },
+    "at_juramento": {
+      "chave": "at_juramento",
+      "nome": "Juramento da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/at_juramento.webp"
+    },
+    "at_manobra": {
+      "chave": "at_manobra",
+      "nome": "Equipamento de Manobra 3D",
+      "obra": "Attack on Titan",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/at_manobra.webp"
+    },
+    "at_endurecimento": {
+      "chave": "at_endurecimento",
+      "nome": "Endurecimento",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/at_endurecimento.webp"
+    },
+    "at_ackerman": {
+      "chave": "at_ackerman",
+      "nome": "Despertar Ackerman",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/at_ackerman.webp"
+    },
+    "at_regeneracao": {
+      "chave": "at_regeneracao",
+      "nome": "Regeneração de Titã",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/at_regeneracao.webp"
+    },
+    "at_coordenada": {
+      "chave": "at_coordenada",
+      "nome": "Coordenada",
+      "obra": "Attack on Titan",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/at_coordenada.webp"
+    },
+    "at_oculos_hange": {
+      "chave": "at_oculos_hange",
+      "nome": "Óculos de Hange",
+      "obra": "Attack on Titan",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/at_oculos_hange.webp"
+    },
+    "at_chapeu_kenny": {
+      "chave": "at_chapeu_kenny",
+      "nome": "Chapéu de Kenny",
+      "obra": "Attack on Titan",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/at_chapeu_kenny.webp"
+    },
+    "at_jaqueta": {
+      "chave": "at_jaqueta",
+      "nome": "Jaqueta da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/at_jaqueta.webp"
+    },
+    "at_capa": {
+      "chave": "at_capa",
+      "nome": "Capa das Asas da Liberdade",
+      "obra": "Attack on Titan",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/at_capa.webp"
+    },
+    "at_calca_marley": {
+      "chave": "at_calca_marley",
+      "nome": "Calça do Uniforme de Marley",
+      "obra": "Attack on Titan",
+      "slot": "calca",
+      "raridade": 1,
+      "arquivo": "itens/at_calca_marley.webp"
+    },
+    "at_cintos": {
+      "chave": "at_cintos",
+      "nome": "Cintos do Equipamento",
+      "obra": "Attack on Titan",
+      "slot": "calca",
+      "raridade": 2,
+      "arquivo": "itens/at_cintos.webp"
+    },
+    "at_botas": {
+      "chave": "at_botas",
+      "nome": "Botas da Tropa",
+      "obra": "Attack on Titan",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/at_botas.webp"
+    },
+    "at_botas_levi": {
+      "chave": "at_botas_levi",
+      "nome": "Botas do Capitão Levi",
+      "obra": "Attack on Titan",
+      "slot": "pes",
+      "raridade": 2,
+      "arquivo": "itens/at_botas_levi.webp"
+    },
+    "at_batata": {
+      "chave": "at_batata",
+      "nome": "Batata da Sasha",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/at_batata.webp"
+    },
+    "at_cha_levi": {
+      "chave": "at_cha_levi",
+      "nome": "Chá Preto do Levi",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/at_cha_levi.webp"
+    },
+    "at_carne": {
+      "chave": "at_carne",
+      "nome": "Carne do Banquete",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/at_carne.webp"
+    },
+    "at_remedio_hange": {
+      "chave": "at_remedio_hange",
+      "nome": "Remédio Experimental de Hange",
+      "obra": "Attack on Titan",
+      "slot": "consumivel",
+      "raridade": 3,
+      "arquivo": "itens/at_remedio_hange.webp"
+    },
+    "mha_faixa": {
+      "chave": "mha_faixa",
+      "nome": "Faixa de Captura",
+      "obra": "My Hero Academia",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/mha_faixa.webp"
+    },
+    "mha_manoplas": {
+      "chave": "mha_manoplas",
+      "nome": "Manoplas de Granada",
+      "obra": "My Hero Academia",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/mha_manoplas.webp"
+    },
+    "mha_explosao": {
+      "chave": "mha_explosao",
+      "nome": "Quirk: Explosão",
+      "obra": "My Hero Academia",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/mha_explosao.webp"
+    },
+    "mha_meio_a_meio": {
+      "chave": "mha_meio_a_meio",
+      "nome": "Metade Fria, Metade Quente",
+      "obra": "My Hero Academia",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/mha_meio_a_meio.webp"
+    },
+    "mha_one_for_all": {
+      "chave": "mha_one_for_all",
+      "nome": "One For All",
+      "obra": "My Hero Academia",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/mha_one_for_all.webp"
+    },
+    "mha_full_cowl": {
+      "chave": "mha_full_cowl",
+      "nome": "Full Cowl",
+      "obra": "My Hero Academia",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/mha_full_cowl.webp"
+    },
+    "mha_endurecer": {
+      "chave": "mha_endurecer",
+      "nome": "Endurecimento",
+      "obra": "My Hero Academia",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/mha_endurecer.webp"
+    },
+    "mha_oculos": {
+      "chave": "mha_oculos",
+      "nome": "Óculos do Eraser Head",
+      "obra": "My Hero Academia",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/mha_oculos.webp"
+    },
+    "mha_traje": {
+      "chave": "mha_traje",
+      "nome": "Traje de Herói da U.A.",
+      "obra": "My Hero Academia",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/mha_traje.webp"
+    },
+    "mha_almoco": {
+      "chave": "mha_almoco",
+      "nome": "Almoço do Lunch Rush",
+      "obra": "My Hero Academia",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/mha_almoco.webp"
+    },
+    "tg_maleta": {
+      "chave": "tg_maleta",
+      "nome": "Maleta de Quinque",
+      "obra": "Tokyo Ghoul",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/tg_maleta.webp"
+    },
+    "tg_narukami": {
+      "chave": "tg_narukami",
+      "nome": "Narukami",
+      "obra": "Tokyo Ghoul",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/tg_narukami.webp"
+    },
+    "tg_ixa": {
+      "chave": "tg_ixa",
+      "nome": "IXA",
+      "obra": "Tokyo Ghoul",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/tg_ixa.webp"
+    },
+    "tg_ukaku": {
+      "chave": "tg_ukaku",
+      "nome": "Ukaku",
+      "obra": "Tokyo Ghoul",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/tg_ukaku.webp"
+    },
+    "tg_koukaku": {
+      "chave": "tg_koukaku",
+      "nome": "Koukaku",
+      "obra": "Tokyo Ghoul",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/tg_koukaku.webp"
+    },
+    "tg_kakuja": {
+      "chave": "tg_kakuja",
+      "nome": "Kakuja",
+      "obra": "Tokyo Ghoul",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/tg_kakuja.webp"
+    },
+    "tg_regeneracao": {
+      "chave": "tg_regeneracao",
+      "nome": "Regeneração Ghoul",
+      "obra": "Tokyo Ghoul",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/tg_regeneracao.webp"
+    },
+    "tg_capuz": {
+      "chave": "tg_capuz",
+      "nome": "Capuz de Ghoul",
+      "obra": "Tokyo Ghoul",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/tg_capuz.webp"
+    },
+    "tg_casaco_ccg": {
+      "chave": "tg_casaco_ccg",
+      "nome": "Casaco da CCG",
+      "obra": "Tokyo Ghoul",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/tg_casaco_ccg.webp"
+    },
+    "tg_cafe": {
+      "chave": "tg_cafe",
+      "nome": "Café do Anteiku",
+      "obra": "Tokyo Ghoul",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/tg_cafe.webp"
+    },
+    "fma_automail": {
+      "chave": "fma_automail",
+      "nome": "Braço de Automail",
+      "obra": "Fullmetal Alchemist",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/fma_automail.webp"
+    },
+    "fma_rifle": {
+      "chave": "fma_rifle",
+      "nome": "Rifle de Riza Hawkeye",
+      "obra": "Fullmetal Alchemist",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/fma_rifle.webp"
+    },
+    "fma_circulo": {
+      "chave": "fma_circulo",
+      "nome": "Círculo de Transmutação",
+      "obra": "Fullmetal Alchemist",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/fma_circulo.webp"
+    },
+    "fma_terra": {
+      "chave": "fma_terra",
+      "nome": "Alquimia da Terra",
+      "obra": "Fullmetal Alchemist",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/fma_terra.webp"
+    },
+    "fma_carmesim": {
+      "chave": "fma_carmesim",
+      "nome": "Alquimia Carmesim",
+      "obra": "Fullmetal Alchemist",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/fma_carmesim.webp"
+    },
+    "fma_portao": {
+      "chave": "fma_portao",
+      "nome": "Portão da Verdade",
+      "obra": "Fullmetal Alchemist",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/fma_portao.webp"
+    },
+    "fma_ouroboros": {
+      "chave": "fma_ouroboros",
+      "nome": "Tatuagem de Ouroboros",
+      "obra": "Fullmetal Alchemist",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/fma_ouroboros.webp"
+    },
+    "fma_elmo": {
+      "chave": "fma_elmo",
+      "nome": "Elmo de Alphonse",
+      "obra": "Fullmetal Alchemist",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/fma_elmo.webp"
+    },
+    "fma_casaco": {
+      "chave": "fma_casaco",
+      "nome": "Casaco Vermelho do Ed",
+      "obra": "Fullmetal Alchemist",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/fma_casaco.webp"
+    },
+    "fma_kit": {
+      "chave": "fma_kit",
+      "nome": "Kit Médico do Exército",
+      "obra": "Fullmetal Alchemist",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/fma_kit.webp"
+    },
+    "bk_facas": {
+      "chave": "bk_facas",
+      "nome": "Facas de Arremesso",
+      "obra": "Berserk",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/bk_facas.webp"
+    },
+    "bk_besta": {
+      "chave": "bk_besta",
+      "nome": "Besta de Repetição",
+      "obra": "Berserk",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bk_besta.webp"
+    },
+    "bk_canhao": {
+      "chave": "bk_canhao",
+      "nome": "Canhão do Braço",
+      "obra": "Berserk",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bk_canhao.webp"
+    },
+    "bk_marca": {
+      "chave": "bk_marca",
+      "nome": "Marca do Sacrifício",
+      "obra": "Berserk",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/bk_marca.webp"
+    },
+    "bk_behelit": {
+      "chave": "bk_behelit",
+      "nome": "Behelit",
+      "obra": "Berserk",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/bk_behelit.webp"
+    },
+    "bk_armadura": {
+      "chave": "bk_armadura",
+      "nome": "Armadura Berserker",
+      "obra": "Berserk",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/bk_armadura.webp"
+    },
+    "bk_elmo": {
+      "chave": "bk_elmo",
+      "nome": "Elmo do Falcão Branco",
+      "obra": "Berserk",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/bk_elmo.webp"
+    },
+    "bk_capa": {
+      "chave": "bk_capa",
+      "nome": "Capa do Espadachim Negro",
+      "obra": "Berserk",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/bk_capa.webp"
+    },
+    "bk_botas": {
+      "chave": "bk_botas",
+      "nome": "Botas de Mercenário",
+      "obra": "Berserk",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/bk_botas.webp"
+    },
+    "bk_po_elfo": {
+      "chave": "bk_po_elfo",
+      "nome": "Pó de Elfo",
+      "obra": "Berserk",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/bk_po_elfo.webp"
+    },
+    "fate_kanshou": {
+      "chave": "fate_kanshou",
+      "nome": "Kanshō e Bakuya",
+      "obra": "Fate",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/fate_kanshou.webp"
+    },
+    "fate_ea": {
+      "chave": "fate_ea",
+      "nome": "Ea",
+      "obra": "Fate",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/fate_ea.webp"
+    },
+    "fate_gate": {
+      "chave": "fate_gate",
+      "nome": "Gate of Babylon",
+      "obra": "Fate",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/fate_gate.webp"
+    },
+    "fate_ubw": {
+      "chave": "fate_ubw",
+      "nome": "Unlimited Blade Works",
+      "obra": "Fate",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/fate_ubw.webp"
+    },
+    "fate_selos": {
+      "chave": "fate_selos",
+      "nome": "Selos de Comando",
+      "obra": "Fate",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/fate_selos.webp"
+    },
+    "fate_rho_aias": {
+      "chave": "fate_rho_aias",
+      "nome": "Rho Aias",
+      "obra": "Fate",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/fate_rho_aias.webp"
+    },
+    "fate_avalon": {
+      "chave": "fate_avalon",
+      "nome": "Avalon",
+      "obra": "Fate",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/fate_avalon.webp"
+    },
+    "fate_armadura": {
+      "chave": "fate_armadura",
+      "nome": "Armadura de Saber",
+      "obra": "Fate",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/fate_armadura.webp"
+    },
+    "fate_grevas": {
+      "chave": "fate_grevas",
+      "nome": "Grevas de Lancer",
+      "obra": "Fate",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/fate_grevas.webp"
+    },
+    "fate_gema": {
+      "chave": "fate_gema",
+      "nome": "Gema de Mana",
+      "obra": "Fate",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/fate_gema.webp"
+    },
+    "jo_emperor": {
+      "chave": "jo_emperor",
+      "nome": "Emperor",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/jo_emperor.webp"
+    },
+    "jo_anubis": {
+      "chave": "jo_anubis",
+      "nome": "Anubis",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/jo_anubis.webp"
+    },
+    "jo_hamon": {
+      "chave": "jo_hamon",
+      "nome": "Hamon",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/jo_hamon.webp"
+    },
+    "jo_crazy_diamond": {
+      "chave": "jo_crazy_diamond",
+      "nome": "Crazy Diamond",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jo_crazy_diamond.webp"
+    },
+    "jo_gold_experience": {
+      "chave": "jo_gold_experience",
+      "nome": "Gold Experience",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/jo_gold_experience.webp"
+    },
+    "jo_the_world": {
+      "chave": "jo_the_world",
+      "nome": "The World",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/jo_the_world.webp"
+    },
+    "jo_mascara": {
+      "chave": "jo_mascara",
+      "nome": "Máscara de Pedra",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/jo_mascara.webp"
+    },
+    "jo_bone": {
+      "chave": "jo_bone",
+      "nome": "Boné do Jotaro",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/jo_bone.webp"
+    },
+    "jo_gakuran": {
+      "chave": "jo_gakuran",
+      "nome": "Gakuran do Jotaro",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/jo_gakuran.webp"
+    },
+    "jo_pizza": {
+      "chave": "jo_pizza",
+      "nome": "Pizza Mozzarella",
+      "obra": "JoJo’s Bizarre Adventure",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/jo_pizza.webp"
+    },
+    "sl_kasaka": {
+      "chave": "sl_kasaka",
+      "nome": "Presa de Kasaka",
+      "obra": "Solo Leveling",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/sl_kasaka.webp"
+    },
+    "sl_barca": {
+      "chave": "sl_barca",
+      "nome": "Adaga de Barca",
+      "obra": "Solo Leveling",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/sl_barca.webp"
+    },
+    "sl_kamish": {
+      "chave": "sl_kamish",
+      "nome": "Fúria de Kamish",
+      "obra": "Solo Leveling",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/sl_kamish.webp"
+    },
+    "sl_furtividade": {
+      "chave": "sl_furtividade",
+      "nome": "Furtividade",
+      "obra": "Solo Leveling",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/sl_furtividade.webp"
+    },
+    "sl_igris": {
+      "chave": "sl_igris",
+      "nome": "Igris, o Cavaleiro Rubro",
+      "obra": "Solo Leveling",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/sl_igris.webp"
+    },
+    "sl_beru": {
+      "chave": "sl_beru",
+      "nome": "Beru, a Formiga Rei",
+      "obra": "Solo Leveling",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/sl_beru.webp"
+    },
+    "sl_sistema": {
+      "chave": "sl_sistema",
+      "nome": "Janela do Sistema",
+      "obra": "Solo Leveling",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/sl_sistema.webp"
+    },
+    "sl_autoridade": {
+      "chave": "sl_autoridade",
+      "nome": "Autoridade do Governante",
+      "obra": "Solo Leveling",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/sl_autoridade.webp"
+    },
+    "sl_casaco": {
+      "chave": "sl_casaco",
+      "nome": "Casaco de Caçador",
+      "obra": "Solo Leveling",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/sl_casaco.webp"
+    },
+    "sl_pocao": {
+      "chave": "sl_pocao",
+      "nome": "Poção de Recuperação",
+      "obra": "Solo Leveling",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/sl_pocao.webp"
+    },
+    "bc_morada": {
+      "chave": "bc_morada",
+      "nome": "Espada Morada de Demônios",
+      "obra": "Black Clover",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/bc_morada.webp"
+    },
+    "bc_assassina": {
+      "chave": "bc_assassina",
+      "nome": "Espada Assassina de Demônios",
+      "obra": "Black Clover",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/bc_assassina.webp"
+    },
+    "bc_chamas": {
+      "chave": "bc_chamas",
+      "nome": "Magia de Chamas",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/bc_chamas.webp"
+    },
+    "bc_vento": {
+      "chave": "bc_vento",
+      "nome": "Magia de Vento",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bc_vento.webp"
+    },
+    "bc_espaco": {
+      "chave": "bc_espaco",
+      "nome": "Magia do Espaço",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/bc_espaco.webp"
+    },
+    "bc_luz": {
+      "chave": "bc_luz",
+      "nome": "Magia de Luz",
+      "obra": "Black Clover",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/bc_luz.webp"
+    },
+    "bc_liebe": {
+      "chave": "bc_liebe",
+      "nome": "Pacto com Liebe",
+      "obra": "Black Clover",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/bc_liebe.webp"
+    },
+    "bc_tres_folhas": {
+      "chave": "bc_tres_folhas",
+      "nome": "Grimório de Três Folhas",
+      "obra": "Black Clover",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/bc_tres_folhas.webp"
+    },
+    "bc_manto": {
+      "chave": "bc_manto",
+      "nome": "Manto dos Touros Negros",
+      "obra": "Black Clover",
+      "slot": "tronco",
+      "raridade": 2,
+      "arquivo": "itens/bc_manto.webp"
+    },
+    "bc_comida": {
+      "chave": "bc_comida",
+      "nome": "Comida da Charmy",
+      "obra": "Black Clover",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/bc_comida.webp"
+    },
+    "sao_dark_repulser": {
+      "chave": "sao_dark_repulser",
+      "nome": "Dark Repulser",
+      "obra": "Sword Art Online",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/sao_dark_repulser.webp"
+    },
+    "sao_lambent": {
+      "chave": "sao_lambent",
+      "nome": "Lambent Light",
+      "obra": "Sword Art Online",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/sao_lambent.webp"
+    },
+    "sao_ceu_noturno": {
+      "chave": "sao_ceu_noturno",
+      "nome": "Espada do Céu Noturno",
+      "obra": "Sword Art Online",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/sao_ceu_noturno.webp"
+    },
+    "sao_starburst": {
+      "chave": "sao_starburst",
+      "nome": "Starburst Stream",
+      "obra": "Sword Art Online",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/sao_starburst.webp"
+    },
+    "sao_rosario": {
+      "chave": "sao_rosario",
+      "nome": "Mother's Rosario",
+      "obra": "Sword Art Online",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/sao_rosario.webp"
+    },
+    "sao_dual_blades": {
+      "chave": "sao_dual_blades",
+      "nome": "Dual Blades",
+      "obra": "Sword Art Online",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/sao_dual_blades.webp"
+    },
+    "sao_nervegear": {
+      "chave": "sao_nervegear",
+      "nome": "NerveGear",
+      "obra": "Sword Art Online",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/sao_nervegear.webp"
+    },
+    "sao_casaco": {
+      "chave": "sao_casaco",
+      "nome": "Coat of Midnight",
+      "obra": "Sword Art Online",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/sao_casaco.webp"
+    },
+    "sao_botas": {
+      "chave": "sao_botas",
+      "nome": "Botas de Couro de Aincrad",
+      "obra": "Sword Art Online",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/sao_botas.webp"
+    },
+    "sao_cristal": {
+      "chave": "sao_cristal",
+      "nome": "Cristal de Cura",
+      "obra": "Sword Art Online",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/sao_cristal.webp"
+    },
+    "nnt_gideon": {
+      "chave": "nnt_gideon",
+      "nome": "Gideon",
+      "obra": "Nanatsu no Taizai",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/nnt_gideon.webp"
+    },
+    "nnt_chastiefol": {
+      "chave": "nnt_chastiefol",
+      "nome": "Chastiefol",
+      "obra": "Nanatsu no Taizai",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/nnt_chastiefol.webp"
+    },
+    "nnt_rhitta": {
+      "chave": "nnt_rhitta",
+      "nome": "Rhitta",
+      "obra": "Nanatsu no Taizai",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/nnt_rhitta.webp"
+    },
+    "nnt_snatch": {
+      "chave": "nnt_snatch",
+      "nome": "Snatch",
+      "obra": "Nanatsu no Taizai",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/nnt_snatch.webp"
+    },
+    "nnt_hellblaze": {
+      "chave": "nnt_hellblaze",
+      "nome": "Chamas do Inferno",
+      "obra": "Nanatsu no Taizai",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/nnt_hellblaze.webp"
+    },
+    "nnt_full_counter": {
+      "chave": "nnt_full_counter",
+      "nome": "Full Counter",
+      "obra": "Nanatsu no Taizai",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/nnt_full_counter.webp"
+    },
+    "nnt_imortalidade": {
+      "chave": "nnt_imortalidade",
+      "nome": "Imortalidade de Ban",
+      "obra": "Nanatsu no Taizai",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/nnt_imortalidade.webp"
+    },
+    "nnt_cla_demonio": {
+      "chave": "nnt_cla_demonio",
+      "nome": "Marca do Clã dos Demônios",
+      "obra": "Nanatsu no Taizai",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/nnt_cla_demonio.webp"
+    },
+    "nnt_armadura": {
+      "chave": "nnt_armadura",
+      "nome": "Armadura do Cavaleiro Sacro",
+      "obra": "Nanatsu no Taizai",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/nnt_armadura.webp"
+    },
+    "nnt_cerveja": {
+      "chave": "nnt_cerveja",
+      "nome": "Cerveja do Boar Hat",
+      "obra": "Nanatsu no Taizai",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/nnt_cerveja.webp"
+    },
+    "ga_tesoura": {
+      "chave": "ga_tesoura",
+      "nome": "Tesoura Gigante",
+      "obra": "Gachiakuta",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/ga_tesoura.webp"
+    },
+    "ga_luvas": {
+      "chave": "ga_luvas",
+      "nome": "Luvas de Rudo",
+      "obra": "Gachiakuta",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ga_luvas.webp"
+    },
+    "ga_corrente": {
+      "chave": "ga_corrente",
+      "nome": "Corrente Vital",
+      "obra": "Gachiakuta",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ga_corrente.webp"
+    },
+    "ga_sucata": {
+      "chave": "ga_sucata",
+      "nome": "Arma de Sucata",
+      "obra": "Gachiakuta",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/ga_sucata.webp"
+    },
+    "ga_jinki": {
+      "chave": "ga_jinki",
+      "nome": "Jinki Despertado",
+      "obra": "Gachiakuta",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ga_jinki.webp"
+    },
+    "ga_avalanche": {
+      "chave": "ga_avalanche",
+      "nome": "Ressonância do Abismo",
+      "obra": "Gachiakuta",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/ga_avalanche.webp"
+    },
+    "ga_faro": {
+      "chave": "ga_faro",
+      "nome": "Faro de Limpador",
+      "obra": "Gachiakuta",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ga_faro.webp"
+    },
+    "ga_mascara": {
+      "chave": "ga_mascara",
+      "nome": "Máscara de Gás",
+      "obra": "Gachiakuta",
+      "slot": "cabeca",
+      "raridade": 2,
+      "arquivo": "itens/ga_mascara.webp"
+    },
+    "ga_jaqueta": {
+      "chave": "ga_jaqueta",
+      "nome": "Jaqueta de Limpador",
+      "obra": "Gachiakuta",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/ga_jaqueta.webp"
+    },
+    "ga_racao": {
+      "chave": "ga_racao",
+      "nome": "Ração do Abismo",
+      "obra": "Gachiakuta",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/ga_racao.webp"
+    },
+    "fr_cajado_fern": {
+      "chave": "fr_cajado_fern",
+      "nome": "Cajado de Fern",
+      "obra": "Frieren",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/fr_cajado_fern.webp"
+    },
+    "fr_machado": {
+      "chave": "fr_machado",
+      "nome": "Machado de Stark",
+      "obra": "Frieren",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/fr_machado.webp"
+    },
+    "fr_espada_heroi": {
+      "chave": "fr_espada_heroi",
+      "nome": "Espada do Herói Himmel",
+      "obra": "Frieren",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/fr_espada_heroi.webp"
+    },
+    "fr_flores": {
+      "chave": "fr_flores",
+      "nome": "Magia do Campo de Flores",
+      "obra": "Frieren",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/fr_flores.webp"
+    },
+    "fr_raio": {
+      "chave": "fr_raio",
+      "nome": "Magia do Raio",
+      "obra": "Frieren",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/fr_raio.webp"
+    },
+    "fr_ceu": {
+      "chave": "fr_ceu",
+      "nome": "Magia do Céu Estrelado",
+      "obra": "Frieren",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/fr_ceu.webp"
+    },
+    "fr_defensiva": {
+      "chave": "fr_defensiva",
+      "nome": "Magia Defensiva",
+      "obra": "Frieren",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/fr_defensiva.webp"
+    },
+    "fr_ocultar": {
+      "chave": "fr_ocultar",
+      "nome": "Ocultação de Mana",
+      "obra": "Frieren",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/fr_ocultar.webp"
+    },
+    "fr_manto": {
+      "chave": "fr_manto",
+      "nome": "Manto de Viagem",
+      "obra": "Frieren",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/fr_manto.webp"
+    },
+    "fr_doces": {
+      "chave": "fr_doces",
+      "nome": "Doces da Vila",
+      "obra": "Frieren",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/fr_doces.webp"
+    },
+    "csm_laminas": {
+      "chave": "csm_laminas",
+      "nome": "Lâminas de Motosserra",
+      "obra": "Chainsaw Man",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/csm_laminas.webp"
+    },
+    "csm_katana": {
+      "chave": "csm_katana",
+      "nome": "Lâmina do Demônio Katana",
+      "obra": "Chainsaw Man",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/csm_katana.webp"
+    },
+    "csm_raposa": {
+      "chave": "csm_raposa",
+      "nome": "Contrato da Raposa",
+      "obra": "Chainsaw Man",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/csm_raposa.webp"
+    },
+    "csm_sangue": {
+      "chave": "csm_sangue",
+      "nome": "Demônio Sangue",
+      "obra": "Chainsaw Man",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/csm_sangue.webp"
+    },
+    "csm_arma": {
+      "chave": "csm_arma",
+      "nome": "Demônio Arma de Fogo",
+      "obra": "Chainsaw Man",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/csm_arma.webp"
+    },
+    "csm_futuro": {
+      "chave": "csm_futuro",
+      "nome": "Demônio do Futuro",
+      "obra": "Chainsaw Man",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/csm_futuro.webp"
+    },
+    "csm_pochita": {
+      "chave": "csm_pochita",
+      "nome": "Coração de Pochita",
+      "obra": "Chainsaw Man",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/csm_pochita.webp"
+    },
+    "csm_jaqueta": {
+      "chave": "csm_jaqueta",
+      "nome": "Jaqueta de Caçador de Demônios",
+      "obra": "Chainsaw Man",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/csm_jaqueta.webp"
+    },
+    "csm_tenis": {
+      "chave": "csm_tenis",
+      "nome": "Tênis do Denji",
+      "obra": "Chainsaw Man",
+      "slot": "pes",
+      "raridade": 0,
+      "arquivo": "itens/csm_tenis.webp"
+    },
+    "csm_pao": {
+      "chave": "csm_pao",
+      "nome": "Pão com Geleia",
+      "obra": "Chainsaw Man",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/csm_pao.webp"
+    },
+    "mob_faca": {
+      "chave": "mob_faca",
+      "nome": "Faca de Choque da Garra",
+      "obra": "Mob Psycho 100",
+      "slot": "arma",
+      "raridade": 1,
+      "arquivo": "itens/mob_faca.webp"
+    },
+    "mob_taco": {
+      "chave": "mob_taco",
+      "nome": "Taco Psíquico",
+      "obra": "Mob Psycho 100",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/mob_taco.webp"
+    },
+    "mob_salt": {
+      "chave": "mob_salt",
+      "nome": "Salt Splash",
+      "obra": "Mob Psycho 100",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/mob_salt.webp"
+    },
+    "mob_teru": {
+      "chave": "mob_teru",
+      "nome": "Barreira de Teru",
+      "obra": "Mob Psycho 100",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/mob_teru.webp"
+    },
+    "mob_ritsu": {
+      "chave": "mob_ritsu",
+      "nome": "Telecinese de Ritsu",
+      "obra": "Mob Psycho 100",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/mob_ritsu.webp"
+    },
+    "mob_dimple": {
+      "chave": "mob_dimple",
+      "nome": "Dimple",
+      "obra": "Mob Psycho 100",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/mob_dimple.webp"
+    },
+    "mob_cem": {
+      "chave": "mob_cem",
+      "nome": "???%",
+      "obra": "Mob Psycho 100",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/mob_cem.webp"
+    },
+    "mob_faixa": {
+      "chave": "mob_faixa",
+      "nome": "Faixa do Clube de Musculação",
+      "obra": "Mob Psycho 100",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/mob_faixa.webp"
+    },
+    "mob_uniforme": {
+      "chave": "mob_uniforme",
+      "nome": "Uniforme do Colégio Salt",
+      "obra": "Mob Psycho 100",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/mob_uniforme.webp"
+    },
+    "mob_ramen": {
+      "chave": "mob_ramen",
+      "nome": "Ramen do Reigen",
+      "obra": "Mob Psycho 100",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/mob_ramen.webp"
+    },
+    "ygo_mago_negro": {
+      "chave": "ygo_mago_negro",
+      "nome": "Mago Negro",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ygo_mago_negro.webp"
+    },
+    "ygo_dragao_branco": {
+      "chave": "ygo_dragao_branco",
+      "nome": "Dragão Branco de Olhos Azuis",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/ygo_dragao_branco.webp"
+    },
+    "ygo_espadas": {
+      "chave": "ygo_espadas",
+      "nome": "Espadas da Luz Reveladora",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ygo_espadas.webp"
+    },
+    "ygo_kuriboh": {
+      "chave": "ygo_kuriboh",
+      "nome": "Kuriboh",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 1,
+      "arquivo": "itens/ygo_kuriboh.webp"
+    },
+    "ygo_espelho": {
+      "chave": "ygo_espelho",
+      "nome": "Força Espelho",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ygo_espelho.webp"
+    },
+    "ygo_olho": {
+      "chave": "ygo_olho",
+      "nome": "Olho do Milênio",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/ygo_olho.webp"
+    },
+    "ygo_exodia": {
+      "chave": "ygo_exodia",
+      "nome": "Exodia, o Proibido",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "passiva",
+      "raridade": 4,
+      "arquivo": "itens/ygo_exodia.webp"
+    },
+    "ygo_enigma": {
+      "chave": "ygo_enigma",
+      "nome": "Enigma do Milênio",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "cabeca",
+      "raridade": 3,
+      "arquivo": "itens/ygo_enigma.webp"
+    },
+    "ygo_jaqueta": {
+      "chave": "ygo_jaqueta",
+      "nome": "Jaqueta de Duelista",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "tronco",
+      "raridade": 1,
+      "arquivo": "itens/ygo_jaqueta.webp"
+    },
+    "ygo_pote": {
+      "chave": "ygo_pote",
+      "nome": "Pote da Ganância",
+      "obra": "Yu-Gi-Oh!",
+      "slot": "consumivel",
+      "raridade": 1,
+      "arquivo": "itens/ygo_pote.webp"
+    },
+    "ror_monohoshizao": {
+      "chave": "ror_monohoshizao",
+      "nome": "Monohoshizao",
+      "obra": "Record of Ragnarok",
+      "slot": "arma",
+      "raridade": 2,
+      "arquivo": "itens/ror_monohoshizao.webp"
+    },
+    "ror_tridente": {
+      "chave": "ror_tridente",
+      "nome": "Tridente de Poseidon",
+      "obra": "Record of Ragnarok",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/ror_tridente.webp"
+    },
+    "ror_mjolnir": {
+      "chave": "ror_mjolnir",
+      "nome": "Mjölnir",
+      "obra": "Record of Ragnarok",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/ror_mjolnir.webp"
+    },
+    "ror_sumo": {
+      "chave": "ror_sumo",
+      "nome": "Sumô de Raiden",
+      "obra": "Record of Ragnarok",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/ror_sumo.webp"
+    },
+    "ror_nevoa": {
+      "chave": "ror_nevoa",
+      "nome": "Neblina de Londres",
+      "obra": "Record of Ragnarok",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/ror_nevoa.webp"
+    },
+    "ror_olhos_adao": {
+      "chave": "ror_olhos_adao",
+      "nome": "Olhos de Adão",
+      "obra": "Record of Ragnarok",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/ror_olhos_adao.webp"
+    },
+    "ror_volund": {
+      "chave": "ror_volund",
+      "nome": "Völundr",
+      "obra": "Record of Ragnarok",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/ror_volund.webp"
+    },
+    "ror_elmo": {
+      "chave": "ror_elmo",
+      "nome": "Elmo de Valquíria",
+      "obra": "Record of Ragnarok",
+      "slot": "cabeca",
+      "raridade": 1,
+      "arquivo": "itens/ror_elmo.webp"
+    },
+    "ror_armadura": {
+      "chave": "ror_armadura",
+      "nome": "Armadura do Valhalla",
+      "obra": "Record of Ragnarok",
+      "slot": "tronco",
+      "raridade": 3,
+      "arquivo": "itens/ror_armadura.webp"
+    },
+    "ror_hidromel": {
+      "chave": "ror_hidromel",
+      "nome": "Hidromel do Valhalla",
+      "obra": "Record of Ragnarok",
+      "slot": "consumivel",
+      "raridade": 2,
+      "arquivo": "itens/ror_hidromel.webp"
+    },
+    "opm_genos": {
+      "chave": "opm_genos",
+      "nome": "Canhão Incinerador de Genos",
+      "obra": "One Punch Man",
+      "slot": "arma",
+      "raridade": 3,
+      "arquivo": "itens/opm_genos.webp"
+    },
+    "opm_atomic": {
+      "chave": "opm_atomic",
+      "nome": "Espada do Samurai Atômico",
+      "obra": "One Punch Man",
+      "slot": "arma",
+      "raridade": 4,
+      "arquivo": "itens/opm_atomic.webp"
+    },
+    "opm_soco_normal": {
+      "chave": "opm_soco_normal",
+      "nome": "Soco Normal",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 1,
+      "arquivo": "itens/opm_soco_normal.webp"
+    },
+    "opm_punho_agua": {
+      "chave": "opm_punho_agua",
+      "nome": "Punho Fluindo da Água",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 2,
+      "arquivo": "itens/opm_punho_agua.webp"
+    },
+    "opm_tatsumaki": {
+      "chave": "opm_tatsumaki",
+      "nome": "Telecinese de Tatsumaki",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 3,
+      "arquivo": "itens/opm_tatsumaki.webp"
+    },
+    "opm_soco_serio": {
+      "chave": "opm_soco_serio",
+      "nome": "Soco Sério",
+      "obra": "One Punch Man",
+      "slot": "poder",
+      "raridade": 4,
+      "arquivo": "itens/opm_soco_serio.webp"
+    },
+    "opm_garou": {
+      "chave": "opm_garou",
+      "nome": "Modo Monstro de Garou",
+      "obra": "One Punch Man",
+      "slot": "passiva",
+      "raridade": 3,
+      "arquivo": "itens/opm_garou.webp"
+    },
+    "opm_luvas": {
+      "chave": "opm_luvas",
+      "nome": "Luvas Vermelhas do Saitama",
+      "obra": "One Punch Man",
+      "slot": "passiva",
+      "raridade": 2,
+      "arquivo": "itens/opm_luvas.webp"
+    },
+    "opm_botas": {
+      "chave": "opm_botas",
+      "nome": "Botas Vermelhas do Saitama",
+      "obra": "One Punch Man",
+      "slot": "pes",
+      "raridade": 1,
+      "arquivo": "itens/opm_botas.webp"
+    },
+    "opm_promocao": {
+      "chave": "opm_promocao",
+      "nome": "Promoção do Supermercado",
+      "obra": "One Punch Man",
+      "slot": "consumivel",
+      "raridade": 0,
+      "arquivo": "itens/opm_promocao.webp"
+    }
+  },
+  "inimigos": [
+    {
+      "nome": "Alvida",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "East Blue",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/01.webp"
+    },
+    {
+      "nome": "Capitão Morgan",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "East Blue",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/02.webp"
+    },
+    {
+      "nome": "Buggy",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "East Blue",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/03.webp"
+    },
+    {
+      "nome": "Don Krieg",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "East Blue",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/04.webp"
+    },
+    {
+      "nome": "Kuro",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "East Blue",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/one-piece/05.webp"
+    },
+    {
+      "nome": "Arlong",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "East Blue",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/one-piece/10.webp"
+    },
+    {
+      "nome": "Wapol",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Alabasta",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/11.webp"
+    },
+    {
+      "nome": "Mr. 5",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Alabasta",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/12.webp"
+    },
+    {
+      "nome": "Miss Valentine",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Alabasta",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/13.webp"
+    },
+    {
+      "nome": "Mr. 3",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Alabasta",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/14.webp"
+    },
+    {
+      "nome": "Mr. 1",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Alabasta",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/one-piece/15.webp"
+    },
+    {
+      "nome": "Crocodile",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Alabasta",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/one-piece/20.webp"
+    },
+    {
+      "nome": "Blueno",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Enies Lobby",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/21.webp"
+    },
+    {
+      "nome": "Jabra",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Enies Lobby",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/22.webp"
+    },
+    {
+      "nome": "Kumadori",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Enies Lobby",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/23.webp"
+    },
+    {
+      "nome": "Kalifa",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Enies Lobby",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/24.webp"
+    },
+    {
+      "nome": "Kaku",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Enies Lobby",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/one-piece/25.webp"
+    },
+    {
+      "nome": "Rob Lucci",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Enies Lobby",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/one-piece/30.webp"
+    },
+    {
+      "nome": "Pacifista",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Marineford",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/31.webp"
+    },
+    {
+      "nome": "Smoker",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Marineford",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/32.webp"
+    },
+    {
+      "nome": "Magellan",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Marineford",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/33.webp"
+    },
+    {
+      "nome": "Aokiji",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Marineford",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/34.webp"
+    },
+    {
+      "nome": "Kizaru",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Marineford",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/one-piece/35.webp"
+    },
+    {
+      "nome": "Akainu",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Marineford",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/one-piece/40.webp"
+    },
+    {
+      "nome": "Gifter",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Wano",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/41.webp"
+    },
+    {
+      "nome": "Basil Hawkins",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Wano",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/42.webp"
+    },
+    {
+      "nome": "Jack",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Wano",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/43.webp"
+    },
+    {
+      "nome": "Queen",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Wano",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/one-piece/44.webp"
+    },
+    {
+      "nome": "King",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Wano",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/one-piece/45.webp"
+    },
+    {
+      "nome": "Kaido",
+      "torre": "one-piece",
+      "obra": "One Piece",
+      "arco": "Wano",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/one-piece/50.webp"
+    },
+    {
+      "nome": "Gōzu",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "País das Ondas",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/01.webp"
+    },
+    {
+      "nome": "Meizu",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "País das Ondas",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/02.webp"
+    },
+    {
+      "nome": "Mercenário de Gatō",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "País das Ondas",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/03.webp"
+    },
+    {
+      "nome": "Ninja da Névoa",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "País das Ondas",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/04.webp"
+    },
+    {
+      "nome": "Haku",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "País das Ondas",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/naruto/05.webp"
+    },
+    {
+      "nome": "Zabuza",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "País das Ondas",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/naruto/10.webp"
+    },
+    {
+      "nome": "Zaku",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Exame Chūnin",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/11.webp"
+    },
+    {
+      "nome": "Dosu",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Exame Chūnin",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/12.webp"
+    },
+    {
+      "nome": "Kankuro",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Exame Chūnin",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/13.webp"
+    },
+    {
+      "nome": "Neji Hyūga",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Exame Chūnin",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/14.webp"
+    },
+    {
+      "nome": "Kabuto",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Exame Chūnin",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/naruto/15.webp"
+    },
+    {
+      "nome": "Gaara",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Exame Chūnin",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/naruto/20.webp"
+    },
+    {
+      "nome": "Jirōbō",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Resgate do Sasuke",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/21.webp"
+    },
+    {
+      "nome": "Kidōmaru",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Resgate do Sasuke",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/22.webp"
+    },
+    {
+      "nome": "Tayuya",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Resgate do Sasuke",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/23.webp"
+    },
+    {
+      "nome": "Sakon",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Resgate do Sasuke",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/24.webp"
+    },
+    {
+      "nome": "Kimimaro",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Resgate do Sasuke",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/naruto/25.webp"
+    },
+    {
+      "nome": "Sasuke",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Resgate do Sasuke",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/naruto/30.webp"
+    },
+    {
+      "nome": "Hidan",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Akatsuki",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/31.webp"
+    },
+    {
+      "nome": "Kakuzu",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Akatsuki",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/32.webp"
+    },
+    {
+      "nome": "Deidara",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Akatsuki",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/33.webp"
+    },
+    {
+      "nome": "Sasori",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Akatsuki",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/34.webp"
+    },
+    {
+      "nome": "Kisame",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Akatsuki",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/naruto/35.webp"
+    },
+    {
+      "nome": "Itachi",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Akatsuki",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/naruto/40.webp"
+    },
+    {
+      "nome": "Zetsu Branco",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Quarta Guerra",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/41.webp"
+    },
+    {
+      "nome": "Kinkaku",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Quarta Guerra",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/42.webp"
+    },
+    {
+      "nome": "Nagato",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Quarta Guerra",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/43.webp"
+    },
+    {
+      "nome": "Hashirama Reanimado",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Quarta Guerra",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/naruto/44.webp"
+    },
+    {
+      "nome": "Obito",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Quarta Guerra",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/naruto/45.webp"
+    },
+    {
+      "nome": "Madara",
+      "torre": "naruto",
+      "obra": "Naruto",
+      "arco": "Quarta Guerra",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/naruto/50.webp"
+    },
+    {
+      "nome": "Demônio Novato",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Fujikasane",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/01.webp"
+    },
+    {
+      "nome": "Demônio do Pântano",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Fujikasane",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/02.webp"
+    },
+    {
+      "nome": "Susamaru",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Fujikasane",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/03.webp"
+    },
+    {
+      "nome": "Yahaba",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Fujikasane",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/04.webp"
+    },
+    {
+      "nome": "Demônio da Mão",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Fujikasane",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/demon-slayer/05.webp"
+    },
+    {
+      "nome": "Kyogai",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Fujikasane",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/demon-slayer/10.webp"
+    },
+    {
+      "nome": "Aranha Filha",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Natagumo",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/11.webp"
+    },
+    {
+      "nome": "Aranha Irmão",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Natagumo",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/12.webp"
+    },
+    {
+      "nome": "Aranha Mãe",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Natagumo",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/13.webp"
+    },
+    {
+      "nome": "Aranha Irmã",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Natagumo",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/14.webp"
+    },
+    {
+      "nome": "Pai Aranha",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Natagumo",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/demon-slayer/15.webp"
+    },
+    {
+      "nome": "Rui",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Monte Natagumo",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/demon-slayer/20.webp"
+    },
+    {
+      "nome": "Tentáculos do Trem",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Trem Infinito",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/21.webp"
+    },
+    {
+      "nome": "Sonâmbulo Controlado",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Trem Infinito",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/22.webp"
+    },
+    {
+      "nome": "Kamanue",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Trem Infinito",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/23.webp"
+    },
+    {
+      "nome": "Mukago",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Trem Infinito",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/24.webp"
+    },
+    {
+      "nome": "Enmu",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Trem Infinito",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/demon-slayer/25.webp"
+    },
+    {
+      "nome": "Akaza",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Trem Infinito",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/demon-slayer/30.webp"
+    },
+    {
+      "nome": "Faixa Obi",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Distrito e Vila",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/31.webp"
+    },
+    {
+      "nome": "Gyokko",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Distrito e Vila",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/32.webp"
+    },
+    {
+      "nome": "Sekido",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Distrito e Vila",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/33.webp"
+    },
+    {
+      "nome": "Zohakuten",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Distrito e Vila",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/34.webp"
+    },
+    {
+      "nome": "Daki",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Distrito e Vila",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/demon-slayer/35.webp"
+    },
+    {
+      "nome": "Gyutaro",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Distrito e Vila",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/demon-slayer/40.webp"
+    },
+    {
+      "nome": "Demônio do Castelo",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Castelo Infinito",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/41.webp"
+    },
+    {
+      "nome": "Kaigaku",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Castelo Infinito",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/42.webp"
+    },
+    {
+      "nome": "Nakime",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Castelo Infinito",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/43.webp"
+    },
+    {
+      "nome": "Doma",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Castelo Infinito",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/demon-slayer/44.webp"
+    },
+    {
+      "nome": "Kokushibo",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Castelo Infinito",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/demon-slayer/45.webp"
+    },
+    {
+      "nome": "Muzan Kibutsuji",
+      "torre": "demon-slayer",
+      "obra": "Demon Slayer",
+      "arco": "Castelo Infinito",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/demon-slayer/50.webp"
+    },
+    {
+      "nome": "Soldado Red Ribbon",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Dragon Ball Clássico",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/01.webp"
+    },
+    {
+      "nome": "General Blue",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Dragon Ball Clássico",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/02.webp"
+    },
+    {
+      "nome": "Yamcha do Deserto",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Dragon Ball Clássico",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/03.webp"
+    },
+    {
+      "nome": "Tenshinhan",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Dragon Ball Clássico",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/04.webp"
+    },
+    {
+      "nome": "Tao Pai Pai",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Dragon Ball Clássico",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/dragon-ball/05.webp"
+    },
+    {
+      "nome": "Piccolo Daimaoh",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Dragon Ball Clássico",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/dragon-ball/10.webp"
+    },
+    {
+      "nome": "Saibaman",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Saga Saiyajin",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/11.webp"
+    },
+    {
+      "nome": "Raditz",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Saga Saiyajin",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/12.webp"
+    },
+    {
+      "nome": "Patrulheiro de Freeza",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Saga Saiyajin",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/13.webp"
+    },
+    {
+      "nome": "Saibaman Gigante",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Saga Saiyajin",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/14.webp"
+    },
+    {
+      "nome": "Nappa",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Saga Saiyajin",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/dragon-ball/15.webp"
+    },
+    {
+      "nome": "Vegeta",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Saga Saiyajin",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/dragon-ball/20.webp"
+    },
+    {
+      "nome": "Dodoria",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Namek",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/21.webp"
+    },
+    {
+      "nome": "Zarbon",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Namek",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/22.webp"
+    },
+    {
+      "nome": "Recoome",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Namek",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/23.webp"
+    },
+    {
+      "nome": "Jeice",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Namek",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/24.webp"
+    },
+    {
+      "nome": "Capitão Ginyu",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Namek",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/dragon-ball/25.webp"
+    },
+    {
+      "nome": "Freeza",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Namek",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/dragon-ball/30.webp"
+    },
+    {
+      "nome": "Androide 19",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Androides e Cell",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/31.webp"
+    },
+    {
+      "nome": "Androide 20",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Androides e Cell",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/32.webp"
+    },
+    {
+      "nome": "Androide 17",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Androides e Cell",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/33.webp"
+    },
+    {
+      "nome": "Androide 18",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Androides e Cell",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/34.webp"
+    },
+    {
+      "nome": "Cell Jr.",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Androides e Cell",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/dragon-ball/35.webp"
+    },
+    {
+      "nome": "Cell Perfeito",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Androides e Cell",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/dragon-ball/40.webp"
+    },
+    {
+      "nome": "Pui Pui",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Majin Buu",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/41.webp"
+    },
+    {
+      "nome": "Yakon",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Majin Buu",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/42.webp"
+    },
+    {
+      "nome": "Spopovich",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Majin Buu",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/43.webp"
+    },
+    {
+      "nome": "Babidi",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Majin Buu",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/dragon-ball/44.webp"
+    },
+    {
+      "nome": "Dabura",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Majin Buu",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/dragon-ball/45.webp"
+    },
+    {
+      "nome": "Majin Buu",
+      "torre": "dragon-ball",
+      "obra": "Dragon Ball",
+      "arco": "Majin Buu",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/dragon-ball/50.webp"
+    },
+    {
+      "nome": "Maldição de Grau 4",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/01.webp"
+    },
+    {
+      "nome": "Maldição de Sugisawa",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/02.webp"
+    },
+    {
+      "nome": "Maldição do Dedo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/03.webp"
+    },
+    {
+      "nome": "Junpei Yoshino",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/04.webp"
+    },
+    {
+      "nome": "Útero Amaldiçoado",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/05.webp"
+    },
+    {
+      "nome": "Mahito",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Ventre Amaldiçoado",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/10.webp"
+    },
+    {
+      "nome": "Mai Zen'in",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/11.webp"
+    },
+    {
+      "nome": "Momo Nishimiya",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/12.webp"
+    },
+    {
+      "nome": "Noritoshi Kamo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/13.webp"
+    },
+    {
+      "nome": "Mechamaru",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/14.webp"
+    },
+    {
+      "nome": "Aoi Todo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/15.webp"
+    },
+    {
+      "nome": "Hanami",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Intercâmbio de Kyoto",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/20.webp"
+    },
+    {
+      "nome": "Bayer do Grupo Q",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/21.webp"
+    },
+    {
+      "nome": "Kokun",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/22.webp"
+    },
+    {
+      "nome": "Dragão Arco-Íris",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/23.webp"
+    },
+    {
+      "nome": "Assassino da Recompensa",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/24.webp"
+    },
+    {
+      "nome": "Suguru Geto",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/25.webp"
+    },
+    {
+      "nome": "Toji Fushiguro",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Inventário Oculto",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/30.webp"
+    },
+    {
+      "nome": "Haruta Shigemo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/31.webp"
+    },
+    {
+      "nome": "Dagon",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/32.webp"
+    },
+    {
+      "nome": "Choso",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/33.webp"
+    },
+    {
+      "nome": "Jogo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/34.webp"
+    },
+    {
+      "nome": "Mahoraga",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/35.webp"
+    },
+    {
+      "nome": "Kenjaku",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Incidente de Shibuya",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/40.webp"
+    },
+    {
+      "nome": "Reggie Star",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/41.webp"
+    },
+    {
+      "nome": "Hajime Kashimo",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/42.webp"
+    },
+    {
+      "nome": "Hiromi Higuruma",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/43.webp"
+    },
+    {
+      "nome": "Takako Uro",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/jujutsu-kaisen/44.webp"
+    },
+    {
+      "nome": "Yorozu",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/jujutsu-kaisen/45.webp"
+    },
+    {
+      "nome": "Ryomen Sukuna",
+      "torre": "jujutsu-kaisen",
+      "obra": "Jujutsu Kaisen",
+      "arco": "Jogo do Abate",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/jujutsu-kaisen/50.webp"
+    },
+    {
+      "nome": "Fishbone D",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/01.webp"
+    },
+    {
+      "nome": "Acidwire",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/02.webp"
+    },
+    {
+      "nome": "Shrieker",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/03.webp"
+    },
+    {
+      "nome": "Hollow do Parque",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/04.webp"
+    },
+    {
+      "nome": "Grand Fisher",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/05.webp"
+    },
+    {
+      "nome": "Menos Grande",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Cidade de Karakura",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/10.webp"
+    },
+    {
+      "nome": "Jidanbō",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/11.webp"
+    },
+    {
+      "nome": "Ikkaku Madarame",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/12.webp"
+    },
+    {
+      "nome": "Renji Abarai",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/13.webp"
+    },
+    {
+      "nome": "Mayuri Kurotsuchi",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/14.webp"
+    },
+    {
+      "nome": "Kenpachi Zaraki",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/15.webp"
+    },
+    {
+      "nome": "Byakuya Kuchiki",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Soul Society",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/20.webp"
+    },
+    {
+      "nome": "Di Roy Rinker",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/21.webp"
+    },
+    {
+      "nome": "Yammy Llargo",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/22.webp"
+    },
+    {
+      "nome": "Nnoitra Gilga",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/23.webp"
+    },
+    {
+      "nome": "Szayelaporro Granz",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/24.webp"
+    },
+    {
+      "nome": "Grimmjow Jaegerjaquez",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/25.webp"
+    },
+    {
+      "nome": "Ulquiorra Cifer",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Hueco Mundo",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/30.webp"
+    },
+    {
+      "nome": "Coyote Starrk",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/31.webp"
+    },
+    {
+      "nome": "Tier Harribel",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/32.webp"
+    },
+    {
+      "nome": "Barragan Luisenbarn",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/33.webp"
+    },
+    {
+      "nome": "Wonderweiss Margela",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/34.webp"
+    },
+    {
+      "nome": "Gin Ichimaru",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/35.webp"
+    },
+    {
+      "nome": "Sōsuke Aizen",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Karakura Falsa",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/40.webp"
+    },
+    {
+      "nome": "Bambietta Basterbine",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/41.webp"
+    },
+    {
+      "nome": "As Nödt",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/42.webp"
+    },
+    {
+      "nome": "Bazz-B",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/43.webp"
+    },
+    {
+      "nome": "Askin Nakk Le Vaar",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/bleach/44.webp"
+    },
+    {
+      "nome": "Jugram Haschwalth",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/bleach/45.webp"
+    },
+    {
+      "nome": "Yhwach",
+      "torre": "bleach",
+      "obra": "Bleach",
+      "arco": "Guerra Sangrenta",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/bleach/50.webp"
+    },
+    {
+      "nome": "Macaco Impostor",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Exame Hunter",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/01.webp"
+    },
+    {
+      "nome": "Tonpa",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Exame Hunter",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/02.webp"
+    },
+    {
+      "nome": "Geretta",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Exame Hunter",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/03.webp"
+    },
+    {
+      "nome": "Bodoro",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Exame Hunter",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/04.webp"
+    },
+    {
+      "nome": "Hanzo",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Exame Hunter",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/hunter-x-hunter/05.webp"
+    },
+    {
+      "nome": "Illumi Zoldyck",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Exame Hunter",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/hunter-x-hunter/10.webp"
+    },
+    {
+      "nome": "Lutador do 200º Andar",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Arena Celestial",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/11.webp"
+    },
+    {
+      "nome": "Gido",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Arena Celestial",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/12.webp"
+    },
+    {
+      "nome": "Riehlvelt",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Arena Celestial",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/13.webp"
+    },
+    {
+      "nome": "Sadaso",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Arena Celestial",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/14.webp"
+    },
+    {
+      "nome": "Kastro",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Arena Celestial",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/hunter-x-hunter/15.webp"
+    },
+    {
+      "nome": "Hisoka",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Arena Celestial",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/hunter-x-hunter/20.webp"
+    },
+    {
+      "nome": "Nobunaga",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Leilão de Yorknew",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/21.webp"
+    },
+    {
+      "nome": "Phinks",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Leilão de Yorknew",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/22.webp"
+    },
+    {
+      "nome": "Franklin",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Leilão de Yorknew",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/23.webp"
+    },
+    {
+      "nome": "Feitan",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Leilão de Yorknew",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/24.webp"
+    },
+    {
+      "nome": "Uvogin",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Leilão de Yorknew",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/hunter-x-hunter/25.webp"
+    },
+    {
+      "nome": "Chrollo Lucilfer",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Leilão de Yorknew",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/hunter-x-hunter/30.webp"
+    },
+    {
+      "nome": "Bara",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Greed Island",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/31.webp"
+    },
+    {
+      "nome": "Sub",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Greed Island",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/32.webp"
+    },
+    {
+      "nome": "Bopobo",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Greed Island",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/33.webp"
+    },
+    {
+      "nome": "Pirata de Greed Island",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Greed Island",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/34.webp"
+    },
+    {
+      "nome": "Razor",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Greed Island",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/hunter-x-hunter/35.webp"
+    },
+    {
+      "nome": "Genthru",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Greed Island",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/hunter-x-hunter/40.webp"
+    },
+    {
+      "nome": "Cheetu",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Formigas Quimera",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/41.webp"
+    },
+    {
+      "nome": "Zazan",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Formigas Quimera",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/42.webp"
+    },
+    {
+      "nome": "Shaiapouf",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Formigas Quimera",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/43.webp"
+    },
+    {
+      "nome": "Menthuthuyoupi",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Formigas Quimera",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/hunter-x-hunter/44.webp"
+    },
+    {
+      "nome": "Neferpitou",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Formigas Quimera",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/hunter-x-hunter/45.webp"
+    },
+    {
+      "nome": "Meruem",
+      "torre": "hunter-x-hunter",
+      "obra": "Hunter × Hunter",
+      "arco": "Formigas Quimera",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/hunter-x-hunter/50.webp"
+    },
+    {
+      "nome": "Titã de 3 Metros",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        1,
+        6
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/01.webp"
+    },
+    {
+      "nome": "Titã de 7 Metros",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        2,
+        7
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/02.webp"
+    },
+    {
+      "nome": "Titã Anômalo",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        3,
+        8
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/03.webp"
+    },
+    {
+      "nome": "Titã de 15 Metros",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        4,
+        9
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/04.webp"
+    },
+    {
+      "nome": "Titã Sorridente",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        5
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/05.webp"
+    },
+    {
+      "nome": "Titã Colossal",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Batalha de Trost",
+      "andares": [
+        10
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/10.webp"
+    },
+    {
+      "nome": "Titã Corredor",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        11,
+        16
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/11.webp"
+    },
+    {
+      "nome": "Titã Barbudo",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        12,
+        17
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/12.webp"
+    },
+    {
+      "nome": "Titã Rastejante",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        13,
+        18
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/13.webp"
+    },
+    {
+      "nome": "Titã da Floresta",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        14,
+        19
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/14.webp"
+    },
+    {
+      "nome": "Titã Saltador",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        15
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/15.webp"
+    },
+    {
+      "nome": "Titã Fêmea",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Floresta Gigante",
+      "andares": [
+        20
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/20.webp"
+    },
+    {
+      "nome": "Esquadrão Anti-Pessoal",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        21,
+        26
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/21.webp"
+    },
+    {
+      "nome": "Policial Militar",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        22,
+        27
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/22.webp"
+    },
+    {
+      "nome": "Djel Sannes",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        23,
+        28
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/23.webp"
+    },
+    {
+      "nome": "Traute Carven",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        24,
+        29
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/24.webp"
+    },
+    {
+      "nome": "Kenny Ackerman",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        25
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/25.webp"
+    },
+    {
+      "nome": "Titã de Rod Reiss",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Golpe de Estado",
+      "andares": [
+        30
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/30.webp"
+    },
+    {
+      "nome": "Titã Puro de Zeke",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        31,
+        36
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/31.webp"
+    },
+    {
+      "nome": "Titã Carroça",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        32,
+        37
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/32.webp"
+    },
+    {
+      "nome": "Titã de Ragako",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        33,
+        38
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/33.webp"
+    },
+    {
+      "nome": "Titã Lançado",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        34,
+        39
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/34.webp"
+    },
+    {
+      "nome": "Titã Blindado",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        35
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/35.webp"
+    },
+    {
+      "nome": "Titã Bestial",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "Retomada de Shiganshina",
+      "andares": [
+        40
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/40.webp"
+    },
+    {
+      "nome": "Soldado de Marley",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        41,
+        46
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/41.webp"
+    },
+    {
+      "nome": "Titã Mandíbula",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        42,
+        47
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/42.webp"
+    },
+    {
+      "nome": "Titã da Muralha",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        43,
+        48
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/43.webp"
+    },
+    {
+      "nome": "Yelena",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        44,
+        49
+      ],
+      "papel": "comum",
+      "arquivo": "inimigos/attack-on-titan/44.webp"
+    },
+    {
+      "nome": "Titã Martelo de Guerra",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        45
+      ],
+      "papel": "subchefe",
+      "arquivo": "inimigos/attack-on-titan/45.webp"
+    },
+    {
+      "nome": "Titã Fundador",
+      "torre": "attack-on-titan",
+      "obra": "Attack on Titan",
+      "arco": "O Estrondo",
+      "andares": [
+        50
+      ],
+      "papel": "chefe",
+      "arquivo": "inimigos/attack-on-titan/50.webp"
+    },
+    {
+      "nome": "Marinheiro",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        1
+      ],
+      "andaresModoOriginal": [
+        1
+      ],
+      "arquivo": "inimigos/classica/01.webp"
+    },
+    {
+      "nome": "Pirata de Buggy",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        2
+      ],
+      "andaresModoOriginal": [
+        2
+      ],
+      "arquivo": "inimigos/classica/02.webp"
+    },
+    {
+      "nome": "Atirador pirata",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        3
+      ],
+      "andaresModoOriginal": [
+        3
+      ],
+      "arquivo": "inimigos/classica/03.webp"
+    },
+    {
+      "nome": "Espadachim pirata",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        4
+      ],
+      "andaresModoOriginal": [
+        4
+      ],
+      "arquivo": "inimigos/classica/04.webp"
+    },
+    {
+      "nome": "Ninja renegado",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        21
+      ],
+      "andaresModoOriginal": [
+        6
+      ],
+      "arquivo": "inimigos/classica/05.webp"
+    },
+    {
+      "nome": "Usuário de senbon",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        23
+      ],
+      "andaresModoOriginal": [
+        8
+      ],
+      "arquivo": "inimigos/classica/06.webp"
+    },
+    {
+      "nome": "Espadachim da Névoa",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        24
+      ],
+      "andaresModoOriginal": [
+        9
+      ],
+      "arquivo": "inimigos/classica/07.webp"
+    },
+    {
+      "nome": "Demônio do Portão",
+      "obra": "Torre Clássica",
+      "torre": "classica",
+      "andares": [
+        56
+      ],
+      "andaresModoOriginal": [
+        11
+      ],
+      "arquivo": "inimigos/classica/08.webp"
+    }
+  ],
+  "torres": {
+    "classica": {
+      "nome": "Torre Clássica",
+      "arquivo": "torre-classica.webp",
+      "andares": {
+        "1": "inimigos/classica/01.webp",
+        "2": "inimigos/classica/02.webp",
+        "3": "inimigos/classica/03.webp",
+        "4": "inimigos/classica/04.webp",
+        "5": "inimigos/one-piece/03.webp",
+        "6": "inimigos/one-piece/12.webp",
+        "7": "inimigos/one-piece/13.webp",
+        "8": "inimigos/one-piece/14.webp",
+        "9": "inimigos/one-piece/15.webp",
+        "10": "inimigos/one-piece/20.webp",
+        "11": "inimigos/one-piece/32.webp",
+        "12": "inimigos/one-piece/33.webp",
+        "13": "inimigos/one-piece/34.webp",
+        "14": "inimigos/one-piece/35.webp",
+        "15": "inimigos/one-piece/40.webp",
+        "16": "inimigos/one-piece/42.webp",
+        "17": "inimigos/one-piece/43.webp",
+        "18": "inimigos/one-piece/44.webp",
+        "19": "inimigos/one-piece/45.webp",
+        "20": "inimigos/one-piece/50.webp",
+        "21": "inimigos/classica/05.webp",
+        "22": "inimigos/naruto/04.webp",
+        "23": "inimigos/classica/06.webp",
+        "24": "inimigos/classica/07.webp",
+        "25": "inimigos/naruto/10.webp",
+        "26": "inimigos/naruto/12.webp",
+        "27": "inimigos/naruto/13.webp",
+        "28": "inimigos/naruto/14.webp",
+        "29": "inimigos/naruto/15.webp",
+        "30": "inimigos/naruto/20.webp",
+        "31": "inimigos/naruto/32.webp",
+        "32": "inimigos/naruto/33.webp",
+        "33": "inimigos/naruto/34.webp",
+        "34": "inimigos/naruto/35.webp",
+        "35": "inimigos/naruto/40.webp",
+        "36": "inimigos/naruto/42.webp",
+        "37": "inimigos/naruto/43.webp",
+        "38": "inimigos/naruto/44.webp",
+        "39": "inimigos/naruto/45.webp",
+        "40": "inimigos/naruto/50.webp",
+        "41": "inimigos/demon-slayer/02.webp",
+        "42": "inimigos/demon-slayer/03.webp",
+        "43": "inimigos/demon-slayer/04.webp",
+        "44": "inimigos/demon-slayer/05.webp",
+        "45": "inimigos/demon-slayer/10.webp",
+        "46": "inimigos/demon-slayer/12.webp",
+        "47": "inimigos/demon-slayer/13.webp",
+        "48": "inimigos/demon-slayer/14.webp",
+        "49": "inimigos/demon-slayer/15.webp",
+        "50": "inimigos/demon-slayer/20.webp",
+        "51": "inimigos/demon-slayer/22.webp",
+        "52": "inimigos/demon-slayer/23.webp",
+        "53": "inimigos/demon-slayer/24.webp",
+        "54": "inimigos/demon-slayer/25.webp",
+        "55": "inimigos/demon-slayer/30.webp",
+        "56": "inimigos/classica/08.webp",
+        "57": "inimigos/demon-slayer/20.webp",
+        "58": "inimigos/demon-slayer/35.webp",
+        "59": "inimigos/demon-slayer/32.webp",
+        "60": "inimigos/demon-slayer/45.webp",
+        "61": "inimigos/dragon-ball/11.webp",
+        "62": "inimigos/dragon-ball/12.webp",
+        "63": "inimigos/dragon-ball/15.webp",
+        "64": "inimigos/dragon-ball/34.webp",
+        "65": "inimigos/dragon-ball/20.webp",
+        "66": "inimigos/dragon-ball/22.webp",
+        "67": "inimigos/dragon-ball/23.webp",
+        "68": "inimigos/dragon-ball/24.webp",
+        "69": "inimigos/dragon-ball/25.webp",
+        "70": "inimigos/dragon-ball/30.webp",
+        "71": "inimigos/dragon-ball/32.webp",
+        "72": "inimigos/dragon-ball/33.webp",
+        "73": "inimigos/dragon-ball/34.webp",
+        "74": "inimigos/dragon-ball/35.webp",
+        "75": "inimigos/dragon-ball/40.webp",
+        "76": "inimigos/dragon-ball/42.webp",
+        "77": "inimigos/dragon-ball/43.webp",
+        "78": "inimigos/dragon-ball/44.webp",
+        "79": "inimigos/dragon-ball/45.webp",
+        "80": "inimigos/dragon-ball/50.webp",
+        "81": "inimigos/jujutsu-kaisen/02.webp",
+        "82": "inimigos/jujutsu-kaisen/03.webp",
+        "83": "inimigos/jujutsu-kaisen/04.webp",
+        "84": "inimigos/jujutsu-kaisen/05.webp",
+        "85": "inimigos/jujutsu-kaisen/10.webp",
+        "86": "inimigos/jujutsu-kaisen/22.webp",
+        "87": "inimigos/jujutsu-kaisen/23.webp",
+        "88": "inimigos/jujutsu-kaisen/24.webp",
+        "89": "inimigos/jujutsu-kaisen/25.webp",
+        "90": "inimigos/jujutsu-kaisen/30.webp",
+        "91": "inimigos/jujutsu-kaisen/32.webp",
+        "92": "inimigos/jujutsu-kaisen/33.webp",
+        "93": "inimigos/jujutsu-kaisen/34.webp",
+        "94": "inimigos/jujutsu-kaisen/35.webp",
+        "95": "inimigos/jujutsu-kaisen/40.webp",
+        "96": "inimigos/jujutsu-kaisen/42.webp",
+        "97": "inimigos/jujutsu-kaisen/43.webp",
+        "98": "inimigos/jujutsu-kaisen/44.webp",
+        "99": "inimigos/jujutsu-kaisen/45.webp",
+        "100": "inimigos/jujutsu-kaisen/50.webp",
+        "101": "inimigos/bleach/12.webp",
+        "102": "inimigos/bleach/13.webp",
+        "103": "inimigos/bleach/14.webp",
+        "104": "inimigos/bleach/15.webp",
+        "105": "inimigos/bleach/20.webp",
+        "106": "inimigos/bleach/22.webp",
+        "107": "inimigos/bleach/23.webp",
+        "108": "inimigos/bleach/24.webp",
+        "109": "inimigos/bleach/25.webp",
+        "110": "inimigos/bleach/30.webp",
+        "111": "inimigos/bleach/32.webp",
+        "112": "inimigos/bleach/33.webp",
+        "113": "inimigos/bleach/34.webp",
+        "114": "inimigos/bleach/35.webp",
+        "115": "inimigos/bleach/40.webp",
+        "116": "inimigos/bleach/42.webp",
+        "117": "inimigos/bleach/43.webp",
+        "118": "inimigos/bleach/44.webp",
+        "119": "inimigos/bleach/45.webp",
+        "120": "inimigos/bleach/50.webp",
+        "121": "inimigos/hunter-x-hunter/02.webp",
+        "122": "inimigos/hunter-x-hunter/03.webp",
+        "123": "inimigos/hunter-x-hunter/04.webp",
+        "124": "inimigos/hunter-x-hunter/05.webp",
+        "125": "inimigos/hunter-x-hunter/10.webp",
+        "126": "inimigos/hunter-x-hunter/12.webp",
+        "127": "inimigos/hunter-x-hunter/13.webp",
+        "128": "inimigos/hunter-x-hunter/14.webp",
+        "129": "inimigos/hunter-x-hunter/15.webp",
+        "130": "inimigos/hunter-x-hunter/20.webp",
+        "131": "inimigos/hunter-x-hunter/22.webp",
+        "132": "inimigos/hunter-x-hunter/23.webp",
+        "133": "inimigos/hunter-x-hunter/24.webp",
+        "134": "inimigos/hunter-x-hunter/25.webp",
+        "135": "inimigos/hunter-x-hunter/30.webp",
+        "136": "inimigos/hunter-x-hunter/42.webp",
+        "137": "inimigos/hunter-x-hunter/43.webp",
+        "138": "inimigos/hunter-x-hunter/44.webp",
+        "139": "inimigos/hunter-x-hunter/45.webp",
+        "140": "inimigos/hunter-x-hunter/50.webp",
+        "141": "inimigos/attack-on-titan/02.webp",
+        "142": "inimigos/attack-on-titan/03.webp",
+        "143": "inimigos/attack-on-titan/04.webp",
+        "144": "inimigos/attack-on-titan/05.webp",
+        "145": "inimigos/attack-on-titan/10.webp",
+        "146": "inimigos/attack-on-titan/12.webp",
+        "147": "inimigos/attack-on-titan/13.webp",
+        "148": "inimigos/attack-on-titan/14.webp",
+        "149": "inimigos/attack-on-titan/15.webp",
+        "150": "inimigos/attack-on-titan/20.webp",
+        "151": "inimigos/attack-on-titan/32.webp",
+        "152": "inimigos/attack-on-titan/33.webp",
+        "153": "inimigos/attack-on-titan/34.webp",
+        "154": "inimigos/attack-on-titan/35.webp",
+        "155": "inimigos/attack-on-titan/40.webp",
+        "156": "inimigos/attack-on-titan/42.webp",
+        "157": "inimigos/attack-on-titan/43.webp",
+        "158": "inimigos/attack-on-titan/44.webp",
+        "159": "inimigos/attack-on-titan/45.webp",
+        "160": "inimigos/attack-on-titan/50.webp"
+      },
+      "andaresModoOriginal": {
+        "1": "inimigos/classica/01.webp",
+        "2": "inimigos/classica/02.webp",
+        "3": "inimigos/classica/03.webp",
+        "4": "inimigos/classica/04.webp",
+        "5": "inimigos/one-piece/03.webp",
+        "6": "inimigos/classica/05.webp",
+        "7": "inimigos/naruto/04.webp",
+        "8": "inimigos/classica/06.webp",
+        "9": "inimigos/classica/07.webp",
+        "10": "inimigos/naruto/10.webp",
+        "11": "inimigos/classica/08.webp",
+        "12": "inimigos/demon-slayer/20.webp",
+        "13": "inimigos/demon-slayer/35.webp",
+        "14": "inimigos/demon-slayer/32.webp",
+        "15": "inimigos/demon-slayer/45.webp",
+        "16": "inimigos/dragon-ball/11.webp",
+        "17": "inimigos/dragon-ball/12.webp",
+        "18": "inimigos/dragon-ball/15.webp",
+        "19": "inimigos/dragon-ball/34.webp",
+        "20": "inimigos/dragon-ball/20.webp"
+      }
+    }
+  }
+}

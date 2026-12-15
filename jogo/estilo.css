@@ -1,0 +1,166 @@
+@font-face {
+  font-family: "Anton";
+  src: local("Anton"), url("./fontes/anton.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  src: local("Inter"), url("./fontes/inter-400.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 500 600;
+  src: local("Inter SemiBold"), url("./fontes/inter-600.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 700 900;
+  src: local("Inter ExtraBold"), url("./fontes/inter-800.woff") format("woff");
+  font-display: swap;
+}
+
+:root {
+  --fundo: #0b0d1a;
+  --painel: rgba(14, 17, 36, 0.92);
+  --borda: rgba(180, 184, 214, 0.25);
+  --texto: #f4efe3;
+  --texto-2: #b4b8d6;
+  --acento: #ffb547;
+  --ok: #5fd08a;
+  --alerta: #ffcf5a;
+  --erro: #ff6b6b;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Inter", system-ui, sans-serif;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#jogo {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+}
+
+.hud {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hud > span[hidden] {
+  display: none;
+}
+.hud > span {
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+
+.hud-lugar {
+  font-family: "Anton", "Inter", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.hud-conexao::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+  background: var(--erro);
+  vertical-align: 1px;
+}
+.hud-conexao[data-estado="online"]::before {
+  background: var(--ok);
+}
+.hud-conexao[data-estado="conectando"]::before {
+  background: var(--alerta);
+}
+
+.entrada {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(360px, calc(100vw - 32px));
+  display: grid;
+  gap: 10px;
+  padding: 24px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+.entrada[hidden] {
+  display: none;
+}
+.entrada-logo {
+  justify-self: center;
+}
+.entrada h1 {
+  margin: 0;
+  font-family: "Anton", "Inter", sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+}
+.entrada p,
+.entrada small {
+  margin: 0;
+  color: var(--texto-2);
+}
+.entrada label {
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+}
+.entrada input {
+  font: inherit;
+  font-size: 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: #070914;
+  color: var(--texto);
+}
+.entrada button {
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--acento);
+  color: #1a1206;
+  cursor: pointer;
+}
+.entrada button:focus-visible,
+.entrada input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}

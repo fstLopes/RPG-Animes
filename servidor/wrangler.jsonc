@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "rpg-animes",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": {
+    "bindings": [{ "name": "SALAS", "class_name": "SalaDoMapa" }]
+  },
+  // Plano gratuito: só Durable Objects com SQLite.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SalaDoMapa"] }],
+  "vars": {
+    "ORIGENS_PERMITIDAS": "https://fstlopes.github.io,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
+  },
+  "observability": { "enabled": true }
+}

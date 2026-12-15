@@ -1,1 +1,70 @@
-# RPG-Animes
+# RPG Animes
+
+RPG top-down online de navegador, feito a partir da [Torre do Eclipse](https://github.com/fstLopes/RogueLike-Animes):
+mesmos itens, formas, inimigos e regras de combate, agora num mundo onde você anda e encontra outros jogadores.
+
+O plano completo (o que veio do jogo antigo, as etapas e as opções de online) está no documento
+"Plano: RPG Animes top-down" do projeto.
+
+## Estado atual: etapa 1
+
+- **Vila do Início**: mapa de 40 × 28 tiles com casas, praça, fonte, rio e pontes.
+- **Movimento em grade** (4 direções): setas ou WASD; no celular, toque e segure na direção.
+- **Online**: quem está na vila se vê andando em tempo real, com nome e cor de roupa.
+  O servidor confere cada passo (parede, água, velocidade) e corrige o jogo se precisar.
+- **Sem servidor** o jogo abre do mesmo jeito e você anda sozinho ("Offline").
+- **Núcleo** copiado da Torre do Eclipse em `nucleo/` (tipos, 605 itens, 9 torres, motor de combate,
+  progressão), com os testes de regras. Ainda não aparece na tela: entra na etapa 3 (primeira luta).
+- A arte da vila e dos heróis é provisória, desenhada em código (`jogo/texturas.ts`).
+
+## Estrutura
+
+| Pasta | O que tem |
+|---|---|
+| `jogo/` | O jogo no navegador (Vite + TypeScript + [Phaser 4](https://phaser.io)) |
+| `servidor/` | Servidor na Cloudflare: um Worker e um Durable Object por mapa (`SalaDoMapa`) |
+| `compartilhado/` | O que o jogo e o servidor usam juntos: mapas, regras de passo e o protocolo |
+| `nucleo/` | Regras, dados e ícones da Torre do Eclipse |
+| `public/` | Ícones dos itens, marca e licenças das fontes |
+| `tests/` | Testes de regras, mapas e sala (`npm test`) e o teste no navegador (`tests/navegador`) |
+
+## Rodar localmente
+
+Requer Node 22+.
+
+```bash
+npm install
+npm run servidor   # servidor em ws://localhost:8787 (Cloudflare local, sem conta)
+npm run dev        # jogo em http://localhost:5173
+```
+
+Abra duas abas em http://localhost:5173 com nomes diferentes para ver os dois jogadores.
+
+| Comando | O que faz |
+|---|---|
+| `npm run verificar` | Tipos + testes |
+| `npm test` | Testes de regras, mapas e sala |
+| `npm run test:online` | Dois jogadores no Chromium (precisa do `dev` e do `servidor` rodando; `CHROME_PATH` opcional, `CAPTURAS=<pasta>` salva capturas) |
+| `npm run build` | Gera `dist/` |
+
+## Publicação
+
+- **Jogo (GitHub Pages)**: `.github/workflows/pages.yml` publica a cada push na `main`.
+  Uma vez só: em *Settings → Pages*, escolha *Source: GitHub Actions*.
+- **Servidor (Cloudflare)**: `.github/workflows/servidor.yml` publica a cada push na `main` que mexa
+  no servidor, se o repositório tiver os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID`.
+  Depois da primeira publicação, crie a variável do repositório `SERVIDOR_URL` com o endereço
+  `wss://rpg-animes.<sua-conta>.workers.dev` para o jogo publicado encontrar o servidor.
+- Origens aceitas pelo servidor: `ORIGENS_PERMITIDAS` em `servidor/wrangler.jsonc`.
+
+O servidor usa o plano gratuito da Cloudflare (Durable Objects com SQLite e hibernação de WebSocket).
+
+## Protocolo
+
+Mensagens JSON por WebSocket em `/sala/<mapa>` (tipos em `compartilhado/protocolo.ts`):
+
+| Do jogo | Do servidor |
+|---|---|
+| `entrar { nome }` | `boas-vindas { voce, outros, mapa }` |
+| `mover { direcao, seq }` | `entrou { jogador }`, `moveu { id, x, y, direcao }`, `saiu { id }` |
+| | `corrigir { x, y, direcao, seq }` quando um passo é recusado, `erro { motivo }` |
