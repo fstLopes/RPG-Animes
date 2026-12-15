@@ -6,13 +6,13 @@ import { cidade } from "../compartilhado/mapas/cidade.ts";
 describe("mapas", () => {
   test("a Vila do Início é retangular, fechada e tem chegada pisável", () => {
     assert.equal(cidade.largura, 40);
-    assert.equal(cidade.altura, 28);
+    assert.equal(cidade.altura, 33);
     assert.ok(passavel(cidade, cidade.inicio.x, cidade.inicio.y));
     const bordas: number[] = [0, cidade.altura - 1];
     for (let x = 0; x < cidade.largura; x++) {
       for (const y of bordas) {
-        // Só a saída sul (o caminho) fica aberta na borda.
-        if (passavel(cidade, x, y)) assert.equal(cidade.tiles[y]![x], "caminho");
+        // A borda é toda de árvore ou mar.
+        assert.ok(!passavel(cidade, x, y), `borda aberta em ${x},${y}`);
       }
     }
   });

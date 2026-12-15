@@ -71,4 +71,9 @@ export const cidade: Mapa = lerMapa("cidade", "Vila do Início", [
   "T..F..............,,.....F......~~~..F.T",
   "TT................,,............~~~...TT",
   "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaT",
+  "TTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTT",
+  "mmmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaammm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+  "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
 ], npcs);

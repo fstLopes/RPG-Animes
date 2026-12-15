@@ -85,7 +85,7 @@ try {
   await ana.keyboard.press("Space");
   const conversa = await retrato(ana);
   assert.equal(conversa.dialogo?.npc, "Treinador");
-  assert.equal(conversa.npcs.find((n) => n.id === "treinador")?.quadro, 6, "o Treinador se vira para Ana");
+  assert.equal(conversa.npcs.find((n) => n.id === "treinador")?.quadro, 12, "o Treinador se vira para Ana");
   if (CAPTURAS) await ana.screenshot({ path: `${CAPTURAS}/conversa.png` });
   await segurar(ana, "ArrowLeft", 300);
   assert.equal((await retrato(ana)).voce.x, inicio.x, "não anda com a caixa de fala aberta");
