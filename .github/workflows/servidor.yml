@@ -26,4 +26,5 @@ jobs:
         run: npm run publicar:servidor
       - name: Sem conta da Cloudflare
         if: env.CLOUDFLARE_API_TOKEN == ''
-        run: echo "::notice::Servidor não publicado: faltam os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID."
+        run: |
+          echo "::notice::Servidor não publicado, faltam os segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID."
