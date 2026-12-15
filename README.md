@@ -2,6 +2,7 @@
 
 RPG top-down online de navegador, feito a partir da [Torre do Eclipse](https://github.com/fstLopes/RogueLike-Animes):
 mesmos itens, formas, inimigos e regras de combate, agora num mundo onde você anda e encontra outros jogadores.
+Jogue aqui: [https://fstlopes.github.io/RPG-Animes/](https://fstlopes.github.io/RPG-Animes/)
 
 O plano completo (o que veio do jogo antigo, as etapas e as opções de online) está no documento
 "Plano: RPG Animes top-down" do projeto.
