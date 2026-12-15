@@ -1,0 +1,33 @@
+{
+  "name": "rpg-animes",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RPG top-down online de navegador com os animes da Torre do Eclipse.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "servidor": "wrangler dev --config servidor/wrangler.jsonc",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p servidor/tsconfig.json",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "test:online": "tsx tests/navegador/online.navegador.ts",
+    "verificar": "npm run typecheck && npm test",
+    "publicar:servidor": "wrangler deploy --config servidor/wrangler.jsonc"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "phaser": "^4.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^22.20.8",
+    "playwright": "^1.66.0",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "vite": "^7.3.8",
+    "wrangler": "^4.173.1"
+  }
+}

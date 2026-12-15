@@ -1,0 +1,4 @@
+Fontes da identidade Eclipse Astral (recortadas para latim, formato WOFF):
+- Anton (títulos)            — SIL Open Font License 1.1 (OFL-Anton.txt)
+- Inter 400/600/800 (interface) — SIL Open Font License 1.1 (OFL-Inter.txt)
+- Archivo Black (números de combate) — SIL Open Font License 1.1 (OFL-ArchivoBlack.txt)

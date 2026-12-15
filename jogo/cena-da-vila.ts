@@ -1,0 +1,247 @@
+// A vila compartilhada: mapa em tiles, o herói do jogador e os outros jogadores online.
+import Phaser from "phaser";
+import { TILES, passo, type Direcao, type Mapa } from "../compartilhado/mapa.ts";
+import { DURACAO_DO_PASSO_MS, type Jogador, type MensagemDoServidor } from "../compartilhado/protocolo.ts";
+import { CORES_DAS_ROUPAS, TAMANHO_DO_TILE, criarFolhaDeTiles, desenharBordasDasFontes, criarFolhasDosHerois, quadroDoHeroi } from "./texturas.ts";
+
+const T = TAMANHO_DO_TILE;
+
+interface Boneco {
+  sprite: Phaser.GameObjects.Sprite;
+  nome: Phaser.GameObjects.Text;
+  x: number;
+  y: number;
+  direcao: Direcao;
+  cor: number;
+  tween: Phaser.Tweens.Tween | null;
+}
+
+export interface Comandos {
+  /** Chamado a cada passo ou virada do próprio herói. */
+  mover(direcao: Direcao): void;
+}
+
+export class CenaDaVila extends Phaser.Scene {
+  private heroi!: Boneco;
+  private readonly outros = new Map<string, Boneco>();
+  private teclas!: Record<"cima" | "baixo" | "esquerda" | "direita", Phaser.Input.Keyboard.Key[]>;
+  private toque: Phaser.Input.Pointer | null = null;
+  private andando = false;
+  private controlavel = false;
+
+  constructor(
+    private readonly mapa: Mapa,
+    private readonly comandos: Comandos,
+  ) {
+    super("vila");
+  }
+
+  create(): void {
+    criarFolhaDeTiles(this);
+    criarFolhasDosHerois(this);
+
+    const dados = this.mapa.tiles.map((linha) => linha.map((tile) => TILES.indexOf(tile)));
+    const tilemap = this.make.tilemap({ data: dados, tileWidth: T, tileHeight: T });
+    const folha = tilemap.addTilesetImage("tiles", "tiles", T, T, 0, 0);
+    if (folha) tilemap.createLayer(0, folha, 0, 0);
+    desenharBordasDasFontes(this, this.mapa.tiles);
+
+    this.heroi = this.criarBoneco("Você", 0, this.mapa.inicio.x, this.mapa.inicio.y, "baixo");
+    this.heroi.sprite.setDepth(10);
+
+    const camera = this.cameras.main;
+    camera.setBounds(0, 0, this.mapa.largura * T, this.mapa.altura * T);
+    camera.setBackgroundColor("#0b0d1a");
+    camera.startFollow(this.heroi.sprite, true, 0.2, 0.2);
+    this.ajustarZoom();
+    this.scale.on("resize", () => this.ajustarZoom());
+
+    const teclado = this.input.keyboard!;
+    const K = Phaser.Input.Keyboard.KeyCodes;
+    this.teclas = {
+      cima: [teclado.addKey(K.UP), teclado.addKey(K.W)],
+      baixo: [teclado.addKey(K.DOWN), teclado.addKey(K.S)],
+      esquerda: [teclado.addKey(K.LEFT), teclado.addKey(K.A)],
+      direita: [teclado.addKey(K.RIGHT), teclado.addKey(K.D)],
+    };
+    // Deixa o teclado livre para o campo de nome enquanto o formulário está aberto.
+    teclado.disableGlobalCapture();
+    this.input.on("pointerdown", (p: Phaser.Input.Pointer) => (this.toque = p));
+    this.input.on("pointerup", () => (this.toque = null));
+    this.input.on("gameout", () => (this.toque = null));
+  }
+
+  /** Libera o movimento (depois que o jogador escolhe o nome). */
+  liberar(nome: string): void {
+    this.controlavel = true;
+    this.heroi.nome.setText(nome);
+    this.input.keyboard?.enableGlobalCapture();
+  }
+
+  override update(): void {
+    this.posicionarNomes();
+    if (!this.controlavel || this.andando) return;
+    const direcao = this.direcaoPedida();
+    if (!direcao) return;
+    this.darPasso(direcao);
+  }
+
+  /** Mensagens do servidor. */
+  receber(m: MensagemDoServidor): void {
+    switch (m.t) {
+      case "boas-vindas": {
+        this.trocarCor(this.heroi, m.voce.cor);
+        this.teleportar(this.heroi, m.voce.x, m.voce.y, m.voce.direcao);
+        for (const b of this.outros.values()) this.removerBoneco(b);
+        this.outros.clear();
+        for (const j of m.outros) this.adicionarOutro(j);
+        break;
+      }
+      case "entrou":
+        this.adicionarOutro(m.jogador);
+        break;
+      case "moveu": {
+        const b = this.outros.get(m.id);
+        if (b) this.deslizar(b, m.x, m.y, m.direcao);
+        break;
+      }
+      case "corrigir":
+        this.teleportar(this.heroi, m.x, m.y, m.direcao);
+        break;
+      case "saiu": {
+        const b = this.outros.get(m.id);
+        if (b) this.removerBoneco(b);
+        this.outros.delete(m.id);
+        break;
+      }
+      case "erro":
+        console.warn("[servidor]", m.motivo);
+        break;
+    }
+  }
+
+  /** Estado visível, usado pelos testes no navegador. */
+  retrato() {
+    return {
+      voce: { x: this.heroi.x, y: this.heroi.y, direcao: this.heroi.direcao, cor: this.heroi.cor },
+      outros: [...this.outros.entries()].map(([id, b]) => ({ id, nome: b.nome.text, x: b.x, y: b.y, direcao: b.direcao })),
+    };
+  }
+
+  private direcaoPedida(): Direcao | null {
+    for (const d of ["cima", "baixo", "esquerda", "direita"] as const) {
+      if (this.teclas[d].some((k) => k.isDown)) return d;
+    }
+    const p = this.toque;
+    if (p?.isDown) {
+      const dx = p.worldX - this.heroi.sprite.x;
+      const dy = p.worldY - this.heroi.sprite.y;
+      if (Math.hypot(dx, dy) < T * 0.6) return null;
+      if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? "direita" : "esquerda";
+      return dy > 0 ? "baixo" : "cima";
+    }
+    return null;
+  }
+
+  private darPasso(direcao: Direcao): void {
+    const h = this.heroi;
+    const destino = passo(this.mapa, h.x, h.y, direcao);
+    if (!destino.andou) {
+      if (h.direcao !== direcao) {
+        h.direcao = direcao;
+        h.sprite.setFrame(quadroDoHeroi(direcao, 0));
+        this.comandos.mover(direcao);
+      }
+      return;
+    }
+    this.andando = true;
+    this.comandos.mover(direcao);
+    this.deslizar(h, destino.x, destino.y, direcao, () => (this.andando = false));
+  }
+
+  private criarBoneco(nome: string, cor: number, x: number, y: number, direcao: Direcao): Boneco {
+    const sprite = this.add.sprite(x * T + T / 2, y * T + T / 2, `heroi-${cor}`, quadroDoHeroi(direcao, 0));
+    sprite.setDepth(5);
+    const texto = this.add
+      .text(sprite.x, sprite.y - T * 0.7, nome, {
+        fontFamily: "Inter, system-ui, sans-serif",
+        fontSize: "11px",
+        fontStyle: "bold",
+        color: "#ffffff",
+        stroke: "#0b0d1a",
+        strokeThickness: 3,
+        resolution: 3,
+      })
+      .setOrigin(0.5, 1)
+      .setDepth(20);
+    return { sprite, nome: texto, x, y, direcao, cor, tween: null };
+  }
+
+  private adicionarOutro(j: Jogador): void {
+    const existente = this.outros.get(j.id);
+    if (existente) this.removerBoneco(existente);
+    const b = this.criarBoneco(j.nome, j.cor, j.x, j.y, j.direcao);
+    b.nome.setColor(CORES_DAS_ROUPAS[j.cor] ?? "#ffffff");
+    this.outros.set(j.id, b);
+  }
+
+  private removerBoneco(b: Boneco): void {
+    b.tween?.stop();
+    b.sprite.destroy();
+    b.nome.destroy();
+  }
+
+  private trocarCor(b: Boneco, cor: number): void {
+    b.cor = cor;
+    b.sprite.setTexture(`heroi-${cor}`, quadroDoHeroi(b.direcao, 0));
+  }
+
+  private teleportar(b: Boneco, x: number, y: number, direcao: Direcao): void {
+    b.tween?.stop();
+    b.tween = null;
+    b.x = x;
+    b.y = y;
+    b.direcao = direcao;
+    b.sprite.setPosition(x * T + T / 2, y * T + T / 2).setFrame(quadroDoHeroi(direcao, 0));
+    if (b === this.heroi) this.andando = false;
+  }
+
+  private deslizar(b: Boneco, x: number, y: number, direcao: Direcao, fim?: () => void): void {
+    b.direcao = direcao;
+    const longe = Math.abs(x - b.x) + Math.abs(y - b.y) > 1;
+    b.x = x;
+    b.y = y;
+    b.tween?.stop();
+    if (longe) {
+      this.teleportar(b, x, y, direcao);
+      fim?.();
+      return;
+    }
+    b.sprite.setFrame(quadroDoHeroi(direcao, 1));
+    b.tween = this.tweens.add({
+      targets: b.sprite,
+      x: x * T + T / 2,
+      y: y * T + T / 2,
+      duration: DURACAO_DO_PASSO_MS,
+      ease: "Linear",
+      onComplete: () => {
+        b.tween = null;
+        b.sprite.setFrame(quadroDoHeroi(direcao, 0));
+        fim?.();
+      },
+    });
+  }
+
+  private posicionarNomes(): void {
+    for (const b of [this.heroi, ...this.outros.values()]) {
+      b.nome.setPosition(b.sprite.x, b.sprite.y - T * 0.45);
+      b.sprite.setDepth(b === this.heroi ? 10 + b.sprite.y / 10_000 : 5 + b.sprite.y / 10_000);
+    }
+  }
+
+  private ajustarZoom(): void {
+    const { width, height } = this.scale.gameSize;
+    const zoom = Phaser.Math.Clamp(Math.floor(Math.min(width, height) / (T * 9)), 1, 3);
+    this.cameras.main.setZoom(zoom);
+  }
+}
