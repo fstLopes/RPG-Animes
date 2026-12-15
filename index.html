@@ -16,6 +16,25 @@
       <button id="sair-da-conta" class="hud-sair" type="button" hidden>Sair da conta</button>
     </div>
 
+    <aside id="ficha" class="ficha" aria-label="Seu herói" hidden>
+      <div class="ficha-linha">
+        <strong id="ficha-nivel">Nível 1</strong>
+        <span><img class="icone-moeda" src="./arte/objetos/moeda.png" alt="Moedas" /><span id="ficha-moedas">0</span></span>
+      </div>
+      <div class="ficha-xp" title="Experiência"><i id="ficha-xp-barra"></i><small id="ficha-xp">0/0 XP</small></div>
+      <small id="ficha-atributos"></small>
+      <div id="ficha-pontos" class="ficha-pontos" hidden>
+        <small><span id="ficha-pontos-n">1</span> ponto para distribuir:</small>
+        <div>
+          <button type="button" data-atributo="atk">+ATK</button>
+          <button type="button" data-atributo="def">+DEF</button>
+          <button type="button" data-atributo="res">+RES</button>
+        </div>
+      </div>
+    </aside>
+
+    <section id="batalha" class="batalha" role="dialog" aria-label="Batalha" hidden></section>
+
     <div id="dialogo" class="dialogo" role="dialog" aria-live="polite" hidden>
       <strong id="dialogo-nome"></strong>
       <p id="dialogo-texto"></p>
@@ -66,7 +85,7 @@
       </div>
 
       <p id="entrada-aviso" class="aviso" role="alert" hidden></p>
-      <small>Setas ou WASD para andar, Espaço para conversar. No celular, toque e segure na direção, e toque num personagem ao lado para conversar.</small>
+      <small>Setas ou WASD para andar, Espaço para conversar. Encoste num inimigo para lutar (teclas 1 a 9 escolhem o golpe). No celular, toque e segure na direção, e toque num personagem ao lado para conversar.</small>
     </section>
 
     <script type="module" src="/jogo/main.ts"></script>

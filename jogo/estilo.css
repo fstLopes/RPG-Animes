@@ -269,3 +269,403 @@ body {
   color: var(--texto-2);
   font-size: 12px;
 }
+
+/* ── Ficha do herói ─────────────────────────────────────────────────── */
+.ficha {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  width: 200px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  z-index: 5;
+}
+.ficha[hidden] {
+  display: none;
+}
+.ficha-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ficha .icone-moeda {
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
+  margin-right: 4px;
+  image-rendering: pixelated;
+}
+.ficha-xp {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.ficha-xp i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--fracao, 0) * 100%);
+  background: linear-gradient(90deg, #6b8cff, #9d6bff);
+  transition: width 0.4s;
+}
+.ficha-xp small {
+  position: relative;
+  display: block;
+  text-align: center;
+  font-size: 10px;
+  line-height: 14px;
+}
+.ficha-pontos div {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+.ficha-pontos button {
+  flex: 1;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 0;
+  border-radius: 6px;
+  border: 1px solid var(--acento);
+  background: rgba(255, 181, 71, 0.15);
+  color: var(--texto);
+  cursor: pointer;
+}
+.ficha-pontos[hidden] {
+  display: none;
+}
+
+/* ── Batalha ────────────────────────────────────────────────────────── */
+.batalha {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  align-content: start;
+  gap: 8px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 210, 140, 0.25), transparent 60%),
+    linear-gradient(#1d3557 0%, #2a6f97 45%, #e9c46a 46%, #f4d58d 100%);
+  overflow-y: auto;
+  animation: batalha-entra 0.3s ease-out;
+}
+.batalha[hidden] {
+  display: none;
+}
+@keyframes batalha-entra {
+  from {
+    opacity: 0;
+  }
+}
+.batalha-arena {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  min-height: 240px;
+}
+.lutador {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  width: 46%;
+}
+.lutador .barra {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  border-radius: 11px;
+  background: rgba(11, 13, 26, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+.lutador .barra i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--fracao, 1) * 100%);
+  background: linear-gradient(90deg, #e63946, #ff6b6b);
+  transition: width 0.35s;
+}
+.lutador .barra.energia {
+  height: 14px;
+}
+.lutador .barra.energia i {
+  background: linear-gradient(90deg, #ffb547, #ffd27a);
+}
+.lutador .barra .rotulo,
+.lutador .barra b {
+  position: relative;
+  z-index: 1;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 8px;
+}
+.lutador .barra .rotulo {
+  font-weight: 800;
+}
+.lutador .barra b {
+  float: right;
+  font-weight: 600;
+}
+.lutador .barra.energia b {
+  font-size: 10px;
+  line-height: 12px;
+}
+.intencao {
+  margin: 0;
+  font-size: 12px;
+  background: rgba(11, 13, 26, 0.7);
+  border-radius: 8px;
+  padding: 4px 8px;
+  text-align: center;
+}
+.sprite {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  background: var(--folha) no-repeat;
+  background-size: 2048px 128px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25));
+}
+.heroi-sprite {
+  background-position: -1024px 0; /* olhando para a direita */
+}
+.inimigo-sprite {
+  background-position: -512px 0; /* olhando para a esquerda */
+}
+.inimigo-sprite.grande {
+  width: 192px;
+  height: 192px;
+  background-size: 3072px 192px;
+  background-position: -768px 0;
+}
+.sprite.ataca {
+  animation: ataca 0.26s ease-out;
+}
+.heroi-sprite.ataca {
+  --lado: 1;
+}
+.inimigo-sprite.ataca {
+  --lado: -1;
+}
+@keyframes ataca {
+  50% {
+    transform: translateX(calc(var(--lado) * 36px)) scale(1.06);
+  }
+}
+.sprite.apanha {
+  animation: apanha 0.35s;
+}
+@keyframes apanha {
+  20%,
+  60% {
+    transform: translateX(-6px);
+    filter: brightness(2.2) saturate(0.3);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.sprite.caiu {
+  animation: caiu 0.6s forwards;
+}
+@keyframes caiu {
+  to {
+    transform: translateY(16px) rotate(-12deg);
+    opacity: 0.3;
+  }
+}
+.numero {
+  position: absolute;
+  left: 50%;
+  top: 10%;
+  transform: translateX(-50%);
+  font: 900 26px "Anton", "Inter", sans-serif;
+  color: #fff;
+  -webkit-text-stroke: 1px #0b0d1a;
+  text-shadow: 0 2px 0 #0b0d1a;
+  pointer-events: none;
+  animation: sobe 0.9s ease-out forwards;
+}
+.numero.critico {
+  color: var(--acento);
+  font-size: 32px;
+}
+.numero.no-heroi {
+  color: #ffb3b3;
+}
+.numero.cura {
+  color: var(--ok);
+}
+@keyframes sobe {
+  to {
+    transform: translate(-50%, -48px);
+    opacity: 0;
+  }
+}
+.batalha-grito {
+  margin: 0 auto;
+  font-style: italic;
+  background: rgba(11, 13, 26, 0.65);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.batalha-registro {
+  list-style: none;
+  margin: 0 auto;
+  padding: 8px 12px;
+  width: 100%;
+  max-width: 760px;
+  min-height: 3.5em;
+  max-height: 7.5em;
+  overflow: hidden;
+  background: var(--painel);
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--texto-2);
+}
+.batalha-registro li:first-child {
+  color: var(--texto);
+}
+.batalha-registro li.aviso {
+  color: var(--alerta);
+}
+.batalha-acoes,
+.batalha-fim {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.batalha-acoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  align-content: start;
+}
+.batalha-acoes button,
+.batalha-fim button {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  font: inherit;
+  color: var(--texto);
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 10px 12px 10px 30px;
+  cursor: pointer;
+}
+.batalha-acoes button:hover:not(:disabled),
+.batalha-fim button:hover {
+  border-color: var(--acento);
+}
+.batalha-acoes button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.batalha-acoes small,
+.batalha-fim small {
+  color: var(--texto-2);
+  font-size: 11px;
+}
+.tecla {
+  position: absolute;
+  left: 9px;
+  top: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--acento);
+}
+.batalha-fim {
+  background: var(--painel);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+.batalha-fim h2 {
+  margin: 0;
+  font: 400 30px "Anton", sans-serif;
+  letter-spacing: 0.5px;
+}
+.batalha-fim.vitoria h2 {
+  color: var(--acento);
+}
+.batalha-fim.derrota h2 {
+  color: var(--erro);
+}
+.batalha-fim p {
+  margin: 0;
+}
+.ofertas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+.ofertas .item span:last-child {
+  font-size: 12px;
+  color: var(--texto-2);
+}
+.item.r1 {
+  border-color: #5fd08a;
+}
+.item.r2 {
+  border-color: #4ea8ff;
+}
+.item.r3 {
+  border-color: #b57bff;
+}
+.item.r4 {
+  border-color: #ffb547;
+}
+.batalha-fim .link {
+  background: none;
+  border: none;
+  padding: 4px;
+  text-align: center;
+  color: var(--texto-2);
+  text-decoration: underline;
+}
+@media (max-width: 560px) {
+  .ficha {
+    top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    width: 170px;
+  }
+  .sprite {
+    width: 96px;
+    height: 96px;
+    background-size: 1536px 96px;
+  }
+  .heroi-sprite {
+    background-position: -768px 0;
+  }
+  .inimigo-sprite {
+    background-position: -384px 0;
+  }
+  .inimigo-sprite.grande {
+    width: 128px;
+    height: 128px;
+    background-size: 2048px 128px;
+    background-position: -512px 0;
+  }
+  .batalha-arena {
+    min-height: 190px;
+  }
+}

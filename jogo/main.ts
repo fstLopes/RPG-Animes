@@ -1,8 +1,10 @@
 import Phaser from "phaser";
 import { limparUsuario, senhaValida, type Perfil } from "../compartilhado/contas.ts";
 import { cidade } from "../compartilhado/mapas/cidade.ts";
-import { limparNome } from "../compartilhado/protocolo.ts";
-import { CenaDaVila } from "./cena-da-vila.ts";
+import { mapaPorId } from "../compartilhado/mapas/index.ts";
+import { limparNome, type MensagemDoServidor, type ResumoDoHeroi } from "../compartilhado/protocolo.ts";
+import { TelaDeBatalha } from "./batalha.ts";
+import { CenaDoMapa } from "./cena-do-mapa.ts";
 import { ApiDeConta, sessaoGuardada } from "./conta.ts";
 import { Dialogo } from "./dialogo.ts";
 import { Rede, enderecoDoServidor, type EstadoDaRede, type Identidade } from "./rede.ts";
@@ -24,9 +26,17 @@ function lembrarNome(nome?: string): string {
 const servidor = enderecoDoServidor();
 const api = servidor ? new ApiDeConta(servidor) : null;
 let rede: Rede | null = null;
+let identidade: Identidade | null = null;
 
 const dialogo = new Dialogo($("#dialogo"), $("#dialogo-nome"), $("#dialogo-texto"));
-const cena = new CenaDaVila(cidade, { mover: (d) => rede?.mover(d) }, dialogo);
+const cena = new CenaDoMapa(cidade, { mover: (d) => rede?.mover(d) }, dialogo);
+const batalha = new TelaDeBatalha($("#batalha"), {
+  acao: (id) => rede?.mandar({ t: "acao", id }),
+  recompensa: (chave) => rede?.mandar({ t: "recompensa", chave }),
+  fechou: () => cena.fimDaBatalha(),
+});
+/** A tela de batalha só abre depois da transição; os turnos esperam por ela. */
+let aberturaDaBatalha: Promise<void> = Promise.resolve();
 
 new Phaser.Game({
   type: Phaser.AUTO,
@@ -53,8 +63,26 @@ function mostrarEstado(estado: EstadoDaRede) {
   selo.hidden = false;
   selo.dataset.estado = estado;
   const jogadores = cena.retrato().outros.length + 1;
-  selo.textContent = estado === "online" ? `Online · ${jogadores} na vila` : TEXTO_DO_ESTADO[estado];
+  selo.textContent = estado === "online" ? `Online · ${jogadores} ${jogadores === 1 ? "jogador" : "jogadores"}` : TEXTO_DO_ESTADO[estado];
   if (estado === "desligado" && !servidor) selo.textContent = "Offline · sem servidor";
+}
+
+// ── Ficha do herói ─────────────────────────────────────────────────────
+const ficha = $("#ficha");
+function mostrarFicha(h: ResumoDoHeroi) {
+  ficha.hidden = false;
+  $("#ficha-nivel").textContent = `Nível ${h.nivel}`;
+  $("#ficha-moedas").textContent = String(h.moedas);
+  $("#ficha-xp").textContent = h.xpParaSubir ? `${h.xp}/${h.xpParaSubir} XP` : "Nível máximo";
+  $("#ficha-xp-barra").style.setProperty("--fracao", String(h.xpParaSubir ? h.xp / h.xpParaSubir : 1));
+  $("#ficha-atributos").textContent = `PV ${h.pv} · ATK ${h.atk} · DEF ${h.def} · RES ${h.res}`;
+  $("#ficha-pontos").hidden = h.pontos <= 0;
+  $("#ficha-pontos-n").textContent = String(h.pontos);
+  ultimaFicha = h;
+}
+let ultimaFicha: ResumoDoHeroi | null = null;
+for (const b of document.querySelectorAll<HTMLButtonElement>("[data-atributo]")) {
+  b.addEventListener("click", () => rede?.mandar({ t: "atributo", atributo: b.dataset.atributo as "atk" | "def" | "res" }));
 }
 
 // ── Tela de entrada ────────────────────────────────────────────────────
@@ -161,17 +189,24 @@ async function sairDaConta() {
 }
 
 // ── Jogo ───────────────────────────────────────────────────────────────
-function iniciar(identidade: Identidade, nome: string, comConta: boolean) {
+function iniciar(quem: Identidade, nome: string, comConta: boolean) {
   rede?.encerrar();
+  identidade = quem;
   entrada.hidden = true;
   (document.activeElement as HTMLElement | null)?.blur();
   botaoSair.hidden = !comConta;
   cena.liberar(nome);
-  rede = new Rede(servidor, cidade.id, identidade, {
-    mensagem(m) {
-      cena.receber(m);
-      if (selo.dataset.estado === "online") mostrarEstado("online");
-    },
+  // Toda entrada começa pela vila; se a conta parou em outro mapa, o servidor manda trocar.
+  if (cena.mapaAtual.id !== cidade.id) cena.trocarMapa(cidade);
+  conectar(cidade.id);
+}
+
+function conectar(mapaId: string) {
+  if (!identidade) return;
+  const mapa = mapaPorId(mapaId) ?? cidade;
+  $("#lugar").textContent = mapa.nome;
+  rede = new Rede(servidor, mapa.id, identidade, {
+    mensagem: receber,
     estado: mostrarEstado,
     recusado(m) {
       if (m.codigo === "sessao-invalida") sessaoGuardada(null);
@@ -181,10 +216,52 @@ function iniciar(identidade: Identidade, nome: string, comConta: boolean) {
   rede.conectar();
 }
 
+function receber(m: MensagemDoServidor) {
+  switch (m.t) {
+    case "trocar-mapa": {
+      const mapa = mapaPorId(m.mapa);
+      if (!mapa) return;
+      rede?.encerrar();
+      rede = null;
+      cena.trocarMapa(mapa);
+      // A cena reinicia no próximo quadro; conecta depois que ela estiver pronta.
+      setTimeout(() => conectar(mapa.id), 250);
+      return;
+    }
+    case "batalha": {
+      cena.receber(m);
+      const cor = cena.retrato().voce.cor;
+      aberturaDaBatalha = new Promise((pronto) =>
+        cena.transicaoDeBatalha(() => {
+          batalha.abrir(m.quadro, m.grito, cor);
+          pronto();
+        }),
+      );
+      return;
+    }
+    case "turno":
+      void aberturaDaBatalha.then(() => batalha.turno(m.eventos, m.quadro, m.fim));
+      return;
+    case "heroi":
+      mostrarFicha(m.heroi);
+      return;
+    case "aviso":
+      if (batalha.aberta) batalha.aviso(m.texto);
+      return;
+    case "boas-vindas":
+      mostrarFicha(m.heroi);
+      break;
+  }
+  cena.receber(m);
+  if (selo.dataset.estado === "online") mostrarEstado("online");
+}
+
 function voltarParaEntrada(motivo: string | null, aba: Aba) {
   rede?.encerrar();
   rede = null;
   cena.travar();
+  identidade = null;
+  ficha.hidden = true;
   selo.hidden = true;
   botaoSair.hidden = true;
   entrada.hidden = false;
@@ -204,4 +281,6 @@ async function prepararEntrada(abaPadrao: Aba) {
 void prepararEntrada("criar");
 
 // Para os testes no navegador.
-(window as unknown as { rpgAnimes: unknown }).rpgAnimes = { estado: () => cena.retrato() };
+(window as unknown as { rpgAnimes: unknown }).rpgAnimes = {
+  estado: () => ({ ...cena.retrato(), batalhaAberta: batalha.aberta, ficha: ultimaFicha }),
+};

@@ -421,8 +421,8 @@ export function andarDaTorre(estado: Pick<EstadoDaPartida, "torre" | "andar">, a
 }
 
 /** Inimigo do andar atual na torre da partida. */
-export function inimigoDaPartida(estado: Pick<EstadoDaPartida, "torre" | "andar">): Inimigo {
-  return andarDaTorre(estado).inimigo;
+export function inimigoDaPartida(estado: Pick<EstadoDaPartida, "torre" | "andar"> & { inimigo?: Inimigo }): Inimigo {
+  return estado.inimigo ?? andarDaTorre(estado).inimigo;
 }
 
 /** Salas que o jogador pode escolher ao sair do andar atual (vazio no último andar). */

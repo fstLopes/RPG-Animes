@@ -8,7 +8,9 @@
 //   arte/npcs/<nome>[-parado].png  mesmo formato do herói
 //   arte/objetos/*.png             sombra, balão de fala, folhinhas e respingo
 import type Phaser from "phaser";
+import { TIPOS_DE_INIMIGO } from "../compartilhado/inimigos.ts";
 import type { Direcao, Npc, Tile } from "../compartilhado/mapa.ts";
+import { mapas } from "../compartilhado/mapas/index.ts";
 import { CORES_DOS_HEROIS } from "../compartilhado/protocolo.ts";
 
 export const TAMANHO_DO_TILE = 32;
@@ -35,8 +37,32 @@ export const chaveDaRespiracao = (chave: string) => `${chave}-respira`;
 
 const TRANSICOES = ["agua-sobre-grama", "areia-sobre-grama", "caminho-sobre-grama", "mar-sobre-areia", "praca-sobre-grama"];
 
-export function carregarArte(cena: Phaser.Scene, npcs: Npc[]): void {
+/** Texturas de uma região (pasta public/arte/regioes/<tema>/). */
+export const chaveDaRegiao = (tema: string, nome: string) => `regiao-${tema}-${nome}`;
+
+export const chaveDoInimigo = (sprite: string) => `inimigo-${sprite}`;
+
+const TILES_DA_REGIAO = ["chao", "chao-2", "caminho", "obstaculo", "parede", "decoracao", "entrada", "agua", "caminho-sobre-chao", "agua-sobre-chao"];
+
+/** Todos os NPCs de todos os mapas (a cena troca de mapa sem recarregar). */
+function todosOsNpcs(): Npc[] {
+  return Object.values(mapas).flatMap((m) => m.npcs);
+}
+
+export function carregarArte(cena: Phaser.Scene): void {
+  const npcs = todosOsNpcs();
   const quadro = { frameWidth: T, frameHeight: T };
+  for (const tema of new Set(Object.values(mapas).map((m) => m.tema))) {
+    if (tema === "vila") continue;
+    for (const nome of TILES_DA_REGIAO) cena.load.image(chaveDaRegiao(tema, nome), `arte/regioes/${tema}/${nome}.png`);
+  }
+  for (const tipo of Object.values(TIPOS_DE_INIMIGO)) {
+    const lado = tipo.chefe ? 2 * T : T;
+    cena.load.spritesheet(chaveDoInimigo(tipo.sprite), `arte/inimigos/${tipo.sprite}.png`, { frameWidth: lado, frameHeight: lado });
+  }
+  for (const nome of ["bau-fechado", "bau-aberto", "moeda", "alerta"]) cena.load.image(nome, `arte/objetos/${nome}.png`);
+  cena.load.spritesheet("portal", "arte/objetos/portal.png", quadro);
+  cena.load.spritesheet("transicao-batalha", "arte/objetos/transicao-batalha.png", quadro);
   cena.load.image("tiles", "arte/vila/tiles.png");
   cena.load.spritesheet("tiles-quadros", "arte/vila/tiles.png", quadro);
   cena.load.image("vila-areia", "arte/vila/areia.png");
@@ -56,9 +82,10 @@ export function carregarArte(cena: Phaser.Scene, npcs: Npc[]): void {
 }
 
 /** Cria as animações depois do carregamento. */
-export function criarAnimacoes(cena: Phaser.Scene, npcs: Npc[]): void {
+export function criarAnimacoes(cena: Phaser.Scene): void {
+  if (cena.anims.exists("portal")) return;
   const chaves = [...Array(CORES_DOS_HEROIS).keys()].map(chaveDoHeroi);
-  for (const sprite of new Set(npcs.map((n) => n.sprite))) chaves.push(`npc-${sprite}`);
+  for (const sprite of new Set(todosOsNpcs().map((n) => n.sprite))) chaves.push(`npc-${sprite}`);
   for (const chave of chaves) {
     if (!cena.textures.exists(`${chave}-parado`)) continue;
     cena.anims.create({
@@ -70,6 +97,8 @@ export function criarAnimacoes(cena: Phaser.Scene, npcs: Npc[]): void {
     });
   }
   cena.anims.create({ key: "passo-grama", frames: cena.anims.generateFrameNumbers("passo-grama", { start: 0, end: 2 }), frameRate: 18, hideOnComplete: true });
+  cena.anims.create({ key: "portal", frames: cena.anims.generateFrameNumbers("portal", { start: 0, end: 3 }), frameRate: 6, repeat: -1 });
+  cena.anims.create({ key: "transicao-batalha", frames: cena.anims.generateFrameNumbers("transicao-batalha", { start: 0, end: 7 }), frameRate: 16 });
   cena.anims.create({ key: "respingo", frames: cena.anims.generateFrameNumbers("respingo", { start: 0, end: 3 }), frameRate: 18, hideOnComplete: true });
 }
 

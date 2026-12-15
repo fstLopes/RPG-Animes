@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { lerMapa } from "../compartilhado/mapa.ts";
+import { lerMapa, type Mapa } from "../compartilhado/mapa.ts";
 import { INTERVALO_MINIMO_DO_PASSO_MS, MAXIMO_DE_JOGADORES_POR_SALA, lerMensagemDoCliente, type MensagemDoServidor } from "../compartilhado/protocolo.ts";
 import type { PosicaoSalva } from "../compartilhado/contas.ts";
 import type { Sessao } from "../servidor/src/contas.ts";
+import { aleatorioComSemente } from "../nucleo/motor/aleatorio.ts";
 import { INTERVALO_DE_SALVAMENTO_MS, Sala, type Conexao, type EstadoDaConexao } from "../servidor/src/sala.ts";
 
 const mapa = lerMapa("teste", "Teste", ["TTTTT", "T...T", "T.@.T", "T..~T", "TTTTT"]);
@@ -32,20 +33,24 @@ class ConexaoFalsa implements Conexao {
 const TOKEN_ANA = "a".repeat(43);
 const TOKEN_ANA_2 = "b".repeat(43);
 
-function montar(posicaoDaAna: PosicaoSalva | null = null) {
+function montar(posicaoDaAna: PosicaoSalva | null = null, oMapa: Mapa = mapa, progressoDaAna: string | null = null) {
   const conexoes: ConexaoFalsa[] = [];
   let relogio = 1_000;
   let ids = 0;
   const salvas: [number, PosicaoSalva][] = [];
-  const sessaoDaAna: Sessao = { contaId: 7, perfil: { usuario: "ana", nome: "Ana" }, posicao: posicaoDaAna };
+  const fichas: [number, string][] = [];
+  const sessaoDaAna: Sessao = { contaId: 7, perfil: { usuario: "ana", nome: "Ana" }, posicao: posicaoDaAna, progresso: progressoDaAna };
   const sala = new Sala(
-    mapa,
+    oMapa,
     () => conexoes,
-    { agora: () => relogio, novoId: () => `j${++ids}` },
+    { agora: () => relogio, novoId: () => `j${++ids}`, aleatorio: aleatorioComSemente(42) },
     {
       sessao: async (token) => ([TOKEN_ANA, TOKEN_ANA_2].includes(token) ? sessaoDaAna : null),
       salvarPosicao: async (conta, posicao) => {
         salvas.push([conta, posicao]);
+      },
+      salvarProgresso: async (conta, dados) => {
+        fichas.push([conta, dados]);
       },
     },
   );
@@ -64,7 +69,7 @@ function montar(posicaoDaAna: PosicaoSalva | null = null) {
   const avancar = (ms: number) => {
     relogio += ms;
   };
-  return { sala, conexoes, conectar, conectarComConta, avancar, salvas };
+  return { sala, conexoes, conectar, conectarComConta, avancar, salvas, fichas };
 }
 
 const mover = (direcao: string, seq: number) => JSON.stringify({ t: "mover", direcao, seq });
@@ -73,12 +78,12 @@ describe("sala do mapa", () => {
   test("quem entra recebe os outros, e os outros ficam sabendo", () => {
     const { conectar } = montar();
     const ana = conectar("Ana");
-    assert.deepEqual(ana.ultima(), {
-      t: "boas-vindas",
-      mapa: "teste",
-      outros: [],
-      voce: { id: "j1", nome: "Ana", cor: 0, x: 2, y: 2, direcao: "baixo" },
-    });
+    const m = ana.ultima();
+    assert.equal(m?.t, "boas-vindas");
+    if (m?.t === "boas-vindas") {
+      assert.deepEqual([m.mapa, m.outros, m.voce, m.inimigos, m.coletados], ["teste", [], { id: "j1", nome: "Ana", cor: 0, x: 2, y: 2, direcao: "baixo" }, [], []]);
+      assert.equal(m.heroi.nivel, 1);
+    }
     const bia = conectar("Bia");
     const boasVindas = bia.ultima();
     assert.equal(boasVindas?.t, "boas-vindas");

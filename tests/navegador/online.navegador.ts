@@ -70,7 +70,7 @@ try {
   await bia.waitForFunction(() => (window as any).rpgAnimes.estado().outros.length === 1);
   await ana.waitForFunction(() => (window as any).rpgAnimes.estado().outros.length === 1);
   assert.equal((await retrato(bia)).outros[0]?.nome, "Ana");
-  assert.match((await ana.textContent("#conexao")) ?? "", /2 na vila/);
+  assert.match((await ana.textContent("#conexao")) ?? "", /2 jogadores/);
 
   // A fonte fica logo acima da chegada: subir só vira o herói.
   const inicio = (await retrato(ana)).voce;

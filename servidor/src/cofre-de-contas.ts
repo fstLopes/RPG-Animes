@@ -36,4 +36,8 @@ export class CofreDeContas extends DurableObject<Env> {
   salvarPosicao(contaId: number, posicao: PosicaoSalva): void {
     this.contas.salvarPosicao(contaId, posicao, Date.now());
   }
+
+  salvarProgresso(contaId: number, dados: string): void {
+    this.contas.salvarProgresso(contaId, dados, Date.now());
+  }
 }

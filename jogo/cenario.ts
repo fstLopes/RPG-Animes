@@ -8,7 +8,7 @@
 // seu lado e a diagonal. Assim até um caminho de 1 tile de largura sai certo.
 import type Phaser from "phaser";
 import type { Mapa, Tile } from "../compartilhado/mapa.ts";
-import { TAMANHO_DO_TILE, QUADROS_DA_AGUA } from "./texturas.ts";
+import { TAMANHO_DO_TILE, QUADROS_DA_AGUA, chaveDaRegiao } from "./texturas.ts";
 
 const T = TAMANHO_DO_TILE;
 const M = T / 2;
@@ -23,18 +23,18 @@ interface Chao {
   junta: ReadonlySet<Tile>;
 }
 
-const CHAOS: Partial<Record<Tile, Chao>> = {
-  areia: { folha: "trans-areia-sobre-grama", junta: new Set<Tile>(["areia", "mar", "caminho"]) },
-  caminho: { folha: "trans-caminho-sobre-grama", junta: new Set<Tile>(["caminho", "praca", "ponte", "areia"]) },
-  praca: { folha: "trans-praca-sobre-grama", junta: new Set<Tile>(["praca", "fonte", "caminho"]) },
-  agua: { folha: "trans-agua-sobre-grama", animado: true, junta: new Set<Tile>(["agua", "ponte"]) },
-  mar: { folha: "trans-mar-sobre-areia", centro: "vila-mar", junta: new Set<Tile>(["mar"]) },
-};
+/** Como cada tema desenha os tiles. */
+interface Estilo {
+  /** Chão de baixo, em todo tile. */
+  base: (ctx: CanvasRenderingContext2D, x: number, y: number) => void;
+  chaos: Partial<Record<Tile, Chao>>;
+  /** Tiles desenhados por cima da base com uma imagem inteira. */
+  inteiros: Partial<Record<Tile, (ctx: CanvasRenderingContext2D, x: number, y: number) => void>>;
+  ponte: boolean;
+}
 
-/** Tiles desenhados direto da folha tiles.png (índice = posição em TILES). */
-const DA_FOLHA: Partial<Record<Tile, number>> = { flores: 3, arvore: 6, telhado: 7, parede: 8, porta: 9 };
+
 const ANIMADOS: ReadonlySet<Tile> = new Set<Tile>(["agua", "mar", "fonte"]);
-
 export interface Cenario {
   /** Troca o quadro da água (chamar a cada ~220 ms). */
   animar(quadro: number): void;
@@ -44,7 +44,7 @@ export function montarCenario(cena: Phaser.Scene, mapa: Mapa): Cenario {
   const largura = mapa.largura * T;
   const altura = mapa.altura * T;
   const imagem = (chave: string) => cena.textures.get(chave).getSourceImage() as CanvasImageSource;
-  const tiles = imagem("tiles");
+  const estilo = estiloDoTema(mapa, imagem);
 
   const tileEm = (x: number, y: number): Tile | null => mapa.tiles[y]?.[x] ?? null;
 
@@ -85,17 +85,16 @@ export function montarCenario(cena: Phaser.Scene, mapa: Mapa): Cenario {
   }
 
   // Camada fixa: grama, areia, caminho, praça, flores, árvores e casas.
+  for (const chave of cena.textures.getTextureKeys()) if (chave.startsWith("cenario-")) cena.textures.remove(chave);
   const fixo = cena.textures.createCanvas("cenario-fixo", largura, altura)!;
   const ctx = fixo.getContext();
   ctx.imageSmoothingEnabled = false;
   mapa.tiles.forEach((linha, y) =>
     linha.forEach((tile, x) => {
-      ctx.drawImage(tiles, 0, 0, T, T, x * T, y * T, T, T);
-      if (tile === "mar") ctx.drawImage(imagem("vila-areia"), x * T, y * T);
-      const chao = CHAOS[tile];
+      estilo.base(ctx, x, y);
+      const chao = estilo.chaos[tile];
       if (chao && !ANIMADOS.has(tile)) desenharChao(ctx, tile, chao, x, y, 0);
-      const indice = DA_FOLHA[tile];
-      if (indice !== undefined) ctx.drawImage(tiles, indice * T, 0, T, T, x * T, y * T, T, T);
+      estilo.inteiros[tile]?.(ctx, x, y);
     }),
   );
   fixo.refresh();
@@ -111,8 +110,9 @@ export function montarCenario(cena: Phaser.Scene, mapa: Mapa): Cenario {
     mapa.tiles.forEach((linha, y) =>
       linha.forEach((tile, x) => {
         if (!ANIMADOS.has(tile)) return;
+        const chao = estilo.chaos[tile];
         if (tile === "fonte") c.drawImage(imagem("vila-fonte"), q * T, 0, T, T, x * T, y * T, T, T);
-        else desenharChao(c, tile, CHAOS[tile]!, x, y, q);
+        else if (chao) desenharChao(c, tile, chao, x, y, q);
       }),
     );
     canvas.refresh();
@@ -122,7 +122,7 @@ export function montarCenario(cena: Phaser.Scene, mapa: Mapa): Cenario {
   // A ponte fica por cima da água.
   mapa.tiles.forEach((linha, y) =>
     linha.forEach((tile, x) => {
-      if (tile === "ponte") cena.add.image(x * T, y * T, "tiles-quadros", 5).setOrigin(0).setDepth(0.2);
+      if (tile === "ponte" && estilo.ponte) cena.add.image(x * T, y * T, "tiles-quadros", 5).setOrigin(0).setDepth(0.2);
     }),
   );
 
@@ -130,5 +130,46 @@ export function montarCenario(cena: Phaser.Scene, mapa: Mapa): Cenario {
     animar(quadro) {
       quadros.forEach((img, i) => img.setVisible(i === quadro % QUADROS_DA_AGUA));
     },
+  };
+}
+
+function estiloDoTema(mapa: Mapa, imagem: (chave: string) => CanvasImageSource): Estilo {
+  const inteiro =
+    (chave: string, sx = 0) =>
+    (ctx: CanvasRenderingContext2D, x: number, y: number) =>
+      ctx.drawImage(imagem(chave), sx, 0, T, T, x * T, y * T, T, T);
+  if (mapa.tema === "vila") {
+    const folha = (indice: number) => inteiro("tiles", indice * T);
+    return {
+      base: (ctx, x, y) => {
+        folha(0)(ctx, x, y);
+        if (mapa.tiles[y]?.[x] === "mar") inteiro("vila-areia")(ctx, x, y);
+      },
+      chaos: {
+        areia: { folha: "trans-areia-sobre-grama", junta: new Set<Tile>(["areia", "mar", "caminho"]) },
+        caminho: { folha: "trans-caminho-sobre-grama", junta: new Set<Tile>(["caminho", "praca", "ponte", "areia"]) },
+        praca: { folha: "trans-praca-sobre-grama", junta: new Set<Tile>(["praca", "fonte", "caminho"]) },
+        agua: { folha: "trans-agua-sobre-grama", animado: true, junta: new Set<Tile>(["agua", "ponte"]) },
+        mar: { folha: "trans-mar-sobre-areia", centro: "vila-mar", junta: new Set<Tile>(["mar"]) },
+      },
+      inteiros: { flores: folha(3), arvore: folha(6), telhado: folha(7), parede: folha(8), porta: folha(9) },
+      ponte: true,
+    };
+  }
+  const r = (nome: string) => chaveDaRegiao(mapa.tema, nome);
+  return {
+    base: inteiro(r("chao")),
+    chaos: {
+      caminho: { folha: r("caminho-sobre-chao"), junta: new Set<Tile>(["caminho", "entrada"]) },
+      agua: { folha: r("agua-sobre-chao"), centro: r("agua"), junta: new Set<Tile>(["agua"]) },
+    },
+    inteiros: {
+      chao2: inteiro(r("chao-2")),
+      flores: inteiro(r("decoracao")),
+      arvore: inteiro(r("obstaculo")),
+      parede: inteiro(r("parede")),
+      entrada: inteiro(r("entrada")),
+    },
+    ponte: false,
   };
 }

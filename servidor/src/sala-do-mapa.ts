@@ -4,7 +4,7 @@ import { DurableObject } from "cloudflare:workers";
 import { mapaPorId } from "../../compartilhado/mapas/index.ts";
 import type { MensagemDoServidor } from "../../compartilhado/protocolo.ts";
 import { cofre, type Env } from "./ambiente.ts";
-import { Sala, type Conexao, type EstadoDaConexao } from "./sala.ts";
+import { Sala, TICK_MS, type Conexao, type EstadoDaConexao } from "./sala.ts";
 
 export class SalaDoMapa extends DurableObject<Env> {
   private sala: Sala | null = null;
@@ -26,6 +26,17 @@ export class SalaDoMapa extends DurableObject<Env> {
   override async webSocketMessage(ws: WebSocket, mensagem: string | ArrayBuffer): Promise<void> {
     const sala = await this.salaAtual();
     await sala?.receber(this.conexao(ws), typeof mensagem === "string" ? mensagem : null);
+    await this.agendarRelogio();
+  }
+
+  /** Relógio dos inimigos: roda enquanto houver alguém na sala. */
+  override async alarm(): Promise<void> {
+    const sala = await this.salaAtual();
+    if (sala?.tick()) await this.ctx.storage.setAlarm(Date.now() + TICK_MS);
+  }
+
+  private async agendarRelogio(): Promise<void> {
+    if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + TICK_MS);
   }
 
   override async webSocketClose(ws: WebSocket): Promise<void> {
@@ -45,11 +56,14 @@ export class SalaDoMapa extends DurableObject<Env> {
     this.sala = new Sala(
       mapa,
       () => this.ctx.getWebSockets().map((ws) => this.conexao(ws)),
-      { agora: () => Date.now(), novoId: () => crypto.randomUUID().slice(0, 8) },
+      { agora: () => Date.now(), novoId: () => crypto.randomUUID().slice(0, 8), aleatorio: () => Math.random() },
       {
         sessao: async (token) => (await cofre(this.env).sessao(token)) ?? null,
         salvarPosicao: async (contaId, posicao) => {
           await cofre(this.env).salvarPosicao(contaId, posicao);
+        },
+        salvarProgresso: async (contaId, dados) => {
+          await cofre(this.env).salvarProgresso(contaId, dados);
         },
       },
     );
