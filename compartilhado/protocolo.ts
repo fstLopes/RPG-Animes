@@ -24,19 +24,124 @@ export interface Jogador {
 
 export const CORES_DOS_HEROIS = 8;
 
+/** Inimigo visível no mapa. */
+export interface InimigoNoMapa {
+  id: string;
+  /** Chave em compartilhado/inimigos.ts. */
+  tipo: string;
+  x: number;
+  y: number;
+  direcao: Direcao;
+}
+
+/** Ficha do herói (vem do motor da Torre). */
+export interface ResumoDoHeroi {
+  nivel: number;
+  xp: number;
+  /** XP que falta no nível atual (0 no nível máximo). */
+  xpParaSubir: number;
+  moedas: number;
+  /** Pontos de atributo para distribuir. */
+  pontos: number;
+  pv: number;
+  energia: number;
+  atk: number;
+  def: number;
+  res: number;
+  /** Itens equipados, para mostrar na ficha. */
+  equipados: ItemVisivel[];
+}
+
+export interface ItemVisivel {
+  chave: string;
+  nome: string;
+  /** 0 comum a 4 lendário. */
+  raridade: number;
+  slot: string;
+  descricao: string;
+}
+
+export interface AcaoVisivel {
+  id: string;
+  nome: string;
+  detalhe: string;
+  custo: number;
+  categoria: string;
+  desativada: boolean;
+  motivo?: string;
+}
+
+/** O que a tela de batalha mostra a cada turno. */
+export interface QuadroDaBatalha {
+  inimigo: { id: string; tipo: string; nome: string; chefe: boolean };
+  pv: number;
+  pvMax: number;
+  energia: number;
+  energiaMax: number;
+  pvInimigo: number;
+  pvInimigoMax: number;
+  turno: number;
+  /** O que o inimigo vai fazer neste turno. */
+  intencao: string;
+  acoes: AcaoVisivel[];
+}
+
+export interface FimDaBatalha {
+  resultado: "vitoria" | "derrota";
+  xp: number;
+  moedas: number;
+  drop: ItemVisivel | null;
+  /** Escolha 1 (vitória). */
+  ofertas: ItemVisivel[];
+  subiuDeNivel: boolean;
+}
+
+/** Evento do turno para a tela animar (resumo dos eventos do motor). */
+export type EventoVisivel =
+  | { t: "golpe"; quem: "heroi" | "inimigo"; nome: string }
+  | { t: "dano"; em: "heroi" | "inimigo"; valor: number; critico?: boolean; bloqueado?: boolean; esquivou?: boolean }
+  | { t: "cura"; pv: number; energia: number }
+  | { t: "texto"; texto: string };
+
+export type Atributo = "atk" | "def" | "res";
+export const ATRIBUTOS: readonly Atributo[] = ["atk", "def", "res"];
+
 export type MensagemDoCliente =
   /** Sem conta (convidado): só o nome, nada é salvo. */
   | { t: "entrar"; nome: string }
   /** Com conta: o servidor busca o nome e a última posição. */
   | { t: "entrar"; token: string }
-  | { t: "mover"; direcao: Direcao; seq: number };
+  | { t: "mover"; direcao: Direcao; seq: number }
+  /** Ação de combate (id vindo de `QuadroDaBatalha.acoes`). */
+  | { t: "acao"; id: string }
+  /** Item escolhido depois da vitória (null = nenhum). */
+  | { t: "recompensa"; chave: string | null }
+  | { t: "atributo"; atributo: Atributo };
 
 export type MensagemDoServidor =
-  | { t: "boas-vindas"; voce: Jogador; outros: Jogador[]; mapa: string }
+  | {
+      t: "boas-vindas";
+      voce: Jogador;
+      outros: Jogador[];
+      mapa: string;
+      inimigos: InimigoNoMapa[];
+      /** Baús abertos e moedas já pegas por este jogador. */
+      coletados: string[];
+      heroi: ResumoDoHeroi;
+    }
   | { t: "entrou"; jogador: Jogador }
   | { t: "moveu"; id: string; x: number; y: number; direcao: Direcao }
   | { t: "corrigir"; x: number; y: number; direcao: Direcao; seq: number }
   | { t: "saiu"; id: string }
+  /** Inimigos que andaram, sumiram (em luta ou derrotados) ou viram alguém. */
+  | { t: "inimigos"; mudou: InimigoNoMapa[]; sumiu: string[]; alerta: string[] }
+  | { t: "batalha"; quadro: QuadroDaBatalha; grito: string }
+  | { t: "turno"; eventos: EventoVisivel[]; quadro: QuadroDaBatalha | null; fim: FimDaBatalha | null }
+  | { t: "heroi"; heroi: ResumoDoHeroi }
+  | { t: "coletou"; id: string; moedas: number }
+  /** Pisou num portal: conectar na sala do outro mapa. */
+  | { t: "trocar-mapa"; mapa: string }
+  | { t: "aviso"; texto: string }
   | { t: "erro"; codigo: CodigoDeErro; motivo: string };
 
 export type CodigoDeErro = "mensagem-invalida" | "sala-cheia" | "sessao-invalida" | "outro-aparelho";
@@ -68,6 +173,16 @@ export function lerMensagemDoCliente(texto: unknown): MensagemDoCliente | null {
     if (m.token !== undefined) return tokenValido(m.token) && m.nome === undefined ? { t: "entrar", token: m.token } : null;
     const nome = limparNome(m.nome);
     return nome ? { t: "entrar", nome } : null;
+  }
+  if (m.t === "acao") {
+    return typeof m.id === "string" && m.id.length > 0 && m.id.length <= 64 ? { t: "acao", id: m.id } : null;
+  }
+  if (m.t === "recompensa") {
+    if (m.chave === null) return { t: "recompensa", chave: null };
+    return typeof m.chave === "string" && m.chave.length <= 64 ? { t: "recompensa", chave: m.chave } : null;
+  }
+  if (m.t === "atributo") {
+    return ATRIBUTOS.includes(m.atributo as Atributo) ? { t: "atributo", atributo: m.atributo as Atributo } : null;
   }
   if (m.t === "mover") {
     const direcao = m.direcao as Direcao;

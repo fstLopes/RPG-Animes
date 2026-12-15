@@ -78,6 +78,11 @@ export class Rede {
     this.enviar({ t: "mover", direcao, seq: ++this.seq });
   }
 
+  /** Ação de combate, recompensa ou atributo (o servidor valida). */
+  mandar(m: Exclude<MensagemDoCliente, { t: "entrar" } | { t: "mover" }>): void {
+    this.enviar(m);
+  }
+
   encerrar(): void {
     this.parada = true;
     const ws = this.ws;

@@ -76,4 +76,7 @@ export const cidade: Mapa = lerMapa("cidade", "Vila do Início", [
   "mmmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaammm",
   "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
   "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
-], npcs);
+], {
+  npcs,
+  portais: [{ x: 19, y: 30, destino: { mapa: "east-blue", x: 18, y: 25, direcao: "cima" } }],
+});

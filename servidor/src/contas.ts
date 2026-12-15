@@ -18,7 +18,12 @@ export interface Sessao {
   contaId: number;
   perfil: Perfil;
   posicao: PosicaoSalva | null;
+  /** Ficha do herói em JSON (veja servidor/src/progresso.ts), ou null se ainda não lutou. */
+  progresso: string | null;
 }
+
+/** Tamanho máximo da ficha salva. */
+export const TAMANHO_MAXIMO_DO_PROGRESSO = 64_000;
 
 const ESQUEMA = [
   `CREATE TABLE IF NOT EXISTS contas (
@@ -44,6 +49,10 @@ const ESQUEMA = [
      y INTEGER NOT NULL,
      direcao TEXT NOT NULL,
      atualizada INTEGER NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS progressos (
+     conta INTEGER PRIMARY KEY,
+     dados TEXT NOT NULL,
+     atualizado INTEGER NOT NULL)`,
 ];
 
 export class Contas {
@@ -111,7 +120,8 @@ export class Contas {
       linha.conta,
     );
     const posicao = p && DIRECOES.includes(p.direcao as Direcao) ? { mapa: p.mapa, x: p.x, y: p.y, direcao: p.direcao as Direcao } : null;
-    return { contaId: linha.conta, perfil: { usuario: linha.usuario, nome: linha.nome }, posicao };
+    const [g] = this.banco.consultar<{ dados: string }>("SELECT dados FROM progressos WHERE conta = ?", linha.conta);
+    return { contaId: linha.conta, perfil: { usuario: linha.usuario, nome: linha.nome }, posicao, progresso: g?.dados ?? null };
   }
 
   async sair(token: unknown): Promise<void> {
@@ -127,6 +137,16 @@ export class Contas {
       posicao.x,
       posicao.y,
       posicao.direcao,
+      agora,
+    );
+  }
+
+  salvarProgresso(contaId: number, dados: string, agora: number): void {
+    if (dados.length > TAMANHO_MAXIMO_DO_PROGRESSO) throw new Error("progresso grande demais");
+    this.banco.consultar(
+      "INSERT INTO progressos (conta, dados, atualizado) VALUES (?, ?, ?) ON CONFLICT(conta) DO UPDATE SET dados = excluded.dados, atualizado = excluded.atualizado",
+      contaId,
+      dados,
       agora,
     );
   }

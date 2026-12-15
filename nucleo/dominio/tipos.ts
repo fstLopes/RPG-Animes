@@ -188,6 +188,11 @@ export interface EstadoDaPartida {
   obtidos: string[];
   sala: Sala;
   batalha: Batalha | null;
+  /**
+   * Inimigo da luta atual quando ele não vem do andar da torre (RPG: inimigos do mapa).
+   * O andar continua definindo moedas, XP, chefe e raridade das recompensas.
+   */
+  inimigo?: Inimigo;
 }
 
 export interface Atributos {

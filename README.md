@@ -20,6 +20,13 @@ O plano completo (o que veio do jogo antigo, as etapas e as opções de online) 
 - **Sem servidor** o jogo abre do mesmo jeito e você anda sozinho ("Offline").
 - **Núcleo** copiado da Torre do Eclipse em `nucleo/` (tipos, 605 itens, 9 torres, motor de combate,
   progressão), com os testes de regras. Ainda não aparece na tela: entra na etapa 3 (primeira luta).
+- **East Blue e lutas** (etapa 3): o portal na praia da vila leva ao East Blue. Inimigos andam no servidor
+  (`servidor/src/sala.ts`, alarme do Durable Object a cada 250 ms), mostram "!" quando veem alguém e
+  perseguem. Encostar abre a luta por turnos, que roda no servidor com o motor da Torre
+  (`servidor/src/progresso.ts`); cada jogador luta a sua. Vencer dá XP, moedas, drop e 1 item à
+  escolha; perder leva de volta ao píer sem perder itens. Baús e moedas: uma vez por conta. A ficha
+  da conta fica no banco das contas (tabela `progressos`). Teste no navegador:
+  `CHROME_PATH=/opt/pw-browsers/chromium npx tsx tests/navegador/luta.navegador.ts`.
 - **NPCs**: Lojista, Curandeira e Treinador ficam na praça. Encoste e aperte Espaço (ou toque neles)
   para conversar. Loja, cura e treino de verdade entram nas próximas etapas.
 - **Arte** em `public/arte/` (lista completa em `/mnt/project-files/rpg/lista-de-sprites.md`):
