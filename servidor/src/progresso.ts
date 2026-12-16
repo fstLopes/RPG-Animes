@@ -33,6 +33,8 @@ export interface Progresso {
   coletados: string[];
   /** Luta em andamento: com quem, e a mochila de antes (a derrota no RPG não apaga itens). */
   luta: { inimigoId: string; tipo: string; reserva: Pick<EstadoDaPartida, "itens" | "equipados" | "pontos"> } | null;
+  /** Estoque do lojista da vila (renova depois de cada vitória). */
+  loja?: string[];
 }
 
 export function novoProgresso(): Progresso {
@@ -124,7 +126,7 @@ export function equiparTudo(p: Progresso): boolean {
 }
 
 /** Item novo entra equipado só se houver espaço livre no slot (não desfaz a escolha do jogador). */
-function equiparSeCouber(e: EstadoDaPartida, chave: string): void {
+export function equiparSeCouber(e: EstadoDaPartida, chave: string): void {
   const item = [...e.itens].reverse().find((i) => i.chave === chave);
   if (!item || item.slot === "consumivel" || estaEquipado(e, item)) return;
   const atuais = e.equipados[item.slot] ?? [];
@@ -223,6 +225,7 @@ export function jogarTurno(p: Progresso, acaoId: string, aleatorio: Aleatorio): 
     };
     if (vitoria.drop) equiparSeCouber(e, vitoria.drop);
     p.luta = null;
+    delete p.loja;
     delete e.inimigo;
     if (fim.ofertas.length === 0) e.tela = "rota";
     return { aceito: true, eventos, quadro: null, fim };

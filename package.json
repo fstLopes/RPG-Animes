@@ -12,6 +12,8 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p servidor/tsconfig.json",
     "test": "tsx --test \"tests/**/*.test.ts\"",
     "test:online": "tsx tests/navegador/online.navegador.ts",
+    "test:vila": "tsx tests/navegador/vila.navegador.ts",
+    "test:luta": "tsx tests/navegador/luta.navegador.ts",
     "verificar": "npm run typecheck && npm test",
     "publicar:servidor": "wrangler deploy --config servidor/wrangler.jsonc"
   },

@@ -92,6 +92,10 @@ try {
   await ana.keyboard.press("Space");
   await ana.keyboard.press("Space");
   assert.equal((await retrato(ana)).dialogo, null);
+  // Depois da conversa abre o menu do Treinador; Esc fecha.
+  await ana.waitForSelector("#servico:not([hidden])");
+  await ana.keyboard.press("Escape");
+  await ana.waitForSelector("#servico", { state: "hidden" });
 
   // Ana anda 3 tiles para a esquerda; Bia vê Ana no mesmo lugar.
   await segurar(ana, "ArrowLeft", 3 * 160 + 60);

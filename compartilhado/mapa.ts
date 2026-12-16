@@ -60,7 +60,11 @@ export interface Npc {
   direcao: Direcao;
   /** O que diz quando o jogador conversa (uma fala por caixa). */
   falas: string[];
+  /** Depois da conversa abre o menu do serviço (pago com moedas). */
+  servico?: ServicoDoNpc;
 }
+
+export type ServicoDoNpc = "loja" | "treino" | "cura";
 
 /** Pisar no portal leva a outro mapa. */
 export interface Portal {

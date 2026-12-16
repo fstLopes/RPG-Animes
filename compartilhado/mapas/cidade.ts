@@ -11,10 +11,8 @@ const npcs: Npc[] = [
     x: 11,
     y: 13,
     direcao: "baixo",
-    falas: [
-      "Bem-vindo à Vila do Início! Eu cuido da loja.",
-      "Meu estoque vem da Torre do Eclipse e ainda está a caminho. Volte em breve!",
-    ],
+    falas: ["Bem-vindo à Vila do Início! Dá uma olhada no estoque.", "Também compro o que você não usa."],
+    servico: "loja",
   },
   {
     id: "curandeiro",
@@ -23,10 +21,8 @@ const npcs: Npc[] = [
     x: 21,
     y: 13,
     direcao: "baixo",
-    falas: [
-      "Ferido? Comigo você recupera vida e energia.",
-      "Quando os monstros chegarem perto da vila, é só me procurar.",
-    ],
+    falas: ["Você chega inteiro a cada luta, mas o corpo guarda os hábitos.", "Por algumas moedas, eu desfaço seus treinos de atributo para você distribuir de novo."],
+    servico: "cura",
   },
   {
     id: "treinador",
@@ -35,10 +31,8 @@ const npcs: Npc[] = [
     x: 16,
     y: 17,
     direcao: "cima",
-    falas: [
-      "Quer ficar mais forte? Eu treino a maestria das suas armas e poderes.",
-      "Os treinos começam quando os primeiros inimigos aparecerem. Prepare-se!",
-    ],
+    falas: ["Quer ficar mais forte? Eu treino a maestria das suas armas e poderes.", "E reforço seu equipamento, se você pagar o material."],
+    servico: "treino",
   },
 ];
 
@@ -69,8 +63,8 @@ export const cidade: Mapa = lerMapa("cidade", "Vila do Início", [
   "T....,.......,....,,.....,......~~~....T",
   "T....,,,,,,,,,,,,,,,,,,,,,......~~~....T",
   "T..F..............,,.....F......~~~..F.T",
-  "TT................,,............~~~...TT",
-  "TTTTTTTTTTTTTTTTTT,,TTTTTTTTTTTTTTTTTTTT",
+  "TT................aa............~~~...TT",
+  "TTTTTTTTTTTTTTTTTTaaTTTTTTTTTTTTTTTTTTTT",
   "TaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaT",
   "TTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTT",
   "mmmaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaammm",
