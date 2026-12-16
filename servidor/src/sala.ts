@@ -32,7 +32,9 @@ import {
   type MensagemDoServidor,
 } from "../../compartilhado/protocolo.ts";
 import type { Aleatorio } from "../../nucleo/dominio/tipos.ts";
+import type { ServicoDoNpc } from "../../compartilhado/mapa.ts";
 import type { Sessao } from "./contas.ts";
+import { comprar, melhorar, redistribuir, telaDoServico, treinar, vender, type Resposta } from "./servicos.ts";
 import {
   alternarItem,
   comecarLuta,
@@ -120,6 +122,8 @@ export class Sala {
   private readonly inimigos = new Map<string, InimigoVivo>();
   /** Ficha de cada herói na sala (por id do jogador). */
   private readonly fichas = new Map<string, Progresso>();
+  /** NPC cujo menu cada jogador abriu por último. */
+  private readonly servicoAberto = new Map<string, string>();
 
   constructor(
     private readonly mapa: Mapa,
@@ -165,6 +169,18 @@ export class Sala {
         return this.equipar(origem, mensagem.id);
       case "equipar-melhores":
         return this.equipar(origem, null);
+      case "servico":
+        return this.servico(origem, mensagem.npc, null);
+      case "comprar":
+        return this.servico(origem, null, ["loja", (f) => comprar(f, mensagem.chave)]);
+      case "vender":
+        return this.servico(origem, null, ["loja", (f) => vender(f, mensagem.id)]);
+      case "treinar":
+        return this.servico(origem, null, ["treino", (f) => treinar(f, mensagem.id)]);
+      case "melhorar":
+        return this.servico(origem, null, ["treino", (f) => melhorar(f, mensagem.id)]);
+      case "redistribuir":
+        return this.servico(origem, null, ["cura", (f) => redistribuir(f)]);
       case "entrar":
         break;
     }
@@ -201,6 +217,7 @@ export class Sala {
       encerrarLuta(ficha);
       this.salvarFicha(estado.contaId, ficha);
       this.fichas.delete(jogador.id);
+      this.servicoAberto.delete(jogador.id);
     }
     this.salvar(estado.contaId, jogador);
     this.paraOsOutros(origem, { t: "saiu", id: jogador.id });
@@ -456,6 +473,35 @@ export class Sala {
     }
     origem.enviar({ t: "heroi", heroi: resumoDoHeroi(ficha) });
     this.salvarFicha(origem.estado?.contaId ?? null, ficha);
+  }
+
+  /**
+   * Serviços dos NPCs. `npcId` abre o menu; `fazer` é uma compra, venda ou treino no
+   * menu aberto. Tudo exige estar ao lado do NPC (o servidor não confia no jogo).
+   */
+  private servico(origem: Conexao, npcId: string | null, pedido: [ServicoDoNpc, (f: Progresso) => Resposta] | null): void {
+    const jogador = origem.estado?.jogador;
+    const ficha = jogador ? this.fichas.get(jogador.id) : undefined;
+    if (!jogador || !ficha) return;
+    const id = npcId ?? this.servicoAberto.get(jogador.id);
+    const npc = this.mapa.npcs.find((n) => n.id === id);
+    if (!npc?.servico || distancia(jogador, npc) !== 1 || emLuta(ficha)) {
+      origem.enviar({ t: "aviso", texto: "Chegue perto do NPC para usar o serviço." });
+      return;
+    }
+    if (pedido && npc.servico !== pedido[0]) return;
+    this.servicoAberto.set(jogador.id, npc.id);
+    let resultado: Resposta | undefined;
+    if (pedido) {
+      resultado = pedido[1](ficha);
+      if (resultado.ok) {
+        origem.enviar({ t: "heroi", heroi: resumoDoHeroi(ficha) });
+        this.salvarFicha(origem.estado?.contaId ?? null, ficha);
+      }
+    }
+    origem.enviar({ t: "servico", tela: telaDoServico(ficha, npc.servico, this.relogio.aleatorio), ...(resultado ? { resultado } : {}) });
+    // O estoque novo é sorteado ao abrir: salva para não mudar a cada visita.
+    if (!pedido) this.salvarFicha(origem.estado?.contaId ?? null, ficha);
   }
 
   /** O inimigo volta para casa (herói saiu ou perdeu). */

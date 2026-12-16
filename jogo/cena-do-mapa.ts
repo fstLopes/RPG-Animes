@@ -59,6 +59,8 @@ interface FiguraDeNpc extends Figura {
 export interface Comandos {
   /** Chamado a cada passo ou virada do próprio herói. */
   mover(direcao: Direcao): void;
+  /** A conversa com um NPC que tem serviço terminou: abrir o menu dele. */
+  servico(npcId: string): void;
 }
 
 export class CenaDoMapa extends Phaser.Scene {
@@ -340,7 +342,7 @@ export class CenaDoMapa extends Phaser.Scene {
     const figura = this.npcs.get(npc.id);
     if (figura) this.posar(figura, paraOHeroi, 0);
     this.toque = null;
-    this.dialogo.abrir(npc.nome, npc.falas);
+    this.dialogo.abrir(npc.nome, npc.falas, npc.servico ? () => this.comandos.servico(npc.id) : null);
   }
 
   private darPasso(direcao: Direcao): void {

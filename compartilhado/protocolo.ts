@@ -1,7 +1,8 @@
 // Mensagens trocadas entre o jogo e o servidor por WebSocket (JSON).
 // O servidor é quem decide a posição: o jogo prevê o passo e corrige se for recusado.
 import { tokenValido } from "./contas.ts";
-import { DIRECOES, type Direcao } from "./mapa.ts";
+import { DIRECOES, type Direcao, type ServicoDoNpc } from "./mapa.ts";
+export type { ServicoDoNpc };
 
 /** Tempo de um passo no jogo. */
 export const DURACAO_DO_PASSO_MS = 160;
@@ -75,6 +76,21 @@ export interface ItemVisivel {
   descricao: string;
 }
 
+export interface ItemAVenda extends ItemVisivel {
+  preco: number;
+}
+
+/** Menu de um NPC da vila. Os itens da mochila vêm da ficha (`ResumoDoHeroi.mochila`). */
+export interface TelaDeServico {
+  npc: ServicoDoNpc;
+  aVenda: ItemAVenda[];
+  /** Itens que podem ser vendidos (não equipados) e por quanto. */
+  vendaveis: { id: number; preco: number }[];
+  /** Preço do treino de maestria e da melhoria de cada item (null = não pode). */
+  treinos: { id: number; treino: number | null; melhoria: number | null }[];
+  precoDaRedistribuicao: number;
+}
+
 export interface AcaoVisivel {
   id: string;
   nome: string;
@@ -134,7 +150,14 @@ export type MensagemDoCliente =
   /** Equipa ou retira um item da mochila (id da instância). */
   | { t: "equipar"; id: number }
   /** Monta o melhor conjunto automaticamente. */
-  | { t: "equipar-melhores" };
+  | { t: "equipar-melhores" }
+  /** Abre o menu do NPC (id do NPC ao lado). */
+  | { t: "servico"; npc: string }
+  | { t: "comprar"; chave: string }
+  | { t: "vender"; id: number }
+  | { t: "treinar"; id: number }
+  | { t: "melhorar"; id: number }
+  | { t: "redistribuir" };
 
 export type MensagemDoServidor =
   | {
@@ -160,6 +183,8 @@ export type MensagemDoServidor =
   /** Pisou num portal: conectar na sala do outro mapa. */
   | { t: "trocar-mapa"; mapa: string }
   | { t: "aviso"; texto: string }
+  /** Menu do NPC (de novo depois de cada compra, venda ou treino, com o resultado). */
+  | { t: "servico"; tela: TelaDeServico; resultado?: { ok: boolean; texto: string } }
   | { t: "erro"; codigo: CodigoDeErro; motivo: string };
 
 export type CodigoDeErro = "mensagem-invalida" | "sala-cheia" | "sessao-invalida" | "outro-aparelho";
@@ -206,6 +231,16 @@ export function lerMensagemDoCliente(texto: unknown): MensagemDoCliente | null {
     return typeof m.id === "number" && Number.isSafeInteger(m.id) && m.id >= 0 ? { t: "equipar", id: m.id } : null;
   }
   if (m.t === "equipar-melhores") return { t: "equipar-melhores" };
+  if (m.t === "redistribuir") return { t: "redistribuir" };
+  if (m.t === "servico") {
+    return typeof m.npc === "string" && /^[a-z0-9-]{1,32}$/.test(m.npc) ? { t: "servico", npc: m.npc } : null;
+  }
+  if (m.t === "comprar") {
+    return typeof m.chave === "string" && m.chave.length > 0 && m.chave.length <= 64 ? { t: "comprar", chave: m.chave } : null;
+  }
+  if (m.t === "vender" || m.t === "treinar" || m.t === "melhorar") {
+    return typeof m.id === "number" && Number.isSafeInteger(m.id) && m.id >= 0 ? { t: m.t, id: m.id } : null;
+  }
   if (m.t === "mover") {
     const direcao = m.direcao as Direcao;
     const seq = m.seq;

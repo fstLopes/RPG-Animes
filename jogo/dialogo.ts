@@ -3,6 +3,7 @@ export class Dialogo {
   private falas: string[] = [];
   private indice = 0;
   private quem = "";
+  private aoFechar: (() => void) | null = null;
 
   constructor(
     private readonly caixa: HTMLElement,
@@ -23,8 +24,10 @@ export class Dialogo {
     return this.aberto ? { npc: this.quem, fala: this.falas[this.indice] ?? "" } : null;
   }
 
-  abrir(nome: string, falas: string[]): void {
+  /** `aoFechar` roda depois da última fala (ex.: abrir a loja do NPC). */
+  abrir(nome: string, falas: string[], aoFechar: (() => void) | null = null): void {
     this.quem = nome;
+    this.aoFechar = aoFechar;
     this.falas = falas;
     this.indice = 0;
     this.nome.textContent = nome;
@@ -36,8 +39,12 @@ export class Dialogo {
   avancar(): void {
     if (!this.aberto) return;
     this.indice++;
-    if (this.indice >= this.falas.length) this.caixa.hidden = true;
-    else this.mostrar();
+    if (this.indice >= this.falas.length) {
+      this.caixa.hidden = true;
+      const depois = this.aoFechar;
+      this.aoFechar = null;
+      depois?.();
+    } else this.mostrar();
   }
 
   private mostrar(): void {

@@ -62,6 +62,7 @@ export class TelaDeBatalha {
     this.ocupada = false;
     const tipo = tipoDeInimigo(quadro.inimigo.tipo);
     const cenario = cenarioDaBatalha(tema, quadro.inimigo.chefe);
+    this.el.classList.remove("terminou");
     this.el.style.setProperty("--cenario", cenario ? `url("${cenario}")` : "none");
     this.el.innerHTML = `
       <div class="batalha-arena${quadro.inimigo.chefe ? " chefe" : ""}${cenario ? " com-cenario" : ""}">
@@ -197,6 +198,7 @@ export class TelaDeBatalha {
     acoes.remove();
     const painel = document.createElement("div");
     painel.className = `batalha-fim ${fim.resultado}`;
+    this.el.classList.add("terminou");
     if (fim.resultado === "derrota") {
       reiniciarAnimacao(this.el.querySelector(".heroi-sprite"), "caiu");
       painel.innerHTML = `
